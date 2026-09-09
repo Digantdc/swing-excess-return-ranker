@@ -100,6 +100,7 @@ def ratio_q(num, den, name, fn=None):
     m = a.merge(b, on=["symbol", "end"]); m = m[m.d.abs() > 0]; m["r"] = m.n / m.d
     return {s: (x.sort_values("filed").filed.values.astype("datetime64[ns]"), (fn(x.sort_values("end").r.values) if fn else x.sort_values("end").r.values)[np.argsort(x.sort_values("end").filed.values)]) for s, x in m.groupby("symbol")}
 pit_join(ratio_q("GrossProfit", "Revenues", "gm"), "gross_margin_q", "quarterly gross margin", "+", 400)
+pit_join(ratio_q("OperatingIncomeLoss", "Revenues", "opm"), "op_margin_q", "quarterly operating margin", "+", 400)
 pit_join(ratio_q("GrossProfit", "Revenues", "gm", lambda v: v - lag4(v)), "gm_trend_yoy", "gross margin change vs the same quarter a year earlier", "+", 400)
 pit_join(ratio_q("OperatingIncomeLoss", "Revenues", "opm", lambda v: v - lag4(v)), "opm_trend_yoy", "operating margin change yoy", "+", 400)
 pit_join(series(I, "Assets", yoy), "asset_growth_yoy", "total assets growth yoy (instant, by filing)", "- (asset growth anomaly)", 400)
@@ -113,7 +114,8 @@ cfo_neg = cfo.merge(I[I.tag == "CashAndCashEquivalentsAtCarryingValue"][["symbol
 cfo_neg["runway_q"] = np.where(cfo_neg.cfo < 0, cfo_neg.cash / (-cfo_neg.cfo), 40.0)
 pit_join({s: (x.sort_values("filed").filed.values.astype("datetime64[ns]"), x.sort_values("filed").runway_q.values.clip(0, 40)) for s, x in cfo_neg.groupby("symbol")}, "cash_runway_q", "quarters of cash at the current burn (40 = not burning)", "+", 400)
 # annual (TTM) flows and PIT market cap
-shares = series(I, "WeightedAverageNumberOfDilutedSharesOutstanding") if (I.tag == "WeightedAverageNumberOfDilutedSharesOutstanding").any() else series(Q, "WeightedAverageNumberOfDilutedSharesOutstanding")
+shares = series(Q, "WeightedAverageNumberOfDilutedSharesOutstanding")          # quarterly diluted share count (duration fact)
+for s_, v_ in series(A, "WeightedAverageNumberOfDilutedSharesOutstanding").items(): shares.setdefault(s_, v_)   # annual-only filers
 pit_join(shares, "_shares", "", "", 400); ds["mcap_pit"] = (ds["_shares"] * np.exp(ds.log_price)).astype("float32"); ds["log_mcap_pit"] = np.log(ds.mcap_pit.clip(lower=1e6)).astype("float32"); ds.drop(columns="_shares", inplace=True)
 DICT["log_mcap_pit"] = {"definition": "log market cap = latest filed diluted share count x close (point-in-time)", "expected_sign": "- (size)", "availability_lag": "filing date"}
 for tag, name, defn, sign in [("PaymentsForRepurchaseOfCommonStock", "buyback_ttm", "annual buybacks / market cap", "+"), ("ProceedsFromIssuanceOfCommonStock", "issuance_ttm", "annual equity issuance / market cap", "-"),

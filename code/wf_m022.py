@@ -125,6 +125,9 @@ def run_config(name, cfg):
     return {"config": {k: v for k, v in cfg.items() if k not in ("feats", "rule")}, "n_feats": len(feats), "label": lab, "folds": folds, "pooled": pooled, "gates": gates, "ts": time.strftime("%Y-%m-%d %H:%M"), "feats_hash": hashlib.md5(",".join(feats).encode()).hexdigest()[:8]}
 def configs(d):
     A = feats_A(d); EF = feats_EF(d); AEF = A + EF
+    try: CORE31 = [f for f in json.load(open(os.path.join(ROOT, "results", "feature_audit_m022.json")))["recommendation"]["core_set"] if f in d.columns]
+    except Exception: CORE31 = ["atr_pct14", "log_dv20", "beta_63", "idio_vol_63", "log_price", "hist_days", "ew_r_63d", "vix_pct_252", "sec_rs_21d", "earn_covered", "exp_days_to_earn", "overnight_63", "overnight_21", "ins_net_90", "bbw_pct", "dv_ratio_5_60", "days_since_maxvol_63", "r_5d", "r_2d", "earn_recent", "log_mcap_pit", "buyback_ttm", "abn_vol_ear", "fund_covered", "sbc_mcap", "share_chg_yoy", "sue", "rev_yoy_q", "cfo_yield", "agreement_8k_90", "fin_8k_90"]
+    CORE31 = [f for f in CORE31 if f in d.columns]
     def rule_m011(X): return np.where((X["px_52wh"] >= -0.08) & (X["atr_pct14"] >= 0.05) & (X["px_sma50"] > 0), X["rs_1m"].values, -1.0)
     C = {"bench_random": dict(kind="random", feats=["atr_pct14"], ranks=False), "bench_atr": dict(kind="bench", feats=["atr_pct14"], feature="atr_pct14", ranks=False),
          "bench_rev1m": dict(kind="bench", feats=["r_21d"], feature="r_21d", sign=-1.0, ranks=False), "bench_mom121": dict(kind="bench", feats=["r_12_1"], feature="r_12_1", ranks=False),
@@ -135,6 +138,9 @@ def configs(d):
          "xgbrank_AEF": dict(kind="xgbrank", feats=AEF), "xgb_AEF_secneutral": dict(kind="xgb_reg", feats=AEF, sector_neutral=True),
          "xgb_AEF_y10": dict(kind="xgb_reg", feats=AEF, label="y10"), "xgb_AEF_y42": dict(kind="xgb_reg", feats=AEF, label="y42"), "xgb_AEF_c0": dict(kind="xgb_reg", feats=AEF, label="y21_c0"),
          "xgb_AEF_from2009": dict(kind="xgb_reg", feats=AEF, train_from="2009-01-01"), "xgb_AEF_from2016": dict(kind="xgb_reg", feats=AEF, train_from="2016-01-01"),
+         # ---- chain 2 (added after Lane F2, 2026-09-09 16:10, before any chain-2 result): parsimony core and the XBRL-era window
+         "xgb_core31": dict(kind="xgb_reg", feats=CORE31), "xgb_core31_from2011": dict(kind="xgb_reg", feats=CORE31, train_from="2011-01-01"), "ridge_core31": dict(kind="ridge", feats=CORE31),
+         "xgb_AEF_from2011": dict(kind="xgb_reg", feats=AEF, train_from="2011-01-01"), "xgbrank_core31": dict(kind="xgbrank", feats=CORE31),
          "xgb_AEF_seed11": dict(kind="xgb_reg", feats=AEF, seed=11), "xgb_AEF_seed23": dict(kind="xgb_reg", feats=AEF, seed=23), "xgb_AEF_deep6": dict(kind="xgb_reg", feats=AEF, depth=6), "xgb_AEF_1000t": dict(kind="xgb_reg", feats=AEF, n_estimators=1000)}
     return C
 def main():

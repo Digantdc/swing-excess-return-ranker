@@ -688,5 +688,10 @@
   "definition": "1 if XBRL quarterly EPS history exists",
   "expected_sign": "n/a",
   "availability_lag": "derived"
+ },
+ "op_margin_q": {
+  "definition": "quarterly operating margin",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
  }
 }

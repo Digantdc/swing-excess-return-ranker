@@ -1,0 +1,711 @@
+{
+ "id": "M-022",
+ "name": "Swing Excess-Return Ranker",
+ "slug": "swing-excess",
+ "category": "Equity \u00b7 cross-sectional ML \u00b7 21-session swing ranking",
+ "asset_class": "US equities",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Which liquid US names will beat the universe over the next 21 sessions \u2014 ranked weekly for a 10-name swing book held about a month?",
+  "method": "xgb_reg on within-date ranks (94 features: price/volume/regime + EDGAR events + XBRL fundamentals); weekly cohorts 2003\u2192; walk-forward 2016\u20132025",
+  "inputs": "94 rank-normalised features: price/volume/regime (A), 8-K events + earnings reaction (E), XBRL point-in-time fundamentals (F)",
+  "output": "Weekly ranked list; production pick = top-10 by score/ATR, one per sector; lift bands by rank bin (rank-valid only)",
+  "method_name": "XGBoost regressor",
+  "inputs_short": "94 ranks: price + events + XBRL",
+  "output_short": "Weekly top-10 swing list \u00b7 lift bands \u00b7 21d",
+  "horizon": "21 sessions (weekly entries, overlapping tranches)",
+  "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300); trained \u2265$2M/day incl. recovered delistings 2016\u2192",
+  "used_for": [
+   "25% momentum sleeve \u2014 swing candidates (rank use)",
+   "Model Hub \u00b7 Outputs"
+  ],
+  "perf": [
+   [
+    "Rank IC (WF 2016\u201325)",
+    "+0.0244 [+0.0067, +0.0435]"
+   ],
+   [
+    "Risk-adj. top-10 excess / entry",
+    "+1.05% [+0.32%, +1.94%]"
+   ],
+   [
+    "vs SPY / entry (12-1 mom bench)",
+    "+0.74% (+1.24%)"
+   ]
+  ],
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Outputs"
+  }
+ },
+ "status": "research \u2014 validated signal (rank use); book gate not passed; independent validation pending",
+ "owner": "Digant",
+ "created": "2026-09-09",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-09-09",
+   "summary": "champion xgb_A; S1 fail / S2 pass / S3 fail / S5 pass",
+   "metrics": {
+    "ic": 0.024447541417322357,
+    "ra_excess_pct": 1.0499683618545532,
+    "vs_spy_pct": 0.7384897470474243
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": true,
+   "fitted_to_data": true
+  },
+  "rationale": "Fitted learner estimating 21-session excess returns; output changes which names enter the swing book; consumed as ranks.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "weekly",
+  "scoring_note": "code/score_m022.py after the settled-close refresh; the list is for the next session (close entry preferred)",
+  "data_refresh": "daily",
+  "retrain": "quarterly",
+  "revalidation": "12m",
+  "monitoring": "weekly freshness/coverage/overlap + settled 21-session outcomes"
+ },
+ "materiality": {
+  "rating": "Medium",
+  "rationale": "~$80k in 10 \u00d7 $8k positions across overlapping tranches in the 25% momentum sleeve"
+ },
+ "complexity": {
+  "rating": "High",
+  "rationale": "ML on 137 point-in-time features with a walk-forward protocol and a pre-registered selection rule"
+ },
+ "cadence": {
+  "retrain_months": 3,
+  "revalidate_months": 12,
+  "last_retrain": "2026-09-09",
+  "next_retrain": "2026-12-09",
+  "last_validation": "2026-09-09",
+  "next_validation": "2027-09-09",
+  "overdue": false
+ },
+ "links": {
+  "code": "code/",
+  "dev_doc_md": "docs/DEV_M-022_v1.md",
+  "validation_doc_md": "docs/VAL_M-022_v1.md",
+  "github": null,
+  "evidence": [
+   "SPEC.md",
+   "probe/PROBE.md",
+   "probe/AUDIT.md",
+   "results/FEATURE_AUDIT_M022.md",
+   "results/BACKTEST_M022.md",
+   "results/CALIBRATION_M022.md",
+   "docs/BENCHMARK_PROTOCOL.md"
+  ]
+ },
+ "data_sources": [
+  {
+   "name": "TradingView daily OHLCV (M-001 repaired deep panel + nightly bars)",
+   "use": "features + labels",
+   "pit": true
+  },
+  {
+   "name": "SEC EDGAR 8-K items / acceptance timestamps",
+   "use": "events block",
+   "pit": true
+  },
+  {
+   "name": "SEC XBRL company facts (filing dates)",
+   "use": "fundamentals block",
+   "pit": true
+  },
+  {
+   "name": "sp500-dashboard benchmarks/universe",
+   "use": "SPY reference, sector (not PIT)",
+   "pit": false
+  }
+ ],
+ "development": {
+  "purpose": "Rank liquid US names each week by expected 21-session excess return so the owner's 10-name swing book is drawn from the top of a measured ranking rather than from a discretionary read.",
+  "use": "Weekly list; production selection = top-10 by score/ATR one per sector; hold 21 sessions; disaster stop 3\u00d7ATR; sizing is the owner's.",
+  "business_need": "M-021 showed the owner's fixed-target/ATR-stop plan is structurally unprofitable and that price features carry ~0.01 IC of direction at 10 sessions; the successor lengthens the horizon, targets the excess return and adds events/fundamentals.",
+  "data_inputs": "2,546,895 name-weeks, 3,268 names, 1,397 cohorts 2003\u21922026 (weekly; daily from 2025-09); 138 features; label = 21-session return from the next open, within-date demeaned.",
+  "methodology": "xgb_reg on within-date rank inputs; expanding walk-forward with annual refits 2016\u20132025, 90-day purge/embargo, acceptance window 2025-09\u21922026-07 scored once; benchmark ladder of 10 single-feature/rule scores on identical folds; 30 configurations logged.",
+  "how_built": "code/build_dataset_m022.py (A+X + labels) \u2192 code/build_blocks_m022.py (E+F) \u2192 code/wf_m022.py (harness) \u2192 lanes F2/B2/C2 \u2192 code/finalize_m022.py \u2192 code/score_m022.py weekly.",
+  "assumptions": [
+   "Entry at the next session (open in the walk-forward; close-entry variant measured); 0.25% round trip.",
+   "Point-in-time: bars \u2264 formation date, EDGAR by acceptance date, XBRL by filing date; sector not PIT.",
+   "Survivorship: delistings recovered 2016\u2192 only; pre-2017 rows are survivor-only (claims restricted to 2016\u2192).",
+   "Weekly cohorts with overlapping 21-session labels handled by purge/embargo and month-block bootstrap CIs."
+  ],
+  "limitations": [
+   "Rank IC +0.024 is a real but small signal; the top-10 is a noisy basket (share of negative trades \u2248 0.50, 5th percentile -19.62%).",
+   "Under the pre-registered production rule the 12-1 momentum benchmark is competitive (+1.30% vs champion +1.05%); the ML's advantage is in ranking power, not yet in the 10-name economics.",
+   "Signal decays in recent years (Lane F2: linear-score IC 0.033 in 2016\u201321 \u2192 0.017 in 2022\u201325).",
+   "XBRL fundamentals exist only from 2009; several ratios have < 50% coverage; missingness is informative and kept native."
+  ],
+  "testing": "Walk-forward per year + acceptance; 10 benchmarks and 20 learner/label/window/seed variants; feature audit with ATR and size controls; calibration by decile and lift bands; CSCV PBO 0.1; exact tranche-book backtest with sensitivity, scenarios and Monte Carlo (Lane B2).",
+  "performance": {
+   "headline": [
+    [
+     "Rank IC (pooled, CI)",
+     "+0.0244 [+0.0067, +0.0435], 9/10 years > 0"
+    ],
+    [
+     "Risk-adjusted top-10 excess / entry",
+     "+1.05% [+0.32%, +1.94%], median -0.00%"
+    ],
+    [
+     "Risk-adjusted top-10 vs SPY / entry",
+     "+0.74% [-0.09%, +1.80%], 6/10 years"
+    ],
+    [
+     "Unconstrained top-10 excess / entry",
+     "+3.31% (median -0.38%, lottery profile)"
+    ],
+    [
+     "Acceptance window (ra top-10)",
+     "+0.28% excess, +0.86% vs SPY"
+    ]
+   ],
+   "table": [
+    {
+     "year": "2016",
+     "ic": 0.059283506082445,
+     "ra_excess_pct": 1.4548035860061646,
+     "ra_vs_spy_pct": 0.9654383063316345,
+     "top10_excess_pct": 4.57813835144043
+    },
+    {
+     "year": "2017",
+     "ic": 0.023070997365959415,
+     "ra_excess_pct": -0.11124548316001892,
+     "ra_vs_spy_pct": -0.23571963608264923,
+     "top10_excess_pct": 0.8763331770896912
+    },
+    {
+     "year": "2018",
+     "ic": 0.03388885693879792,
+     "ra_excess_pct": 2.0959792137145996,
+     "ra_vs_spy_pct": 1.664581537246704,
+     "top10_excess_pct": 0.8958613276481628
+    },
+    {
+     "year": "2019",
+     "ic": 0.04262589986377579,
+     "ra_excess_pct": 1.7921173572540283,
+     "ra_vs_spy_pct": 1.3742526769638062,
+     "top10_excess_pct": 3.2196476459503174
+    },
+    {
+     "year": "2020",
+     "ic": 0.0132609582004991,
+     "ra_excess_pct": 4.26043176651001,
+     "ra_vs_spy_pct": 5.273238182067871,
+     "top10_excess_pct": 15.544719696044922
+    },
+    {
+     "year": "2021",
+     "ic": 0.00787071149842038,
+     "ra_excess_pct": 0.9687530994415283,
+     "ra_vs_spy_pct": 0.043573860079050064,
+     "top10_excess_pct": 2.086169481277466
+    },
+    {
+     "year": "2022",
+     "ic": -0.02959056531364451,
+     "ra_excess_pct": 0.1752288043498993,
+     "ra_vs_spy_pct": 0.22432687878608704,
+     "top10_excess_pct": 1.2996675968170166
+    },
+    {
+     "year": "2023",
+     "ic": 0.024058866417492233,
+     "ra_excess_pct": -0.5721743106842041,
+     "ra_vs_spy_pct": -1.4896399974822998,
+     "top10_excess_pct": -0.2795450985431671
+    },
+    {
+     "year": "2024",
+     "ic": 0.03895691190563187,
+     "ra_excess_pct": 0.1944805532693863,
+     "ra_vs_spy_pct": -0.41460925340652466,
+     "top10_excess_pct": 2.1374757289886475
+    },
+    {
+     "year": "2025",
+     "ic": 0.03439118525387014,
+     "ra_excess_pct": -0.21144698560237885,
+     "ra_vs_spy_pct": -0.3125859797000885,
+     "top10_excess_pct": 2.2110304832458496
+    }
+   ],
+   "benchmarks_ra_top10": {
+    "bench_random": {
+     "excess_pct": -0.5707085728645325,
+     "vs_spy_pct": -0.747979998588562,
+     "ic": 0.00023460087412673075
+    },
+    "bench_atr": {
+     "excess_pct": -0.3178446292877197,
+     "vs_spy_pct": -0.5258163809776306,
+     "ic": -0.011358891831466725
+    },
+    "bench_mom121": {
+     "excess_pct": 1.2976980209350586,
+     "vs_spy_pct": 1.2369585037231445,
+     "ic": 0.007070635788356524
+    },
+    "bench_rev1m": {
+     "excess_pct": 0.0369858592748642,
+     "vs_spy_pct": -0.22094079852104187,
+     "ic": 0.014225767807600159
+    }
+   },
+   "gates": {
+    "S1_ic": false,
+    "S1_ic_years_pos": 9,
+    "S2_excess": true,
+    "S3_book": false,
+    "S5_accept_same_sign": true
+   }
+  },
+  "features": {
+   "n": 94,
+   "blocks": [
+    {
+     "name": "A price/volume/regime/structure",
+     "share_pct": 100.0
+    },
+    {
+     "name": "E events + F fundamentals",
+     "share_pct": 0.0
+    }
+   ],
+   "top": [
+    {
+     "feature": "sbc_mcap",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0258,
+     "block": "EF"
+    },
+    {
+     "feature": "buyback_ttm",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0245,
+     "block": "EF"
+    },
+    {
+     "feature": "sales_yield",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0235,
+     "block": "EF"
+    },
+    {
+     "feature": "log_price",
+     "share_pct": null,
+     "direction": "-",
+     "ic": -0.0235,
+     "block": "A"
+    },
+    {
+     "feature": "fund_covered",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0224,
+     "block": "EF"
+    },
+    {
+     "feature": "share_chg_yoy",
+     "share_pct": null,
+     "direction": "-",
+     "ic": -0.0198,
+     "block": "EF"
+    },
+    {
+     "feature": "abn_vol_ear",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0172,
+     "block": "EF"
+    },
+    {
+     "feature": "px_ath",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0164,
+     "block": "A"
+    },
+    {
+     "feature": "rd_mcap",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0156,
+     "block": "EF"
+    },
+    {
+     "feature": "gm_trend_yoy",
+     "share_pct": null,
+     "direction": "+",
+     "ic": 0.0156,
+     "block": "EF"
+    }
+   ]
+  },
+  "summary": {
+   "verdict": "Real ranking power (IC +0.024, 9/10 years) and a positive risk-adjusted top-10 (+1.05%/entry); book gate not passed \u2014 use as a ranked candidate list, not an autopilot book.",
+   "evidence": [
+    {
+     "label": "Rank IC, walk-forward 2016\u201325",
+     "value": "+0.0244",
+     "vs": "12-1 momentum +0.0071 \u00b7 random +0.0002"
+    },
+    {
+     "label": "Risk-adjusted top-10 excess per entry",
+     "value": "+1.05%",
+     "vs": "12-1 momentum +1.30% \u00b7 ATR rank -0.32%"
+    },
+    {
+     "label": "vs SPY per entry",
+     "value": "+0.74%",
+     "vs": "6/10 years positive"
+    },
+    {
+     "label": "Acceptance 2025-09\u21922026-07",
+     "value": "+0.28%",
+     "vs": "IC +0.0265"
+    },
+    {
+     "label": "CSCV PBO",
+     "value": "0.10",
+     "vs": "30 configurations"
+    }
+   ],
+   "caveats": [
+    "Top-10 is a noisy basket: ~half the trades lose",
+    "Signal weaker in 2022\u201325 than 2016\u201321"
+   ]
+  }
+ },
+ "validation": {
+  "date": "2026-09-09",
+  "validator": "pending \u2014 independent Lane V2",
+  "rating": "PENDING",
+  "reliance": "none yet",
+  "conditions": [],
+  "sections": {},
+  "observations": [],
+  "counts": {
+   "High": 0,
+   "Medium": 0,
+   "Low": 0
+  },
+  "summary": {
+   "verdict": "Independent validation not yet performed; developer self-validation only.",
+   "top_findings": [],
+   "may_use": [
+    "Ranked candidate list for the owner's discretionary swing selection"
+   ],
+   "must_not": [
+    "Autopilot book without the disaster stop; concentration in the unconstrained top-10 (lottery profile)"
+   ]
+  }
+ },
+ "artifacts": {
+  "walkforward": "results/walkforward_m022.json",
+  "feature_audit": "results/feature_audit_m022.json",
+  "calibration": "results/calibration_m022.json",
+  "pbo": "results/pbo_m022.json",
+  "probe": "probe/m022_probe.json",
+  "probe_audit": "probe/audit.json",
+  "dataset_meta": "results/dataset_meta.json",
+  "feature_dictionary": "results/feature_dictionary.json",
+  "trial_ledger": "results/trial_ledger.jsonl",
+  "experiments_log": "experiments.log",
+  "spec": "SPEC.md",
+  "benchmark_protocol": "docs/BENCHMARK_PROTOCOL.md"
+ },
+ "panels": {
+  "lift_bands": "results/lift_bands_xgb_A.json",
+  "calibration": "results/calibration_m022.json",
+  "backtest": "results/backtest_m022_xgb_A.json"
+ },
+ "monitoring_series": [
+  {
+   "name": "oos_ic_by_year",
+   "file": "results/walkforward_m022.json",
+   "key": "xgb_A.folds.<year>.screen.ic_mean",
+   "points": [
+    [
+     "2016",
+     0.0593
+    ],
+    [
+     "2017",
+     0.0231
+    ],
+    [
+     "2018",
+     0.0339
+    ],
+    [
+     "2019",
+     0.0426
+    ],
+    [
+     "2020",
+     0.0133
+    ],
+    [
+     "2021",
+     0.0079
+    ],
+    [
+     "2022",
+     -0.0296
+    ],
+    [
+     "2023",
+     0.0241
+    ],
+    [
+     "2024",
+     0.039
+    ],
+    [
+     "2025",
+     0.0344
+    ]
+   ]
+  },
+  {
+   "name": "oos_ra_top10_excess_pct_by_year",
+   "file": "results/walkforward_m022.json",
+   "key": "xgb_A.folds.<year>.sel.top10_ra_sector.excess_mean_pct",
+   "points": [
+    [
+     "2016",
+     1.455
+    ],
+    [
+     "2017",
+     -0.111
+    ],
+    [
+     "2018",
+     2.096
+    ],
+    [
+     "2019",
+     1.792
+    ],
+    [
+     "2020",
+     4.26
+    ],
+    [
+     "2021",
+     0.969
+    ],
+    [
+     "2022",
+     0.175
+    ],
+    [
+     "2023",
+     -0.572
+    ],
+    [
+     "2024",
+     0.194
+    ],
+    [
+     "2025",
+     -0.211
+    ]
+   ]
+  }
+ ],
+ "psi_alerts": [],
+ "outputs": {
+  "source": "results/scores_today.csv",
+  "ranking_column": "score_ra",
+  "screen_column": "pick",
+  "thesis_column": "thesis",
+  "top_n": 20,
+  "basket_k": 10,
+  "full_url": null,
+  "columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "rank_ra",
+    "label": "# (risk-adj.)"
+   },
+   {
+    "key": "pick",
+    "label": "Pick"
+   },
+   {
+    "key": "score",
+    "label": "Expected excess score",
+    "fmt": "0.000"
+   },
+   {
+    "key": "rank_pct",
+    "label": "Raw rank pct",
+    "fmt": "pct"
+   },
+   {
+    "key": "close",
+    "label": "Last close",
+    "fmt": "0.00"
+   },
+   {
+    "key": "stop_pct",
+    "label": "Disaster stop % (3\u00d7ATR)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "atr_pct14",
+    "label": "ATR %",
+    "fmt": "pct"
+   },
+   {
+    "key": "dvol_m",
+    "label": "$Vol/day $M",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_b",
+    "label": "Mcap $B",
+    "fmt": "0.0"
+   },
+   {
+    "key": "thesis",
+    "label": "Why"
+   }
+  ],
+  "full_columns": [
+   {
+    "key": "symbol",
+    "label": "Symbol",
+    "fmt": null
+   },
+   {
+    "key": "name",
+    "label": "Name",
+    "fmt": null
+   },
+   {
+    "key": "sector",
+    "label": "Sector",
+    "fmt": null
+   },
+   {
+    "key": "rank_ra",
+    "label": "# (risk-adj.)",
+    "fmt": null
+   },
+   {
+    "key": "rank_raw",
+    "label": "# (raw)",
+    "fmt": null
+   },
+   {
+    "key": "rank_pct",
+    "label": "Raw rank pct",
+    "fmt": "pct"
+   },
+   {
+    "key": "score",
+    "label": "Score",
+    "fmt": "0.000"
+   },
+   {
+    "key": "score_ra",
+    "label": "Score/ATR",
+    "fmt": "0.00"
+   },
+   {
+    "key": "pick",
+    "label": "Pick",
+    "fmt": null
+   },
+   {
+    "key": "eligible",
+    "label": "Eligible",
+    "fmt": null
+   },
+   {
+    "key": "close",
+    "label": "Last close",
+    "fmt": "0.00"
+   },
+   {
+    "key": "stop_pct",
+    "label": "Stop % (3\u00d7ATR)",
+    "fmt": "0.0"
+   },
+   {
+    "key": "atr_pct14",
+    "label": "ATR %",
+    "fmt": "pct"
+   },
+   {
+    "key": "dvol_m",
+    "label": "$Vol/day $M",
+    "fmt": "0.0"
+   },
+   {
+    "key": "mcap_b",
+    "label": "Mcap $B",
+    "fmt": "0.0"
+   },
+   {
+    "key": "rs_1m",
+    "label": "RS 1m",
+    "fmt": "pct"
+   },
+   {
+    "key": "px_52wh",
+    "label": "vs 52w high",
+    "fmt": "pct"
+   },
+   {
+    "key": "sue",
+    "label": "Earnings surprise \u03c3",
+    "fmt": "0.0"
+   },
+   {
+    "key": "share_chg_yoy",
+    "label": "Share count yoy",
+    "fmt": "pct"
+   },
+   {
+    "key": "thesis",
+    "label": "Why",
+    "fmt": null
+   }
+  ],
+  "stamp": {
+   "files": [
+    "results/scores_meta.json"
+   ],
+   "key": "as_of"
+  }
+ }
+}

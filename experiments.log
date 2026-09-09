@@ -1,3 +1,6 @@
 # experiments.log — append BEFORE each run: ts | lane | config | protocol | purpose
 2026-09-09 15:33 | D | build_dataset_m022 (STEP=5 weekly, 2003→, daily from 2025-09; y10/y21/y42 excess + close-entry; mfe/mae 21; X block) + build_blocks_m022 (E: EAR/abn vol/8-K flags; F: XBRL PIT SUE/margins/accruals/asset growth/shares/buybacks/mcap) | dataset build | P1
 2026-09-09 15:36 | H | run_wf.sh: 10 benchmarks + xgb_A/AEF/EF, ridge, LambdaMART, sector-neutral, y10/y42/close-entry labels, windows 2009/2016, seeds 11/23, depth 6, 1000 trees | walk-forward 2016-2025 + accept, 90d purge; production selection pre-registered = top-10 by score/ATR one-per-sector | P2
+2026-09-09 15:42 | D | blocks rebuilt after the share-count table bug (mcap-based ratios were empty); walk-forward restarted from scratch | fix, not a new configuration
+2026-09-09 15:57 | H | run_wf2.sh (after WF_DONE): core31 (Lane F2 core set) xgb/ridge/rank, from2011 windows | same walk-forward | parsimony + XBRL-era challengers, pre-registered
+2026-09-09 15:57 | F2 | LANE_F2 DONE: EF adds beyond A (8 features survive ATR+size controls); recency decay of IC 0.033 (16-21) -> 0.017 (22-25); core set 31; XBRL fits from 2011; dictionary sign corrections (ins_net_90 -, sbc_mcap +, overnight -)

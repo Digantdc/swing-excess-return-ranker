@@ -808,14 +808,14 @@
    "dates": 992
   },
   "si_dtc": {
-   "ic": NaN,
-   "icir": NaN,
+   "ic": null,
+   "icir": null,
    "coverage": 0.0,
    "dates": 0
   },
   "si_chg": {
-   "ic": NaN,
-   "icir": NaN,
+   "ic": null,
+   "icir": null,
    "coverage": 0.0,
    "dates": 0
   }

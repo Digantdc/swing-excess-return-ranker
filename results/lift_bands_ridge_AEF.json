@@ -1,0 +1,82 @@
+{
+ "config": "ridge_AEF",
+ "bands": [
+  {
+   "label": "top0.5%",
+   "upto": 0.005,
+   "excess_median_pct": 2.176867723464966,
+   "excess_min_pct": -1.96300208568573,
+   "share_pos_median": 0.5196805334394905,
+   "years_pos": 9,
+   "years": 10,
+   "accept_excess_pct": 2.1952908039093018,
+   "accept_share_pos": 0.4731610337972167
+  },
+  {
+   "label": "top1%",
+   "upto": 0.01,
+   "excess_median_pct": 1.0643219947814941,
+   "excess_min_pct": -2.485286235809326,
+   "share_pos_median": 0.4736369910282954,
+   "years_pos": 8,
+   "years": 10,
+   "accept_excess_pct": 1.9373817443847656,
+   "accept_share_pos": 0.4671698113207547
+  },
+  {
+   "label": "top2%",
+   "upto": 0.02,
+   "excess_median_pct": 1.0366337299346924,
+   "excess_min_pct": -1.3799012899398804,
+   "share_pos_median": 0.5058927772131872,
+   "years_pos": 9,
+   "years": 10,
+   "accept_excess_pct": 1.185608148574829,
+   "accept_share_pos": 0.4583960843373494
+  },
+  {
+   "label": "top5%",
+   "upto": 0.05,
+   "excess_median_pct": 0.8795890808105469,
+   "excess_min_pct": -1.3117259740829468,
+   "share_pos_median": 0.5108750489135889,
+   "years_pos": 8,
+   "years": 10,
+   "accept_excess_pct": 0.5035740733146667,
+   "accept_share_pos": 0.4555240793201133
+  },
+  {
+   "label": "top10%",
+   "upto": 0.1,
+   "excess_median_pct": 0.45332005620002747,
+   "excess_min_pct": -0.7596162557601929,
+   "share_pos_median": 0.49239633393041526,
+   "years_pos": 7,
+   "years": 10,
+   "accept_excess_pct": 0.03938513249158859,
+   "accept_share_pos": 0.4537285255805173
+  },
+  {
+   "label": "top20%",
+   "upto": 0.2,
+   "excess_median_pct": 0.22904741764068604,
+   "excess_min_pct": -0.3390570282936096,
+   "share_pos_median": 0.4860309712409637,
+   "years_pos": 7,
+   "years": 10,
+   "accept_excess_pct": 0.058071427047252655,
+   "accept_share_pos": 0.45357223774639377
+  },
+  {
+   "label": "rest",
+   "upto": 1.0,
+   "excess_median_pct": -0.08541224896907806,
+   "excess_min_pct": -0.5594073534011841,
+   "share_pos_median": 0.4875583564335577,
+   "years_pos": 1,
+   "years": 10,
+   "accept_excess_pct": -0.41777676343917847,
+   "accept_share_pos": 0.4455248556195673
+  }
+ ]
+}

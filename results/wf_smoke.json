@@ -746,14 +746,14 @@
   "folds": {
    "2023": {
     "screen": {
-     "ic_mean": NaN,
+     "ic_mean": null,
      "ic_ci": [
-      NaN,
-      NaN
+      null,
+      null
      ],
-     "ic_std": NaN,
-     "icir": NaN,
-     "ic_pos_share": NaN,
+     "ic_std": null,
+     "icir": null,
+     "ic_pos_share": null,
      "dates": 0,
      "d10_minus_d1_pct": 0.5077326893806458,
      "deciles_pct": [
@@ -890,14 +890,14 @@
    },
    "2024": {
     "screen": {
-     "ic_mean": NaN,
+     "ic_mean": null,
      "ic_ci": [
-      NaN,
-      NaN
+      null,
+      null
      ],
-     "ic_std": NaN,
-     "icir": NaN,
-     "ic_pos_share": NaN,
+     "ic_std": null,
+     "icir": null,
+     "ic_pos_share": null,
      "dates": 0,
      "d10_minus_d1_pct": 1.72615385055542,
      "deciles_pct": [
@@ -1034,14 +1034,14 @@
    },
    "2025": {
     "screen": {
-     "ic_mean": NaN,
+     "ic_mean": null,
      "ic_ci": [
-      NaN,
-      NaN
+      null,
+      null
      ],
-     "ic_std": NaN,
-     "icir": NaN,
-     "ic_pos_share": NaN,
+     "ic_std": null,
+     "icir": null,
+     "ic_pos_share": null,
      "dates": 0,
      "d10_minus_d1_pct": -2.7374911308288574,
      "deciles_pct": [
@@ -1178,14 +1178,14 @@
    },
    "accept": {
     "screen": {
-     "ic_mean": NaN,
+     "ic_mean": null,
      "ic_ci": [
-      NaN,
-      NaN
+      null,
+      null
      ],
-     "ic_std": NaN,
-     "icir": NaN,
-     "ic_pos_share": NaN,
+     "ic_std": null,
+     "icir": null,
+     "ic_pos_share": null,
      "dates": 0,
      "d10_minus_d1_pct": -0.1517375409603119,
      "deciles_pct": [

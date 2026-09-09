@@ -1,0 +1,71 @@
+{
+ "_doc": "M-022 picks by vintage (top-10 by score/ATR one per sector); entry next open; hold 21; stop 3xATR on closes; never deleted",
+ "vintages": [
+  {
+   "as_of": "2026-09-08",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "RNW",
+     "rank_ra": 1,
+     "score": 0.010992856,
+     "atr_pct": 0.011272861
+    },
+    {
+     "symbol": "NAVN",
+     "rank_ra": 42,
+     "score": 0.018958021,
+     "atr_pct": 0.05187905
+    },
+    {
+     "symbol": "ECO",
+     "rank_ra": 60,
+     "score": 0.0088893445,
+     "atr_pct": 0.034118447
+    },
+    {
+     "symbol": "ROST",
+     "rank_ra": 61,
+     "score": 0.005967451,
+     "atr_pct": 0.024074495
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 74,
+     "score": 0.005001466,
+     "atr_pct": 0.024363657
+    },
+    {
+     "symbol": "NESR",
+     "rank_ra": 79,
+     "score": 0.008722752,
+     "atr_pct": 0.044051845
+    },
+    {
+     "symbol": "CBL",
+     "rank_ra": 114,
+     "score": 0.00460989,
+     "atr_pct": 0.02787847
+    },
+    {
+     "symbol": "BFLY",
+     "rank_ra": 125,
+     "score": 0.012749111,
+     "atr_pct": 0.08032112
+    },
+    {
+     "symbol": "CGAU",
+     "rank_ra": 171,
+     "score": 0.0053945063,
+     "atr_pct": 0.039478805
+    },
+    {
+     "symbol": "NP",
+     "rank_ra": 184,
+     "score": 0.005546753,
+     "atr_pct": 0.042866148
+    }
+   ]
+  }
+ ]
+}

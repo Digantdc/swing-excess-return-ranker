@@ -1,0 +1,16 @@
+#!/bin/zsh
+# M-022 daily shadow scoring: runs after the M-021 job (09:05 SGT) has refreshed the shared panel. Rebuilds the weekly dataset
+# (~6 min), scores the last session, monitors, refreshes the platform feed. monitor runs on every exit path.
+set -uo pipefail
+PY="/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"; DASH="$DIR/../sp500-dashboard"
+export PYTHONWARNINGS=ignore; ts() { date '+%F %H:%M:%S'; }; RC=0
+finish() { "$PY" code/monitor_m022.py || echo "$(ts) monitor FAILED"; "$PY" "$DASH/pipeline/engine_models.py" >/dev/null 2>&1 || echo "$(ts) WARN engine"; echo "$(ts) end rc=$RC"; }
+trap finish EXIT
+echo "$(ts) start"
+HAVE=$("$PY" -c "import pandas as pd; d=pd.read_parquet('data/panel.parquet', columns=['date']); print(str(d.date.max().date()))")
+DONE=$("$PY" -c "import json,os; print(json.load(open('results/scores_meta.json')).get('as_of','') if os.path.exists('results/scores_meta.json') else '')")
+if [ "$DONE" = "$HAVE" ] && [ "${FORCE_RUN:-0}" != "1" ]; then echo "$(ts) already scored $HAVE"; exit 0; fi
+"$PY" code/build_dataset_m022.py > state/daily_build.log 2>&1 || { echo "$(ts) build A FAILED"; RC=1; exit 1; }
+"$PY" code/build_blocks_m022.py >> state/daily_build.log 2>&1 || { echo "$(ts) build blocks FAILED"; RC=1; exit 1; }
+"$PY" code/score_m022.py || { echo "$(ts) score FAILED"; RC=1; exit 1; }
+echo "$(ts) scored $("$PY" -c 'import json;m=json.load(open("results/scores_meta.json"));print(m["as_of"], m["picks"])')"
