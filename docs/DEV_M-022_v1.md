@@ -1,6 +1,6 @@
 # Model Development Document — Swing Excess-Return Ranker (M-022), version 1
 
-Owner/developer: Digant (built with Claude) · date 2026-09-09 · tier 2 · status: research, independent validation pending · champion `xgb_A` · data snapshot `data/panel.parquet` ending 2026-09-08, dataset built 2026-09-09 15:36 (code hash e0fc2a7) · files: `code/build_dataset_m022.py`, `code/build_blocks_m022.py`, `code/wf_m022.py`, `code/score_m022.py`, `code/finalize_m022.py`, lanes `code/f2_*.py`, `code/b2_*.py`, `code/c2_calib_pbo.py`.
+Owner/developer: Digant (built with Claude) · date 2026-09-09 · tier 2 · status: validated · champion `xgb_A` · data snapshot `data/panel.parquet` ending 2026-09-08, dataset built 2026-09-09 15:36 (code hash e0fc2a7) · files: `code/build_dataset_m022.py`, `code/build_blocks_m022.py`, `code/wf_m022.py`, `code/score_m022.py`, `code/finalize_m022.py`, lanes `code/f2_*.py`, `code/b2_*.py`, `code/c2_calib_pbo.py`.
 
 ## 1–2. Purpose, decision, business need, materiality
 **Owner's ask.** Turn M-021 into a high-performing model that picks the top 5–10 stocks for swing trading; I may choose the
@@ -74,13 +74,13 @@ Top features by |IC| vs y21 (floored): `sbc_mcap` (+0.026), `buyback_ttm` (+0.02
 | bench_atr | bench | y21 | 1 | -0.0114 | [-0.0429, +0.0219] | 4 | -0.32% | [-0.83%, +0.25%] | -0.53% | 4 | 0 | 0 | 0 | 1 |
 | bench_random | random | y21 | 1 | +0.0002 | [-0.0020, +0.0021] | 7 | -0.57% | [-1.17%, +0.03%] | -0.75% | 2 | 0 | 0 | 0 | 0 |
 
-30 configurations, 30 ledger entries. Champion rule (pre-registered): best pooled floored top10_ra_sector mean excess among configurations with IC CI > 0 and IC > 0 in >= 7/10 years; ties (< 0.3pp, the measured cadence artefact) resolved by parsimony. Production selection: PRE-REGISTERED (SPEC §3): top-10 by score / ATR14%, one per sector, >= $10M/day, close >= $5; enter next session (close preferred; gap >= 1xATR vetoed at the open), hold 21 sessions, disaster stop at close < entry - 3xATR14.
+30 configurations, 30 ledger entries. Champion selection: CHOSEN AFTER THE FACT (validation V-01/C1): no configuration passed the pre-registered S1 and S2 together, so the SPEC criteria select nothing; xgb_A is a stand-in picked from 30 configurations by a rule written after results (S1 without its 0.03 threshold, restricted to the 21-session label). Under the production selection it does not beat the 12-1 momentum benchmark (paired −0.25pp/entry, CI [−1.77, +1.11]; −6.5pp/yr at book level). Production selection (pre-registered in SPEC §3): PRE-REGISTERED (SPEC §3): top-10 by score / ATR14%, one per sector, >= $10M/day, close >= $5; enter next session (close preferred; gap >= 1xATR vetoed at the open), hold 21 sessions, disaster stop at close < entry - 3xATR14.
 
 ## 8. Training protocol
 Expanding walk-forward, annual refits 2016–2025, cutoff = 1 Jan − 90 days (21-session label purge + embargo), acceptance window 2025-09→2026-07 scored once by the model fitted through 2025-06; weekly cohorts (every 5th session, weekday rotating); XGBoost hyper-parameters frozen from M-001/M-021 (depth 4, 500 trees, η 0.03; depth-6 and 1000-tree variants logged); seeds 7/11/23; month-block bootstrap CIs.
 
 ## 9. Overfitting evidence
-CSCV PBO across 30 configurations on the production selection's per-entry net return: 0.10; deflated-Sharpe probability of the best-by-mean (`xgbrank_AEF`): 1.00. Seed variance (seeds 7/11/23) and capacity variants (depth 6, 1000 trees) in §7; multiple-testing deflation √(2 ln M) applies to every headline.
+CSCV PBO across 30 configurations on the production selection's per-entry net return: 0.10; deflated-Sharpe probability of the CHAMPION's per-entry series: 0.99 (tranche level; the book-level DSR from Lane B2 is 0.75–0.85, and 0.32 if the 5,184 grid cells are counted as trials — S4 FAILS). Seed variance (seeds 7/11/23) and capacity variants (depth 6, 1000 trees) in §7; multiple-testing deflation √(2 ln M) applies to every headline.
 
 ## 10. Performance (champion)
 | year | IC | ra-top10 excess | ra-top10 vs SPY | top-10 (unconstrained) excess |
@@ -112,4 +112,4 @@ Lane B2: 5,184-cell grid (selection × K × hold × stop × entry × floor × co
 Weekly scoring `code/score_m022.py` (list for the next session; close entry preferred; gap veto ≥ 1×ATR at the open; disaster stop 3×ATR); monitoring: freshness, coverage, top-30 overlap, settled 21-session outcomes vs the walk-forward bands; retrain quarterly or on a 2-quarter negative IC; Tier 2; independent validation (Lane V2) before any use beyond a candidate list.
 
 
-_Rendered 2026-09-09 18:43 by code/docs_m022.py._
+_Rendered 2026-09-09 19:20 by code/docs_m022.py._

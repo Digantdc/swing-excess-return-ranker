@@ -16,7 +16,11 @@ X = W.rank_transform(d, feats, by=("fdate", "sector") if cfg.get("sector_neutral
 itr = np.where(tr)[0]; isc = np.where(d.fdate == last)[0]
 log(f"champion {ch['config']} ({kind}, {len(feats)} feats) train {len(itr):,} rows through {d.fdate.iloc[itr].max().date()}; scoring {len(isc)} names at {last.date()}")
 if os.environ.get("QUICK"): cfg = dict(cfg, n_estimators=50)
-pred = W.fit_predict(kind, X.iloc[itr], np.clip(d[lab].values[itr], -0.5, 0.5), d.fdate.values[itr], X.iloc[isc], cfg)
+from scipy.stats import spearmanr
+preds = []
+for sd in ([7] if os.environ.get("QUICK") else [7, 11, 23]):          # C7: 3-seed ensemble; the seed spread is reported
+    preds.append(W.fit_predict(kind, X.iloc[itr], np.clip(d[lab].values[itr], -0.5, 0.5), d.fdate.values[itr], X.iloc[isc], dict(cfg, seed=sd)))
+pred = np.mean(preds, axis=0); seed_rho = float(np.mean([spearmanr(preds[i], preds[j]).correlation for i in range(len(preds)) for j in range(i + 1, len(preds))])) if len(preds) > 1 else None
 out = d.iloc[isc][["symbol", "sector", "atr_pct14", "log_dv20", "log_price", "rs_1m", "rs_3m", "px_52wh", "px_sma200", "beta_63", "exp_days_to_earn", "earn_covered", "ear_recent", "sue", "share_chg_yoy", "buyback_ttm", "sbc_mcap", "abn_vol_ear", "log_mcap_pit", "ew_r_63d", "breadth_200", "vix"]].copy()
 out["score"] = pred.astype("float32"); out["close"] = np.exp(out.log_price); out["dvol_m"] = np.exp(out.log_dv20) / 1e6; out["mcap_b"] = np.exp(out.log_mcap_pit) / 1e9
 out["floored"] = out.log_dv20 >= W.FLOOR; out["eligible"] = out.floored & (out.close >= 5)
@@ -25,6 +29,8 @@ out["rank_raw"] = out.score.rank(ascending=False, method="first").astype(int); o
 el = out[out.eligible].sort_values("score_ra", ascending=False); el["rank_ra"] = np.arange(1, len(el) + 1)
 sel = el.drop_duplicates("sector").head(10).symbol.tolist(); out["rank_ra"] = out.symbol.map(dict(zip(el.symbol, el.rank_ra)))
 out["pick"] = out.symbol.isin(sel); out["screen"] = out.pick
+mom = d.iloc[isc][["symbol", "sector", "r_12_1", "atr_pct14", "log_dv20", "log_price"]].copy(); mom = mom[(mom.log_dv20 >= W.FLOOR) & (np.exp(mom.log_price) >= 5)]
+mom["ra"] = mom.r_12_1 / mom.atr_pct14.clip(lower=0.01); bench_sel = mom.sort_values("ra", ascending=False).drop_duplicates("sector").head(10).symbol.tolist()
 out["stop_pct"] = 3 * out.atr_pct14 * 100; out["gap_veto_pct"] = out.atr_pct14 * 100
 uni = pd.read_csv(os.path.join(TV, "sp500-dashboard", "data", "universe.csv")); out["name"] = out.symbol.map(dict(zip(uni.symbol, uni.name))).fillna(out.symbol)
 def thesis(r):
@@ -36,11 +42,11 @@ def thesis(r):
     if r.ear_recent == 1: bits.append("earnings within 10 days")
     if pd.notna(r.exp_days_to_earn) and r.exp_days_to_earn <= 21: bits.append(f"next earnings expected in ~{int(r.exp_days_to_earn)}d")
     bits = [b for b in bits if b]
-    return s + ("; " + ", ".join(bits) if bits else "") + ". Hold 21 sessions; enter near the close."
+    return "SHADOW — unvalidated candidate list (validation: FIT WITH CONDITIONS as one input, NOT FIT as a book; does not beat 12-1 momentum). " + s + ("; " + ", ".join(bits) if bits else "") + ". Hold 21 sessions; enter near the close."
 out["thesis"] = out.apply(thesis, axis=1)
 cols = ["symbol", "name", "sector", "pick", "rank_ra", "rank_raw", "rank_pct", "score", "score_ra", "screen", "eligible", "close", "stop_pct", "gap_veto_pct", "atr_pct14", "dvol_m", "mcap_b", "rs_1m", "rs_3m", "px_52wh", "px_sma200", "beta_63", "sue", "share_chg_yoy", "buyback_ttm", "abn_vol_ear", "exp_days_to_earn", "thesis"]
 out = out.sort_values(["pick", "rank_ra"], ascending=[False, True]); out[cols].to_csv(os.path.join(ROOT, "results", "scores_today.csv"), index=False)
 joblib.dump({"champion": ch, "feats": feats, "kind": kind, "train_through": str(d.fdate.iloc[itr].max().date()), "n_train": int(len(itr)), "fitted": time.strftime("%Y-%m-%d %H:%M")}, os.path.join(ROOT, "models", "final_m022_meta.joblib"))
-meta = {"as_of": str(last.date()), "scored": int(len(out)), "eligible": int(out.eligible.sum()), "picks": sel, "champion": ch["config"], "kind": kind, "n_feats": len(feats), "train_rows": int(len(itr)), "train_through": str(d.fdate.iloc[itr].max().date()),
-        "regime": {"ew_r_63d": float(out.ew_r_63d.iloc[0]), "breadth_200": float(out.breadth_200.iloc[0]), "vix": float(out.vix.iloc[0]) if pd.notna(out.vix.iloc[0]) else None}, "ts": time.strftime("%Y-%m-%d %H:%M"), "quick": bool(os.environ.get("QUICK"))}
+meta = {"as_of": str(last.date()), "scored": int(len(out)), "eligible": int(out.eligible.sum()), "picks": sel, "bench_mom121_picks": bench_sel, "champion": ch["config"], "kind": kind, "n_feats": len(feats), "train_rows": int(len(itr)), "train_through": str(d.fdate.iloc[itr].max().date()),
+        "seed_ensemble": [7, 11, 23] if not os.environ.get("QUICK") else [7], "seed_rank_rho": seed_rho, "regime": {"ew_r_63d": float(out.ew_r_63d.iloc[0]), "breadth_200": float(out.breadth_200.iloc[0]), "vix": float(out.vix.iloc[0]) if pd.notna(out.vix.iloc[0]) else None}, "ts": time.strftime("%Y-%m-%d %H:%M"), "quick": bool(os.environ.get("QUICK"))}
 json.dump(meta, open(os.path.join(ROOT, "results", "scores_meta.json"), "w"), indent=1); log(f"picks: {sel}")

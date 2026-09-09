@@ -1,0 +1,149 @@
+{
+ "date": "2026-09-09",
+ "validator": "Lane V2 \u2014 independent validation (did not build the model)",
+ "rating_signal": "FIT WITH CONDITIONS",
+ "rating_book": "NOT FIT",
+ "reliance": "Limited. Use A (ranked candidate list for discretionary swing selection): reliance permitted as one input among several, alongside a 12-1 momentum ranking, once conditions C1-C5 are cleared. Use B (autopilot 10-name book to beat SPY): no reliance \u2014 the book carries beta 0.94, alpha \u22120.4%/yr with Newey\u2013West t = \u22120.08, and returned +0.28%/yr against SPY's +14.9% over 2021-2026.",
+ "conditions": [
+  {
+   "id": "C1",
+   "text": "Withdraw the word 'pre-registered' from the champion-selection rule in champion.json, DEV section 7 and the card, and re-state the champion as chosen after the fact from 30 configurations on a criterion that drops S1's 0.03 threshold (V-01).",
+   "owner": "Digant",
+   "due": "2026-09-16",
+   "status": "open"
+  },
+  {
+   "id": "C2",
+   "text": "Correct the card and DEV: status must not say 'validated signal' (0 of 30 configurations pass S1 and S2 together; the champion fails S1, S3 and S4); add S4 with the champion's own book-level DSR (0.75-0.85, not xgbrank_AEF's 1.00); fix the inputs description and top-feature table to the champion's actual 94 block-A features; re-state materiality at $336k (V-02, V-03, V-07, V-10).",
+   "owner": "Digant",
+   "due": "2026-09-16",
+   "status": "open"
+  },
+  {
+   "id": "C3",
+   "text": "Publish the paired benchmark result \u2014 champion minus 12-1 momentum = \u22120.25pp/entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level \u2014 in the card headline and in the vendor pack, and stop claiming value over the single-feature ladder until the model beats it with a CI above it, which is the rule BENCHMARK_PROTOCOL section 4 imposes on outside vendors (V-04).",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  },
+  {
+   "id": "C4",
+   "text": "Replace the 'the model beats its universe, the universe lagged SPY' reconciliation with the two-period split: 2016-2020 book +28.6%/yr vs SPY +16.0% and EW +15.2%; 2021-2026 book +0.28%/yr vs SPY +14.9% and EW +9.7% \u2014 the book lost to its own pond by 9.4pp/yr in the recent half (V-05).",
+   "owner": "Digant",
+   "due": "2026-09-16",
+   "status": "open"
+  },
+  {
+   "id": "C5",
+   "text": "Mark the live daily output as shadow/unvalidated on the platform surface until C1-C4 are closed; keep picks_log.json accumulating settled vintages, and add settled-vintage rank IC, a PSI panel and a rolling comparison against bench_mom121 to monitor_m022.py (V-14, V-18).",
+   "owner": "Digant",
+   "due": "2026-09-16",
+   "status": "open"
+  },
+  {
+   "id": "C6",
+   "text": "Before any economic claim is re-quoted: rebuild the EDGAR CIK-to-symbol map from historical filings (it matches 0% of delisted names, so earn_covered/fund_covered encode survival) or drop those flags; quantify the true attrition of the floored universe against the 2.3% of names the panel lets die; add a one-session lag to XBRL filed dates (V-06, V-13).",
+   "owner": "Digant",
+   "due": "2026-12-09",
+   "status": "open"
+  },
+  {
+   "id": "C7",
+   "text": "Ship the 3-seed ensemble specified in SPEC \u2014 a seed change swaps 3 of the 10 picks (rank rho 0.919) \u2014 and report the seed spread beside the headline (V-09).",
+   "owner": "Digant",
+   "due": "2026-09-30",
+   "status": "open"
+  }
+ ],
+ "counts": {
+  "High": 6,
+  "Medium": 8,
+  "Low": 5
+ },
+ "high_findings": [
+  "V-01 The champion-selection rule labelled 'pre-registered' is not in SPEC and was written at 16:51, after seven configurations' results were on disk; it is S1 with the IC>=0.03 threshold removed plus a label==y21 restriction, exactly the two edits that admit xgb_A and exclude the two better-performing configurations then visible.",
+  "V-02 No configuration of 30 passes S1 and S2 together; the champion fails S1, S3 and S4, so SPEC's own 'validated signal' fallback (S1-S2 pass, S3 fails) does not apply \u2014 yet the card status claims it.",
+  "V-03 S4 is absent from the gates and the DSR quoted (1.00) is for a different configuration, computed on 486 four-fold-overlapping tranches; the champion's book-level DSR is 0.75-0.85 and 0.32 counting the 5,184 grid cells, all below 0.90. Under the project's own sqrt(2 ln M) rule the +1.05% clears the 30-config threshold (0.78pp) but not the full-search one (1.23pp).",
+  "V-04 Champion minus 12-1 momentum on the pre-registered production selection = \u22120.248pp/entry, CI [\u22121.771, +1.113]; at book level \u22126.5pp/yr. BENCHMARK_PROTOCOL section 4 requires exactly this test, with a CI above the benchmark, of any vendor \u2014 the incumbent fails it.",
+  "V-05 The 'bad pond' reconciliation reverses in the recent half: 2021-2026 the book returned +0.28%/yr against SPY +14.9% AND against its own equal-weight universe +9.7%, underperforming its pond by 9.4pp/yr; full-period CAGR 12.0% vs the daily-rebalanced equal-weight universe 12.1%, alpha t = \u22120.08.",
+  "V-06 The panel is ~95% survivor-only over the whole test decade (0.65% of floored 2016-2025 rows come from names that ever delist), recovered delistings are flat-padded at zero volume, and the EDGAR symbol map matches 0% of the 153 delisted names \u2014 so earn_covered (a champion input) and fund_covered (F2's #5 feature) encode 'still listed in 2026'."
+ ],
+ "replication": {
+  "verdict": "Full replication. Every headline statistic reproduced from the saved OOS predictions with independently written code, to the fourth decimal.",
+  "tolerance": "returns and IC to <= 1e-4 absolute; selection membership and today's picks exact; CI bounds differ only by bootstrap draw count (developer 400, validator 2000).",
+  "pooled_rank_IC": {
+   "dev": "+0.0244 [+0.0067, +0.0435]",
+   "validator": "+0.0244 [+0.0055, +0.0431]"
+  },
+  "ra_top10_excess_per_entry_pct": {
+   "dev": 1.05,
+   "validator": 1.05
+  },
+  "ra_top10_vs_spy_pct": {
+   "dev": 0.738,
+   "validator": 0.739
+  },
+  "unconstrained_top10_excess_pct": {
+   "dev": 3.312,
+   "validator": 3.312
+  },
+  "top10_atr5_excess_pct": {
+   "dev": 0.763,
+   "validator": 0.763
+  },
+  "top5_ra_sector_excess_pct": {
+   "dev": 1.806,
+   "validator": 1.806
+  },
+  "acceptance_ra_top10": {
+   "dev": "+0.28% excess / +0.86% vs SPY",
+   "validator": "+0.282% / +0.861%, CI [-1.32, +1.91]"
+  },
+  "bench_mom121_ra_top10_excess_pct": {
+   "dev": 1.298,
+   "validator": 1.298
+  },
+  "per_year_IC_2016_2025": "identical to 4 dp for all ten folds; also identical for bench_mom121, xgb_AEF, xgb_AEF_y10, xgb_AEF_y42, xgbrank_AEF",
+  "book_level": {
+   "dev_CAGR_pct": 12.0,
+   "validator_CAGR_pct": 11.97,
+   "dev_beta": 0.94,
+   "validator_beta": 0.943,
+   "dev_alpha_t_NW": -0.08,
+   "validator_alpha_t_NW": -0.08,
+   "dev_paired_vs_mom121_pp": -7.0,
+   "validator_paired_vs_mom121_pp": -6.47
+  },
+  "production_scorer": "Independent refit of the champion configuration (own rank transform, own XGBoost fit, seed 7) reproduces results/scores_today.csv with Spearman rho = 1.0000 across all 2,918 scored names and 1.000 on a random 300; all ten picks identical (RNW, NAVN, ECO, ROST, IRDM, NESR, CBL, BFLY, CGAU, NP). Seed 11 gives rho 0.919 and swaps 3 of the 10.",
+  "hand_recomputation": "y21 / r_o1_c21 exact on 3 random rows (diff 0.0); r_21d and Wilder ATR14 exact on the same rows; SUE exact (diff < 2.2e-8) with the filing-date join confirmed at 40-76 days of age; EAR reproduces to 7e-5 - 2.6e-4 with the after-open acceptance rule confirmed correct on all three (one pre-open acceptance reacting same day, two after-close reacting next session).",
+  "code_scan": "shift(-) appears only in the label block (build_dataset_m022.py lines 285-305); no negative shift in any feature. Rank transform is within-date for cross-sectional inputs and expanding-window for the 14 date-level inputs \u2014 no cross-date leakage. Purge/embargo (1 Jan minus 90 days) exceeds the 21-session label. Training uses only weekly rows (daily==0); the 256 acceptance dates are never pooled into a training or OOS-year fold."
+ },
+ "sections": {
+  "conceptual_soundness": "A 21-session within-date-demeaned excess return is a coherent rank estimand but not the estimand for a book judged vs SPY: the label says nothing about the universe's own return, and that universe lagged SPY by 6.7pp/yr. Lengthening the horizon and dropping the take-profit answer M-021 correctly. But the champion rule was written after results existed, and as written the criteria select nothing.",
+  "data_quality": "Labels and block-A features reproduce exactly from the raw panel; the EDGAR after-open reaction rule is correct; XBRL uses first-filing dates. Two defects: the universe is ~95% survivor-only across the test decade, recovered delistings flat-padded at zero volume; and the EDGAR symbol map matches 0% of delisted names, so coverage flags encode survival. XBRL lacks the 8-K block's time-of-day guard.",
+  "implementation": "The harness is clean: no negative shifts outside labels, within-date ranks, expanding percentiles for date-level inputs, adequate purge/embargo, acceptance rows never pooled. The production scorer reproduces exactly. Weaknesses: single seed rather than the specified 3-seed ensemble, an undefined ordering for negative scores in score/ATR, and unguarded NaNs in the owner-facing thesis text.",
+  "replication": "Complete. Pooled and per-year rank IC, all four selections, the acceptance window, the benchmark ladder, the book CAGR/beta/alpha and today's ten picks all reproduce from independently written code to <= 1e-4 (ranks exact). No unexplained discrepancy was found in any reported number.",
+  "backtesting": "Lane B2's book engine is confirmed independently (CAGR 11.97% vs 12.0%, beta 0.943 vs 0.94, alpha t \u22120.08 both). The book is a beta-0.94 portfolio with no alpha: \u22123.4pp/yr against SPY on CAGR, Sharpe 0.57 vs 0.89, drawdown \u221241% vs \u221234%. Split in half, +28.6%/yr in 2016-2020 and +0.28%/yr in 2021-2026 \u2014 the second half also lost to its own equal-weight universe by 9.4pp/yr.",
+  "benchmarking": "The ladder is well built and the protocol offered to vendors is fair. The champion beats random (+1.62pp, CI > 0) and 1-month reversal (+1.01pp, CI > 0) but not 12-1 momentum (\u22120.25pp, CI [\u22121.77, +1.11]) \u2014 the very test the protocol imposes on vendors. Nulls confirm the rule is not doing the work: constant score / ATR one-per-sector returns \u22120.74% and the ten lowest-ATR names \u22120.72%.",
+  "sensitivity": "Robust to cost (+0.24% vs SPY at 50bp; negative only at 100bp), entry (close +1.07% vs open +1.05%), gap veto (+1.11%) and floor ($100M +0.80%). Fragile to the risk control: an ATR<=5% cap halves it to +0.46%, <=3% kills it (+0.07%), and the 3xATR stop costs 0.26pp/entry vs SPY and takes years-above-SPY from 6 to 4. K is inert above 12 (only 12 sectors). Seeds move the same statistic twofold.",
+  "monitoring": "A monitor exists and runs daily (freshness, coverage, top-30 overlap, settled 21-session outcomes with a RED at n>=60 and mean-net CI below zero) \u2014 better than the brief assumed. It cannot fire the documented retrain trigger (no settled-vintage IC is computed), has no input-drift/PSI panel, and never compares the settled picks with the benchmark this validation shows to be decisive.",
+  "governance": "Documentation is unusually complete for one day: 18 sections, trial ledger, experiments log, probe, vendor protocol. The failures are accuracy and self-application \u2014 a champion rule called pre-registered that is not, a status the criteria do not support, S4 missing with another config's DSR quoted, inputs misdescribed, materiality 4x low, a live daily job while the rating reads PENDING."
+ },
+ "may_use": [
+  "As one input among several into the owner's discretionary swing shortlist, in the 25% momentum sleeve, provided a 12-1 momentum ranking is run beside it and the two lists are compared before selection.",
+  "As a research artefact and as the incumbent in the vendor benchmark, provided the champion's own failure of BENCHMARK_PROTOCOL section 4 is disclosed to every entrant.",
+  "As the source of a settled-vintage outcome log (picks_log.json) \u2014 the forward record is the most useful evidence this model can now produce."
+ ],
+ "must_not": [
+  "Be run as an autopilot 10-name book expected to beat SPY: alpha \u22120.4%/yr with t = \u22120.08, +0.28%/yr against SPY's +14.9% over 2021-2026, drawdown 1.23x SPY at 0.64x its Sharpe.",
+  "Be described as a 'validated signal', as having met its pre-registered criteria, or as chosen by a pre-registered champion rule.",
+  "Be claimed to add value over 12-1 momentum, or to beat any benchmark on the strength of the full-decade average without the 2016-2020 / 2021-2026 split.",
+  "Have its 2016-2025 economics re-quoted after the EDGAR survival-coverage defect is fixed without re-running the walk-forward.",
+  "Be sized on the card's $80k materiality figure while the tested book requires $336k."
+ ],
+ "top_findings": [
+  "The champion was picked by a rule written after the results were visible, and that rule is S1 with its threshold removed \u2014 which matters because, applied as pre-registered, the criteria select nothing at all: 0 of 30 configurations pass S1 and S2 together.",
+  "On the pre-registered production selection the 94-feature model does not beat a one-line 12-1 momentum rule (\u22120.25pp/entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level) \u2014 the exact test the project imposes on outside vendors.",
+  "The 'we beat our universe, the universe lagged SPY' defence reverses in the recent half: since 2021 the book returned +0.28%/yr against SPY's +14.9% and against its own equal-weight universe's +9.7%."
+ ]
+}

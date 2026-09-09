@@ -34,3 +34,8 @@ function `evaluate`) computes everything else. Vendors do not receive the labels
 ## 6. Disclosures required of every entrant
 Data sources and their point-in-time treatment · survivorship handling (this panel: delistings recovered 2016→ only) ·
 training window · number of configurations tried · seeds · whether any threshold or selection rule was set after seeing OOS data.
+
+## 7. Incumbent result (2026-09-09, after independent validation)
+The M-022 champion (`xgb_A`) does **not** clear §4 against the single-feature ladder: champion minus 12-1 momentum on the
+production selection = −0.25pp per entry, CI [−1.77, +1.11]; −6.5pp/yr at book level. Book vs SPY 2016–2020 +12.6pp/yr,
+2021–2026 −14.6pp/yr. Any entrant is scored on exactly this footing; the incumbent's own failure is the bar being set honestly.

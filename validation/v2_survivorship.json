@@ -1,0 +1,175 @@
+{
+ "panel_end": "2026-09-08",
+ "symbols_in_dataset": 3268,
+ "symbols_dead": 127,
+ "row_share_dead": 0.0061,
+ "survivorship_by_era": [
+  {
+   "era": "2003-2010",
+   "rows": 274661,
+   "share_dead_rows": 0.0059,
+   "names": 1211,
+   "names_dead": 17,
+   "mean_r21_alive_pct": 0.922,
+   "mean_r21_dead_pct": -0.145,
+   "mean_y21_alive_pct": -0.077,
+   "mean_y21_dead_pct": -0.969
+  },
+  {
+   "era": "2011-2015",
+   "rows": 245631,
+   "share_dead_rows": 0.0091,
+   "names": 1483,
+   "names_dead": 23,
+   "mean_r21_alive_pct": 0.493,
+   "mean_r21_dead_pct": 0.273,
+   "mean_y21_alive_pct": -0.02,
+   "mean_y21_dead_pct": -0.188
+  },
+  {
+   "era": "2016-2020",
+   "rows": 333196,
+   "share_dead_rows": 0.0072,
+   "names": 1975,
+   "names_dead": 34,
+   "mean_r21_alive_pct": 1.533,
+   "mean_r21_dead_pct": 1.966,
+   "mean_y21_alive_pct": -0.036,
+   "mean_y21_dead_pct": 0.474
+  },
+  {
+   "era": "2021-2025",
+   "rows": 416292,
+   "share_dead_rows": 0.0025,
+   "names": 2617,
+   "names_dead": 28,
+   "mean_r21_alive_pct": 0.592,
+   "mean_r21_dead_pct": -5.907,
+   "mean_y21_alive_pct": -0.033,
+   "mean_y21_dead_pct": -5.735
+  }
+ ],
+ "rows_dropped_matured21": 62417,
+ "rows_dropped_matured21_dead_names": 0,
+ "dead_name_final21_return": {
+  "n": 127,
+  "mean_pct": 0.0,
+  "median_pct": 0.0,
+  "share_neg": 0.0,
+  "p05_pct": 0.0
+ },
+ "coverage_by_survival_pooled": {
+  "earn_cov": {
+   "false": 0.5016999840736389,
+   "true": 0.0
+  },
+  "fund_cov": {
+   "false": 0.5708000063896179,
+   "true": 0.0
+  },
+  "rows": {
+   "false": 1262521,
+   "true": 7259
+  }
+ },
+ "coverage_by_era_survival": [
+  {
+   "era": "2003-2010",
+   "dead": false,
+   "rows": 273041,
+   "earn_covered": 0.429,
+   "fund_covered": 0.008,
+   "mean_y21_pct": -0.077
+  },
+  {
+   "era": "2003-2010",
+   "dead": true,
+   "rows": 1620,
+   "earn_covered": 0.0,
+   "fund_covered": 0.0,
+   "mean_y21_pct": -0.969
+  },
+  {
+   "era": "2011-2015",
+   "dead": false,
+   "rows": 243400,
+   "earn_covered": 0.515,
+   "fund_covered": 0.656,
+   "mean_y21_pct": -0.02
+  },
+  {
+   "era": "2011-2015",
+   "dead": true,
+   "rows": 2231,
+   "earn_covered": 0.0,
+   "fund_covered": 0.0,
+   "mean_y21_pct": -0.188
+  },
+  {
+   "era": "2016-2020",
+   "dead": false,
+   "rows": 330809,
+   "earn_covered": 0.523,
+   "fund_covered": 0.745,
+   "mean_y21_pct": -0.036
+  },
+  {
+   "era": "2016-2020",
+   "dead": true,
+   "rows": 2387,
+   "earn_covered": 0.0,
+   "fund_covered": 0.0,
+   "mean_y21_pct": 0.474
+  },
+  {
+   "era": "2021-2025",
+   "dead": false,
+   "rows": 415271,
+   "earn_covered": 0.524,
+   "fund_covered": 0.752,
+   "mean_y21_pct": -0.033
+  },
+  {
+   "era": "2021-2025",
+   "dead": true,
+   "rows": 1021,
+   "earn_covered": 0.0,
+   "fund_covered": 0.0,
+   "mean_y21_pct": -5.735
+  }
+ ],
+ "univariate_fund_covered": {
+  "ic_mean": 0.0162,
+  "ic_pos_share": 0.558,
+  "mean_y21_by_flag_pct": {
+   "0.0": -0.11,
+   "1.0": -0.017
+  }
+ },
+ "univariate_earn_covered": {
+  "ic_mean": 0.007,
+  "ic_pos_share": 0.547,
+  "mean_y21_by_flag_pct": {
+   "0.0": -0.061,
+   "1.0": -0.021
+  }
+ },
+ "weekly_cohorts": {
+  "n_dates": 1141,
+  "gap_days_median": 7.0,
+  "gap_days_p95": 8.0,
+  "dow_mix": {
+   "3": 249,
+   "4": 236,
+   "2": 226,
+   "1": 224,
+   "0": 206
+  }
+ },
+ "daily_rows": {
+  "n_dates": 256,
+  "first": "2025-09-02",
+  "last": "2026-09-08",
+  "overlap_with_weekly_dates": 0
+ }
+}

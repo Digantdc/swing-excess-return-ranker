@@ -1,0 +1,460 @@
+{
+ "by_year": [
+  {
+   "seg": "2016",
+   "rows": 57825,
+   "dates": 50,
+   "ic": 0.0593,
+   "excess_pct": 1.455,
+   "ci_lo": -0.086,
+   "ci_hi": 3.151,
+   "vs_spy_pct": 0.965,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2017",
+   "rows": 63827,
+   "dates": 51,
+   "ic": 0.0231,
+   "excess_pct": -0.111,
+   "ci_lo": -1.061,
+   "ci_hi": 0.928,
+   "vs_spy_pct": -0.236,
+   "n_sel_dates": 51
+  },
+  {
+   "seg": "2018",
+   "rows": 67865,
+   "dates": 50,
+   "ic": 0.0339,
+   "excess_pct": 2.096,
+   "ci_lo": 0.102,
+   "ci_hi": 4.438,
+   "vs_spy_pct": 1.665,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2019",
+   "rows": 68464,
+   "dates": 50,
+   "ic": 0.0426,
+   "excess_pct": 1.792,
+   "ci_lo": -0.466,
+   "ci_hi": 4.234,
+   "vs_spy_pct": 1.374,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2020",
+   "rows": 75207,
+   "dates": 51,
+   "ic": 0.0133,
+   "excess_pct": 4.26,
+   "ci_lo": 0.277,
+   "ci_hi": 8.769,
+   "vs_spy_pct": 5.273,
+   "n_sel_dates": 51
+  },
+  {
+   "seg": "2021",
+   "rows": 83838,
+   "dates": 50,
+   "ic": 0.0079,
+   "excess_pct": 0.969,
+   "ci_lo": -0.955,
+   "ci_hi": 2.813,
+   "vs_spy_pct": 0.044,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2022",
+   "rows": 86625,
+   "dates": 50,
+   "ic": -0.0296,
+   "excess_pct": 0.175,
+   "ci_lo": -3.288,
+   "ci_hi": 3.987,
+   "vs_spy_pct": 0.224,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2023",
+   "rows": 85076,
+   "dates": 50,
+   "ic": 0.0241,
+   "excess_pct": -0.572,
+   "ci_lo": -2.915,
+   "ci_hi": 1.563,
+   "vs_spy_pct": -1.49,
+   "n_sel_dates": 50
+  },
+  {
+   "seg": "2024",
+   "rows": 94282,
+   "dates": 51,
+   "ic": 0.039,
+   "excess_pct": 0.194,
+   "ci_lo": -0.619,
+   "ci_hi": 1.063,
+   "vs_spy_pct": -0.415,
+   "n_sel_dates": 51
+  },
+  {
+   "seg": "2025",
+   "rows": 66456,
+   "dates": 33,
+   "ic": 0.0344,
+   "excess_pct": -0.211,
+   "ci_lo": -1.802,
+   "ci_hi": 1.336,
+   "vs_spy_pct": -0.313,
+   "n_sel_dates": 33
+  },
+  {
+   "seg": "accept",
+   "rows": 529518,
+   "dates": 235,
+   "ic": 0.0265,
+   "excess_pct": 0.282,
+   "ci_lo": -1.324,
+   "ci_hi": 1.908,
+   "vs_spy_pct": 0.861,
+   "n_sel_dates": 235
+  }
+ ],
+ "by_regime": [
+  {
+   "seg": "ew63d_down",
+   "rows": 256479,
+   "dates": 160,
+   "ic": 0.0258,
+   "excess_pct": 0.875,
+   "ci_lo": -0.689,
+   "ci_hi": 2.756,
+   "vs_spy_pct": 1.108,
+   "n_sel_dates": 160
+  },
+  {
+   "seg": "ew63d_up",
+   "rows": 492986,
+   "dates": 326,
+   "ic": 0.0238,
+   "excess_pct": 1.136,
+   "ci_lo": 0.393,
+   "ci_hi": 1.981,
+   "vs_spy_pct": 0.56,
+   "n_sel_dates": 326
+  },
+  {
+   "seg": "vixLow",
+   "rows": 229969,
+   "dates": 145,
+   "ic": 0.0305,
+   "excess_pct": 0.484,
+   "ci_lo": -0.614,
+   "ci_hi": 1.55,
+   "vs_spy_pct": -0.3,
+   "n_sel_dates": 145
+  },
+  {
+   "seg": "vixMid",
+   "rows": 226491,
+   "dates": 145,
+   "ic": 0.0123,
+   "excess_pct": 1.312,
+   "ci_lo": -0.006,
+   "ci_hi": 2.819,
+   "vs_spy_pct": 1.056,
+   "n_sel_dates": 145
+  },
+  {
+   "seg": "vixHigh",
+   "rows": 235180,
+   "dates": 146,
+   "ic": 0.0185,
+   "excess_pct": 1.213,
+   "ci_lo": -0.415,
+   "ci_hi": 3.127,
+   "vs_spy_pct": 1.415,
+   "n_sel_dates": 146
+  }
+ ],
+ "ic_by_segment": {
+  "atr_t": [
+   {
+    "seg": "atrLow",
+    "rows": 249827,
+    "ic": 0.025,
+    "ic_lo": 0.0055,
+    "ic_hi": 0.0434,
+    "mean_y21_pct": -0.341
+   },
+   {
+    "seg": "atrMid",
+    "rows": 249657,
+    "ic": 0.0197,
+    "ic_lo": 0.004,
+    "ic_hi": 0.0348,
+    "mean_y21_pct": -0.069
+   },
+   {
+    "seg": "atrHigh",
+    "rows": 249981,
+    "ic": 0.0285,
+    "ic_lo": 0.0134,
+    "ic_hi": 0.044,
+    "mean_y21_pct": 0.289
+   }
+  ],
+  "sz_t": [
+   {
+    "seg": "szSmall",
+    "rows": 205538,
+    "ic": 0.0208,
+    "ic_lo": 0.0024,
+    "ic_hi": 0.0383,
+    "mean_y21_pct": 0.283
+   },
+   {
+    "seg": "szMid",
+    "rows": 205395,
+    "ic": 0.0141,
+    "ic_lo": -0.0053,
+    "ic_hi": 0.0336,
+    "mean_y21_pct": -0.16
+   },
+   {
+    "seg": "szLarge",
+    "rows": 205706,
+    "ic": 0.0259,
+    "ic_lo": 0.0041,
+    "ic_hi": 0.047,
+    "mean_y21_pct": -0.217
+   }
+  ],
+  "earn_t": [
+   {
+    "seg": "earn 11-45d",
+    "rows": 153587,
+    "ic": 0.0154,
+    "ic_lo": -0.0064,
+    "ic_hi": 0.0367,
+    "mean_y21_pct": -0.118
+   },
+   {
+    "seg": "earn<=10d",
+    "rows": 54395,
+    "ic": 0.023,
+    "ic_lo": -0.0049,
+    "ic_hi": 0.0504,
+    "mean_y21_pct": -0.042
+   },
+   {
+    "seg": "earn>45d",
+    "rows": 182891,
+    "ic": 0.0198,
+    "ic_lo": -0.0015,
+    "ic_hi": 0.0411,
+    "mean_y21_pct": 0.066
+   },
+   {
+    "seg": "noEarnData",
+    "rows": 358592,
+    "ic": 0.0259,
+    "ic_lo": 0.0065,
+    "ic_hi": 0.045,
+    "mean_y21_pct": -0.061
+   }
+  ],
+  "sector": [
+   {
+    "seg": "Communication Services",
+    "rows": 26935,
+    "ic": 0.0264,
+    "ic_lo": 0.0005,
+    "ic_hi": 0.053,
+    "mean_y21_pct": -0.204
+   },
+   {
+    "seg": "Consumer Discretionary",
+    "rows": 93018,
+    "ic": 0.0224,
+    "ic_lo": 0.0029,
+    "ic_hi": 0.0425,
+    "mean_y21_pct": 0.086
+   },
+   {
+    "seg": "Consumer Staples",
+    "rows": 34720,
+    "ic": 0.0261,
+    "ic_lo": 0.0028,
+    "ic_hi": 0.0503,
+    "mean_y21_pct": -0.592
+   },
+   {
+    "seg": "Energy",
+    "rows": 38610,
+    "ic": 0.0482,
+    "ic_lo": 0.02,
+    "ic_hi": 0.077,
+    "mean_y21_pct": -0.112
+   },
+   {
+    "seg": "Financials",
+    "rows": 107739,
+    "ic": 0.006,
+    "ic_lo": -0.0196,
+    "ic_hi": 0.0307,
+    "mean_y21_pct": 0.057
+   },
+   {
+    "seg": "Health Care",
+    "rows": 88837,
+    "ic": 0.0231,
+    "ic_lo": 0.0018,
+    "ic_hi": 0.045,
+    "mean_y21_pct": -0.333
+   },
+   {
+    "seg": "Industrials",
+    "rows": 114054,
+    "ic": 0.0206,
+    "ic_lo": -0.0014,
+    "ic_hi": 0.041,
+    "mean_y21_pct": 0.139
+   },
+   {
+    "seg": "Information Technology",
+    "rows": 111543,
+    "ic": 0.0222,
+    "ic_lo": 0.0029,
+    "ic_hi": 0.0417,
+    "mean_y21_pct": 0.433
+   },
+   {
+    "seg": "Materials",
+    "rows": 52591,
+    "ic": 0.0226,
+    "ic_lo": -0.004,
+    "ic_hi": 0.0504,
+    "mean_y21_pct": 0.124
+   },
+   {
+    "seg": "Real Estate",
+    "rows": 49783,
+    "ic": 0.023,
+    "ic_lo": -0.0093,
+    "ic_hi": 0.0546,
+    "mean_y21_pct": -0.706
+   },
+   {
+    "seg": "Unknown",
+    "rows": 5589,
+    "ic": NaN,
+    "ic_lo": NaN,
+    "ic_hi": NaN,
+    "mean_y21_pct": -1.718
+   },
+   {
+    "seg": "Utilities",
+    "rows": 26046,
+    "ic": 0.0251,
+    "ic_lo": 0.0008,
+    "ic_hi": 0.0503,
+    "mean_y21_pct": -0.401
+   }
+  ]
+ },
+ "paired_vs_benchmarks": {
+  "bench_mom121": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": 1.298,
+   "diff_pct": -0.248,
+   "diff_ci_pct": [
+    -1.771,
+    1.113
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": -0.498,
+   "diff_vs_spy_ci_pct": [
+    -1.999,
+    0.908
+   ]
+  },
+  "bench_rev1m": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": 0.037,
+   "diff_pct": 1.013,
+   "diff_ci_pct": [
+    0.115,
+    1.97
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": 0.959,
+   "diff_vs_spy_ci_pct": [
+    0.027,
+    1.847
+   ]
+  },
+  "bench_resid": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": 0.454,
+   "diff_pct": 0.596,
+   "diff_ci_pct": [
+    -0.645,
+    1.89
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": 0.408,
+   "diff_vs_spy_ci_pct": [
+    -0.924,
+    1.653
+   ]
+  },
+  "bench_random": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": -0.571,
+   "diff_pct": 1.621,
+   "diff_ci_pct": [
+    0.606,
+    2.789
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": 1.486,
+   "diff_vs_spy_ci_pct": [
+    0.441,
+    2.54
+   ]
+  },
+  "xgbrank_AEF": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": 2.791,
+   "diff_pct": -1.741,
+   "diff_ci_pct": [
+    -3.885,
+    0.142
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": -1.616,
+   "diff_vs_spy_ci_pct": [
+    -3.956,
+    0.356
+   ]
+  },
+  "xgb_AEF_y10": {
+   "champ_excess_pct": 1.05,
+   "bench_excess_pct": 0.874,
+   "diff_pct": 0.176,
+   "diff_ci_pct": [
+    -0.497,
+    0.911
+   ],
+   "paired_dates": 486,
+   "diff_vs_spy_pct": -0.006,
+   "diff_vs_spy_ci_pct": [
+    -0.772,
+    0.733
+   ]
+  }
+ }
+}

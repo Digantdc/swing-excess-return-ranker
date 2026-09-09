@@ -1,0 +1,120 @@
+{
+ "model": "M-022",
+ "validator": "Lane V2 (independent)",
+ "date": "2026-09-09",
+ "observations": [
+  {"id": "V-01", "severity": "High", "area": "Conceptual soundness / governance",
+   "observation": "The champion-selection rule ('best pooled floored top10_ra_sector mean excess among configurations with IC CI > 0 and IC > 0 in >= 7/10 years; ties < 0.3pp resolved by parsimony') is labelled PRE-REGISTERED in results/champion.json, docs/DEV_M-022_v1.md section 7 and the model card, but it appears nowhere in SPEC.md (committed 15:36 with the scaffold, git e0fc2a7). It was first written in code/pick_champion.py at 16:51, by which time walk-forward results were already on disk for bench_*, xgb_A (15:53), xgb_AEF (16:04), xgb_EF (16:07), ridge_AEF (16:09), xgbrank_AEF (16:24), xgb_AEF_secneutral (16:36) and xgb_AEF_y10 (16:46). The rule is S1 with the IC >= 0.03 threshold removed, plus a label == y21 restriction. Those two edits are exactly what admits xgb_A (IC 0.0244) while excluding xgb_AEF_y10 (S2 and S3 both pass) and bench_mom121 (S2 and S3 both pass, higher excess). SPEC itself pre-registers only the production selection, the objective, the book and S1-S5; it never says how to choose among configurations.",
+   "risk": "The headline configuration was chosen by a criterion constructed with knowledge of the outcomes. Any statistic attached to that choice is selection-inflated by an unquantified amount, and the project's own honesty rules (SPEC section 1, BENCHMARK_PROTOCOL section 6) are breached.",
+   "recommendation": "Remove the word 'pre-registered' from the champion rule everywhere it appears. Either (a) re-state the champion as 'chosen after the fact from 30 configurations, on a criterion that relaxes S1' and deflate every headline accordingly, or (b) freeze a genuinely pre-registered rule in SPEC before the next walk-forward and re-run.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-02", "severity": "High", "area": "Conceptual soundness / success criteria",
+   "observation": "No configuration of the 30 passes S1 and S2 together. S1 is passed by four (xgb_AEF_y42 0.0432, xgb_AEF_from2011 0.0331, xgb_AEF_from2009 0.0311, xgb_AEF_deep6 0.0307) and every one of them fails S2. S2 is passed by five (xgbrank_AEF +2.79%, bench_mom121 +1.30%, xgb_A +1.05%, xgb_AEF_y10 +0.87%, xgb_AEF_c0 +0.80%) and every one of them fails S1. The champion xgb_A fails S1 (IC 0.0244 < 0.030), fails S3 and fails S4; it passes S2 and S5. SPEC section 0 states the fallback: 'If S1-S2 pass but S3 fails, the deliverable is a validated signal ... and not a book' - that condition is not met, so the pre-registered scheme yields no deliverable at all. The card nevertheless carries status 'research - validated signal (rank use)'.",
+   "risk": "The status line and the DEV summary assert a conclusion the pre-registered criteria do not support; a reader (or a vendor benchmarked against this) is told a bar was cleared that was not.",
+   "recommendation": "Change the status to 'research - pre-registered criteria not met (S1, S3, S4 fail; S2, S5 pass); ranking power measured but below the registered threshold'. Report the S1-and-S2 crosstab (0 of 30) in DEV section 7.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-03", "severity": "High", "area": "Overfitting evidence (S4)",
+   "observation": "S4 (deflated-Sharpe probability >= 0.9 and CSCV PBO <= 0.3) is missing from the gates dictionary in results/walkforward_m022.json, results/champion.json and the model card, all of which carry only S1/S2/S3/S5. The evidence quoted for it in DEV section 9 is 'deflated-Sharpe probability of the best-by-mean (xgbrank_AEF): 1.00' - a different configuration, computed by code/c2_calib_pbo.py on 486 weekly entries whose 21-session labels overlap roughly four-fold, so T is inflated about 4x and the z-statistic about 2x. On the non-overlapping daily book P&L, Lane B2 puts the champion's DSR at 0.754 (17 trials), 0.847 (using the dispersion of the 30 books) and 0.320 (counting the 5,184 grid cells); my own recomputation over the 30 books built here gives 0.784. All are below 0.90. Separately, under the developer's own sqrt(2 ln M) deflation, the champion's +1.05%/entry (naive SE 0.298pp, t 3.52) needs 0.78pp to clear M = 30 configurations and 1.23pp to clear M = 5,214 - it clears the first and fails the second.",
+   "risk": "S4 fails on every defensible construction and is reported as passing (or not reported at all). The overfitting evidence in the card overstates the model's robustness.",
+   "recommendation": "Add S4 to the gates dictionary with the champion's own book-level DSR. Fix c2_calib_pbo.py to use an effective sample size (entries / overlap, ~121) or the daily book series. State both deflation thresholds beside the headline.",
+   "owner": "Digant", "due": "2026-09-30", "status": "open"},
+
+  {"id": "V-04", "severity": "High", "area": "Benchmarking",
+   "observation": "The champion does not beat the best single-feature benchmark. On the pre-registered production selection, paired month-block bootstrap over the same 486 dates: champion minus bench_mom121 (12-1 momentum) = -0.248pp per entry, 95% CI [-1.771, +1.113] (champion +1.05%, benchmark +1.30%). At book level on the shared daily P&L: -6.47pp a year, CI [-23.3, +8.4] (my computation; Lane B2 reports -7.0pp, CI [-23.7, +8.6]). The champion does beat random (+1.62pp, CI [+0.61, +2.79]) and 1-month reversal (+1.01pp, CI [+0.12, +1.97]). docs/BENCHMARK_PROTOCOL.md section 4 states the rule the project imposes on outside vendors: 'A vendor model must beat the best single-feature benchmark on the production selection with a CI above it to claim value.' The champion fails that test on both the point estimate and the CI.",
+   "risk": "The 94-feature learner adds nothing measurable over a one-line momentum rule under the rule the project itself will use to judge competitors. Claiming value would apply a standard to vendors that the incumbent does not meet.",
+   "recommendation": "State the paired result in the card's headline block and in the vendor pack. Do not claim value over 12-1 momentum. Before the next version, test whether the model adds anything conditional on the momentum score (e.g. residualise the score on r_12_1 and re-measure).",
+   "owner": "Digant", "due": "2026-09-30", "status": "open"},
+
+  {"id": "V-05", "severity": "High", "area": "Performance / limitations",
+   "observation": "The developer's central reconciliation - 'the model beats its universe; the book loses to SPY only because the universe lagged SPY by 6.7pp' - is a full-decade average that reverses in the recent half. Splitting the shared daily book P&L: 2016-2020 book +28.6%/yr vs SPY +16.0% and vs the equal-weight universe index +15.2% (CI on the SPY gap [-0.25, +24.6]pp); 2021-2026 book +0.28%/yr vs SPY +14.9% and vs the same equal-weight universe +9.7% (CI [-22.8, +0.08]pp). In the last 5.7 years the book underperformed its own pond by 9.4pp a year. Over the whole period the champion's CAGR (12.0%) is indistinguishable from the daily-rebalanced equal-weight universe (12.1%), and its alpha to SPY is -0.4%/yr with Newey-West t = -0.08 at beta 0.94. Per entry the same split shows +1.90% average excess in 2016-2020 against +0.11% in 2021-2025, and -0.39pp/entry versus SPY since 2021.",
+   "risk": "The stated reason for underperformance ('bad pond') is not the operative one in the period a user would live in. Presenting the decade average invites deployment on the strength of 2016-2020, and 2020 alone contributes +4.26% of the champion's per-entry excess.",
+   "recommendation": "Replace the reconciliation paragraph in DEV section 10 and the card caveats with the two-period split, including the vs-equal-weight comparison. Quote the champion CAGR against the daily-rebalanced equal-weight index, not only against the tranche-book version of it.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-06", "severity": "High", "area": "Data - survivorship and informative missingness",
+   "observation": "The universe is close to survivor-only across the whole test decade, not only pre-2017 as disclosed. Of 3,351 panel symbols only 184 stop trading before 2026-06; of the 2,686 names in the floored 2016-2025 sample only 61 (2.3%) ever die, contributing 0.65% of rows, and only 0.125% of rows sit within twelve months of a name's last real bar. Recovered delistings appear as TradingView '~D' tickers whose prices are flat-padded at zero volume to the panel end, so the terminal move is truncated at the last traded bar. Independently: the EDGAR 8-K store's symbol mapping matches 59% of surviving names and exactly 0% of the 153 delisted ones, so earn_covered and fund_covered are 0.000 for every dead name in every era while running 0.50/0.57 for survivors. fund_covered is Lane F2's number-5 feature by |IC| (+0.0224) and earn_covered is one of the champion's 94 inputs, so a flag that cannot be 1 for a company that later delists sits inside the model. The leak is bounded by the small dead-row share and cannot explain the +1.05% headline, but the 'delistings recovered 2016->' disclosure materially overstates what the data contains.",
+   "risk": "Economics measured on a universe that excludes almost all losers; a coverage feature that encodes future listing status; F2's 'uncovered names underperform' conclusion is partly this artefact.",
+   "recommendation": "Quantify the true attrition of the floored universe and state the recovery rate achieved (about 1 in 15 of expected attrition). Rebuild the EDGAR CIK-to-symbol map from historical filings rather than a current ticker snapshot, or drop earn_covered/fund_covered from the feature set and re-measure. Restrict all economic claims to the disclosed limitation.",
+   "owner": "Digant", "due": "2026-12-09", "status": "open"},
+
+  {"id": "V-07", "severity": "Medium", "area": "Documentation accuracy",
+   "observation": "The model card misdescribes the champion's inputs. summary.method and summary.inputs say the 94 features are 'price/volume/regime (A), 8-K events + earnings reaction (E), XBRL point-in-time fundamentals (F)'; xgb_A is block A only and contains no XBRL fundamental (no sue, buyback_ttm, sbc_mcap, share_chg_yoy). development.features.top lists ten features of which eight are EF features the champion never sees. classification/complexity.rationale says 'ML on 137 point-in-time features'. summary.universe says '~2,300 names' against a measured mean of 1,542 floored names per date over 2016-2025. Block A does contain seven EDGAR-derived inputs (days_since_earn, exp_days_to_earn, earn_window, earn_recent, earn_covered, ins_net_90, ins_nbuy_90), so the champion is not 'price/volume only' either.",
+   "risk": "A reader of the card believes the champion trades on fundamentals and earnings surprise; it does not. The feature-evidence table describes a different model.",
+   "recommendation": "Make finalize_m022.py derive the inputs description and the top-feature table from the champion's own feature list, not from the full audit. Correct the feature count in complexity.rationale and the universe size.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-08", "severity": "Medium", "area": "Calibration",
+   "observation": "code/c2_calib_pbo.py cuts deciles on each year's pooled scores (pd.qcut over the whole year) rather than within each formation date, which mixes the cross-section with the time series and is inconsistent with the within-date-demeaned label and the within-date rank IC. Recomputed within date: pooled deciles run -0.348, -0.256, -0.183, -0.157, -0.119, -0.109, -0.092, +0.084, +0.121, +0.654 (%), d10-d1 = +1.00pp, median across years +1.15pp, worst year -0.68pp; C2 reports median +1.58 / min -1.54. Zero of ten years are fully monotone (agrees with the card); seven of ten have d10 > d1; the mean rank correlation between decile and realised excess is 0.50; 2021, 2022 and 2023 all had d10 <= d1. Deciles 1 to 7 are indistinguishable, so the object is a top-decile flag rather than a rank. The lift bands themselves are computed within date and reproduce exactly (years_pos and accept_excess match to the decimal); their 'excess_median_pct' column is a median across years of per-year means and is not defined anywhere in the card.",
+   "risk": "The published decile calibration is not the statistic the model is built to produce, and three consecutive years of no top-decile lift is understated.",
+   "recommendation": "Compute deciles within date. Publish the 2021-2023 gap explicitly. Define the lift-band median column in the card.",
+   "owner": "Digant", "due": "2026-09-30", "status": "open"},
+
+  {"id": "V-09", "severity": "Medium", "area": "Implementation - seed stability",
+   "observation": "SPEC and DEV specify a 3-seed ensemble for the champion class; code/score_m022.py fits a single model at seed 7. Refitting the identical configuration at seed 11 gives Spearman 0.919 against the seed-7 scores across 2,918 names and changes 3 of the 10 production picks (7 of 10 overlap). The developer's own seed sweep on xgb_AEF spans +0.28% (seed 11), +0.57% (seed 23) and +0.61% (seed 7) per entry - a 2.2x range on a statistic whose champion value is +1.05%.",
+   "risk": "A third of the delivered book is seed noise, and the champion's headline carries a seed component of the same order as the differences the champion rule discriminates on.",
+   "recommendation": "Ship the 3-seed ensemble as specified (average the ranks), and report the seed spread of the champion's own headline beside it.",
+   "owner": "Digant", "due": "2026-09-30", "status": "open"},
+
+  {"id": "V-10", "severity": "Medium", "area": "Governance - materiality and tier",
+   "observation": "materiality.rationale reads '~$80k in 10 x $8k positions across overlapping tranches in the 25% momentum sleeve', rated Medium. Lane B2's book - the one whose economics are quoted - runs $336,000 (21/5 x 10 x $8,000), i.e. 4.2 overlapping tranches and up to 42 open positions. The capital at risk in the tested configuration is 4x the figure on the card.",
+   "risk": "Tier and materiality are set on a number that does not match the tested deployment, understating the control requirement.",
+   "recommendation": "Re-state materiality at $336k fully deployed (or state the intended smaller deployment and re-run the book at that size), and re-confirm the tier.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-11", "severity": "Medium", "area": "Conceptual soundness - the production selection",
+   "observation": "SPEC says 'one name per industry'; the implementation is one name per GICS sector, of which the universe has 12 including an 'Unknown' bucket. With K = 10 the constraint binds almost completely: K = 15, 20 and 30 all return the identical +0.897% because only 12 names are ever available, the mean number of sectors used per date is 10.0, the picks sit at the 2.4th percentile of the score distribution rather than the 0.65th, and only 24.5% of production picks also appear in the unconstrained top-10. The rule discards roughly two thirds of the measured signal: unconstrained top-10 +3.31%, score one-per-sector +2.59%, score/ATR one-per-sector +1.05%. Testing the rule with no model at all (constant score / ATR, one per sector) returns -0.74% and the ten lowest-ATR names return -0.72%, so the rule is not itself the source of the return - but it is the binding constraint on how much signal survives, and no alternative risk control (beta budget, ATR budget, two per sector, sector-relative scoring) was tested against it.",
+   "risk": "The production number that must clear the +0.8% bar is an artefact of a diversification constraint chosen from the probe audit and never compared with alternatives; it clears the bar by 0.25pp.",
+   "recommendation": "Rename the constraint honestly ('one per sector', not industry) in SPEC and the card, and pre-register a comparison of two or three risk controls that keep more of the signal before the next version.",
+   "owner": "Digant", "due": "2026-10-15", "status": "open"},
+
+  {"id": "V-12", "severity": "Medium", "area": "Acceptance window",
+   "observation": "The acceptance window (2025-09 -> 2026-08) was scored once per configuration, i.e. 30 times, and S5 is reported for all 30, so it is not an untouched single-use holdout at the level of the model choice. Its 235 daily formation dates carry overlapping 21-session horizons, giving roughly 11 independent windows; my recomputation gives +0.282% excess with month-block CI [-1.32, +1.91] and +0.861% vs SPY. The card and DEV present '+0.28% excess, +0.86% vs SPY' with no CI as confirmatory evidence.",
+   "risk": "A statistic that cannot distinguish +2% from -1% is presented as confirmation.",
+   "recommendation": "Publish the acceptance CI, state the effective number of independent windows, and note that the window was consumed by 30 configurations.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-13", "severity": "Medium", "area": "Data - point-in-time",
+   "observation": "The E block handles filing time-of-day correctly: 8-K acceptance timestamps are converted to New York time and an after-open acceptance reacts on the next session (verified by hand on three rows - EAR reproduces to 2.6e-4, the residual being a second equal-weight index in the codebase, see V-16). The F block has no equivalent guard: pit_join takes the last XBRL fact with filed <= fdate, and the XBRL 'filed' field carries no time. In this store 55% of 8-K acceptances are after 16:00 ET and periodic reports are typically filed after the close, so any row whose newest fact was filed on the formation date itself embeds up to one session of look-ahead. 26.9% of the 112,000 diluted-EPS facts were filed on a date that is also a formation date, though only the small subset of rows where that filing is the newest one is affected. SUE reproduces exactly (diff < 2.2e-8) on three hand-checked rows.",
+   "risk": "A small, undisclosed and asymmetric look-ahead in the fundamentals block; the champion does not use it, but every AEF configuration and the whole F2 audit do.",
+   "recommendation": "Require filed < fdate (one-session lag) for XBRL facts, or attach an acceptance timestamp. Disclose the asymmetry between the E and F blocks in the card assumptions.",
+   "owner": "Digant", "due": "2026-12-09", "status": "open"},
+
+  {"id": "V-14", "severity": "Medium", "area": "Governance - deployment before validation",
+   "observation": "A launchd job com.digant.m022.daily is installed and code/run_daily_m022.sh rebuilds the dataset, scores, runs code/monitor_m022.py and refreshes the platform feed (engine_models.py) daily; results/monitoring/latest.json, history.jsonl and picks_log.json already exist. The card status is 'research ... independent validation pending' and validation.rating is PENDING.",
+   "risk": "An unvalidated model is producing a live weekly pick list into the platform surface.",
+   "recommendation": "Either mark the surfaced output clearly as shadow/unvalidated until the conditions in this report are cleared, or hold the platform feed. Keep the picks_log running - the settled-vintage record is the most valuable evidence this model can generate from here.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-15", "severity": "Low", "area": "Implementation - output quality",
+   "observation": "310 of the 2,248 eligible names (13.8%) have no point-in-time market cap, and the owner-facing thesis string prints it unguarded: 428 of the 2,918 rows in results/scores_today.csv contain 'mcap $nanB', including 3 of the 10 current picks (RNW, ECO, CGAU).",
+   "risk": "The deliverable the owner reads carries visible NaNs; missing size is silently invisible rather than flagged.",
+   "recommendation": "Guard the thesis formatter and surface missing PIT size as an explicit 'size unknown' tag.",
+   "owner": "Digant", "due": "2026-09-16", "status": "open"},
+
+  {"id": "V-16", "severity": "Low", "area": "Data - internal consistency",
+   "observation": "Two different equal-weight indices exist in the build. build_dataset_m022.py builds EWI from every non-ETF panel symbol; build_blocks_m022.py rebuilds it from the symbols that appear in the dataset. The EAR feature's abnormal-return benchmark is therefore the second one, whose composition is defined by names that qualified for the dataset at some point over the whole sample. Hand recomputation of EAR reproduces to 7e-5 - 2.6e-4 rather than exactly.",
+   "risk": "Small, but the EAR benchmark's constituent set is not point-in-time and the two indices could drift apart in a future rebuild.",
+   "recommendation": "Build the equal-weight index once, in one place, from a point-in-time eligible set, and import it.",
+   "owner": "Digant", "due": "2026-12-09", "status": "open"},
+
+  {"id": "V-17", "severity": "Low", "area": "Production selection - definition",
+   "observation": "The production key is score / max(ATR14%, 1%). For a negative score the ordering inverts: a more volatile name ranks ahead of a less volatile one at the same negative score. Materially harmless here - 2 of 4,860 production picks over 2016-2025 had a negative score - but the rule is undefined rather than merely rare.",
+   "risk": "A regime in which the top of the cross-section is negative (a broad-selloff date) would invert the risk adjustment exactly when it matters.",
+   "recommendation": "Define the key on the within-date percentile of the score, or on max(score, 0) / ATR, and note the change as a definitional fix rather than a tuning choice.",
+   "owner": "Digant", "due": "2026-10-15", "status": "open"},
+
+  {"id": "V-18", "severity": "Low", "area": "Monitoring",
+   "observation": "code/monitor_m022.py exists and runs (freshness, coverage, top-30 overlap, settled 21-session outcomes with a RED at n >= 60 and a mean-net CI below zero), which is more than the brief assumed. Gaps: the stated retrain trigger is 'two consecutive quarters of negative walk-forward IC on settled vintages' but the monitor never computes an IC on settled vintages; there is no input-drift or PSI monitoring (card psi_alerts is empty) despite 94 rank inputs whose coverage has drifted historically; and nothing compares the settled picks with the 12-1 momentum benchmark, which is the comparison this validation shows to be decisive.",
+   "risk": "The documented retrain trigger cannot fire; the model can drift below its benchmark without any alert.",
+   "recommendation": "Add settled-vintage rank IC, a PSI panel on the top 20 inputs, and a rolling settled-outcome comparison against bench_mom121 to monitor_m022.py before any reliance.",
+   "owner": "Digant", "due": "2026-10-15", "status": "open"},
+
+  {"id": "V-19", "severity": "Low", "area": "Feature definition / owner-facing text",
+   "observation": "exp_days_to_earn = 91 - days_since_earn is a quarterly-cadence proxy that the builder's own dictionary flags as 'the true next date is not point-in-time knowable here'. It is one of the champion's 94 inputs and it drives the thesis line 'next earnings expected in ~Nd', which reads to the owner as a scheduled fact rather than an estimate.",
+   "risk": "The owner may size or time a trade around an inferred date that can be weeks wrong.",
+   "recommendation": "Label the field as an estimate in the thesis text, or source the confirmed next-earnings date.",
+   "owner": "Digant", "due": "2026-09-30", "status": "open"}
+ ]
+}

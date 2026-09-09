@@ -102,13 +102,31 @@
  "sector_neutral": false,
  "seed": 7,
  "selection_rule": "PRE-REGISTERED (SPEC \u00a73): top-10 by score / ATR14%, one per sector, >= $10M/day, close >= $5; enter next session (close preferred; gap >= 1xATR vetoed at the open), hold 21 sessions, disaster stop at close < entry - 3xATR14.",
- "champion_rule": "best pooled floored top10_ra_sector mean excess among configurations with IC CI > 0 and IC > 0 in >= 7/10 years; ties (< 0.3pp, the measured cadence artefact) resolved by parsimony",
+ "champion_rule": "CHOSEN AFTER THE FACT (validation V-01/C1): no configuration passed the pre-registered S1 and S2 together, so the SPEC criteria select nothing; xgb_A is a stand-in picked from 30 configurations by a rule written after results (S1 without its 0.03 threshold, restricted to the 21-session label). Under the production selection it does not beat the 12-1 momentum benchmark (paired \u22120.25pp/entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level).",
  "gates": {
   "S1_ic": false,
   "S1_ic_years_pos": 9,
   "S2_excess": true,
   "S3_book": false,
-  "S5_accept_same_sign": true
+  "S5_accept_same_sign": true,
+  "S4_dsr_book": {
+   "ledger_trials": 17,
+   "primary": {
+    "dsr": 0.7535536904978806,
+    "sr_ann": 0.5689818213634589,
+    "expected_max_sr_ann": 0.35376389497795574,
+    "n_trials": 17,
+    "trial_sr_std_ann": 0.1935151814585396
+   },
+   "with_grid_trials": {
+    "dsr": 0.32023483718126083,
+    "sr_ann": 0.5689818213634589,
+    "expected_max_sr_ann": 0.7155672170811802,
+    "n_trials": 5201,
+    "trial_sr_std_ann": 0.1935151814585396
+   }
+  },
+  "S4_pass": false
  },
  "lift_bands": [
   {
@@ -189,5 +207,5 @@
    "accept_share_pos": 0.4434904308873821
   }
  ],
- "chosen": "2026-09-09 18:40"
+ "chosen": "2026-09-09 19:15"
 }

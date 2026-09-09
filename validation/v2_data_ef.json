@@ -1,0 +1,106 @@
+{
+ "accept_time_mix_all8k": {
+  "after close >16:00": 0.549,
+  "pre-open <09:30": 0.2522,
+  "intraday 09:30-16:00": 0.1987
+ },
+ "accept_time_mix_earn8k": {
+  "after close": 0.5015,
+  "pre-open": 0.3735,
+  "intraday": 0.1251
+ },
+ "ear_recompute": [
+  {
+   "symbol": "FIVN",
+   "fdate": "2017-05-05",
+   "event_day": "2017-05-03",
+   "accepted": "2017-05-03 20:16:28+00:00",
+   "after_open": true,
+   "reaction_day": "2017-05-04",
+   "avail_day": "2017-05-05",
+   "avail_le_fdate": true,
+   "stored_ear": 0.13951420783996582,
+   "hand_ear": 0.1395876407623291,
+   "abs_diff": 7.343292236328125e-05,
+   "stored_abn_vol": 3.5004069805145264,
+   "hand_abn_vol_window_from_i": 3.556983709335327,
+   "hand_abn_vol_window_from_ri": 3.5004069805145264,
+   "stored_days_since_ear": 0.0
+  },
+  {
+   "symbol": "FHN",
+   "fdate": "2011-08-08",
+   "event_day": "2011-07-28",
+   "accepted": "2011-07-28 20:01:24+00:00",
+   "after_open": true,
+   "reaction_day": "2011-07-29",
+   "avail_day": "2011-08-01",
+   "avail_le_fdate": true,
+   "stored_ear": -0.00651472806930542,
+   "hand_ear": -0.006776928901672363,
+   "abs_diff": 0.00026220083236694336,
+   "stored_abn_vol": 0.9067030549049377,
+   "hand_abn_vol_window_from_i": 0.9011141657829285,
+   "hand_abn_vol_window_from_ri": 0.9067030549049377,
+   "stored_days_since_ear": 7.0
+  },
+  {
+   "symbol": "FITB",
+   "fdate": "2017-02-01",
+   "event_day": "2017-01-24",
+   "accepted": "2017-01-24 11:58:08+00:00",
+   "after_open": false,
+   "reaction_day": "2017-01-24",
+   "avail_day": "2017-01-25",
+   "avail_le_fdate": true,
+   "stored_ear": -0.006837368011474609,
+   "hand_ear": -0.006627678871154785,
+   "abs_diff": 0.00020968914031982422,
+   "stored_abn_vol": 1.6972086429595947,
+   "hand_abn_vol_window_from_i": 1.6972086429595947,
+   "hand_abn_vol_window_from_ri": 1.6972086429595947,
+   "stored_days_since_ear": 7.0
+  }
+ ],
+ "sue_recompute": [
+  {
+   "symbol": "NRG",
+   "fdate": "2016-07-20",
+   "stored_sue": 0.0841314047574997,
+   "hand_sue": 0.08413140313673538,
+   "abs_diff": 1.6207643144250383e-09,
+   "filed": "2016-05-05",
+   "period_end": "2016-03-31",
+   "age_days": 76,
+   "filed_le_fdate": true,
+   "filed_equals_fdate": false
+  },
+  {
+   "symbol": "QSR",
+   "fdate": "2021-12-13",
+   "stored_sue": 0.8723949193954468,
+   "hand_sue": 0.8723948990750562,
+   "abs_diff": 2.0320390592409865e-08,
+   "filed": "2021-10-25",
+   "period_end": "2021-09-30",
+   "age_days": 49,
+   "filed_le_fdate": true,
+   "filed_equals_fdate": false
+  },
+  {
+   "symbol": "YUMC",
+   "fdate": "2020-04-07",
+   "stored_sue": 0.19066543877124786,
+   "hand_sue": 0.19066543661375518,
+   "abs_diff": 2.1574926845069342e-09,
+   "filed": "2020-02-27",
+   "period_end": "2019-12-31",
+   "age_days": 40,
+   "filed_le_fdate": true,
+   "filed_equals_fdate": false
+  }
+ ],
+ "xbrl_facts_filed_on_a_formation_date": 30176,
+ "xbrl_facts_total": 112000,
+ "xbrl_same_day_share": 0.2694
+}

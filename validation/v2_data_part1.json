@@ -1,0 +1,72 @@
+{
+ "label_recompute": [
+  {
+   "fdate": "2009-08-20",
+   "symbol": "EOG",
+   "stored_r_o1_c21": 0.09615659713745117,
+   "hand_r_o1_c21": 0.09615659713745117,
+   "abs_diff": 0.0,
+   "stored_y21": 0.02608524262905121,
+   "hand_y21_vs_date_mean": 0.02608524262905121,
+   "date_mean_r": 0.07007135450839996,
+   "entry_open_stored": 37.07499313354492,
+   "entry_open_hand": 37.07499313354492,
+   "exit_date": "2009-09-21",
+   "sessions_held": 21
+  },
+  {
+   "fdate": "2007-12-27",
+   "symbol": "APD",
+   "stored_r_o1_c21": -0.1035497784614563,
+   "hand_r_o1_c21": -0.1035497784614563,
+   "abs_diff": 0.0,
+   "stored_y21": -0.027232207357883453,
+   "hand_y21_vs_date_mean": -0.027232207357883453,
+   "date_mean_r": -0.07631757110357285,
+   "entry_open_stored": 94.28096771240234,
+   "entry_open_hand": 94.28096771240234,
+   "exit_date": "2008-01-29",
+   "sessions_held": 21
+  },
+  {
+   "fdate": "2013-06-14",
+   "symbol": "AWI",
+   "stored_r_o1_c21": -0.002969205379486084,
+   "hand_r_o1_c21": -0.002969205379486084,
+   "abs_diff": 0.0,
+   "stored_y21": -0.034880731254816055,
+   "hand_y21_vs_date_mean": -0.034880731254816055,
+   "date_mean_r": 0.03191152587532997,
+   "entry_open_stored": 43.782249450683594,
+   "entry_open_hand": 43.782249450683594,
+   "exit_date": "2013-07-16",
+   "sessions_held": 21
+  }
+ ],
+ "feature_A_recompute": [
+  {
+   "symbol": "EOG",
+   "fdate": "2009-08-20",
+   "stored_r_21d": 0.03025221824645996,
+   "hand_r_21d": 0.03025221824645996,
+   "stored_atr_pct14": 0.03372332453727722,
+   "hand_atr_pct14_wilder": 0.03372332409243275
+  },
+  {
+   "symbol": "APD",
+   "fdate": "2007-12-27",
+   "stored_r_21d": 0.07872498035430908,
+   "hand_r_21d": 0.07872498035430908,
+   "stored_atr_pct14": 0.024123458191752434,
+   "hand_atr_pct14_wilder": 0.024123458579394595
+  },
+  {
+   "symbol": "AWI",
+   "fdate": "2013-06-14",
+   "stored_r_21d": -0.06391769647598267,
+   "hand_r_21d": -0.06391769647598267,
+   "stored_atr_pct14": 0.027572568506002426,
+   "hand_atr_pct14_wilder": 0.02757256760562058
+  }
+ ]
+}

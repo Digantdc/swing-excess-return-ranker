@@ -1,0 +1,47 @@
+{
+ "n_scored": 2918,
+ "rho_all": 0.9999999999999999,
+ "rho_300_random": 1.0,
+ "rho_seed7_vs_seed11": 0.9187820424410076,
+ "pearson_all": 1.0,
+ "mine_picks": [
+  "RNW",
+  "NAVN",
+  "ECO",
+  "ROST",
+  "IRDM",
+  "NESR",
+  "CBL",
+  "BFLY",
+  "CGAU",
+  "NP"
+ ],
+ "dev_picks": [
+  "RNW",
+  "NAVN",
+  "ECO",
+  "ROST",
+  "IRDM",
+  "NESR",
+  "CBL",
+  "BFLY",
+  "CGAU",
+  "NP"
+ ],
+ "overlap": 10,
+ "seed11_picks": [
+  "RNW",
+  "NAVN",
+  "ECO",
+  "ROST",
+  "BFLY",
+  "IRDM",
+  "PUMP",
+  "CBL",
+  "AAMI",
+  "CHEF"
+ ],
+ "train_rows": 1943304,
+ "last_fdate": "2026-09-08",
+ "overlap_seed7_seed11": 7
+}
