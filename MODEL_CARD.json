@@ -645,7 +645,11 @@
     "Have its 2016-2025 economics re-quoted after the EDGAR survival-coverage defect is fixed without re-running the walk-forward.",
     "Be sized on the card's $80k materiality figure while the tested book requires $336k."
    ]
-  }
+  },
+  "open_high": 6,
+  "open_medium": 8,
+  "open_low": 5,
+  "oldest_open_days": 0
  },
  "artifacts": {
   "walkforward": "results/walkforward_m022.json",

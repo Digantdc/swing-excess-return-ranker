@@ -90,7 +90,10 @@ card = {
              "full_columns": [{"key": "symbol", "label": "Symbol", "fmt": None}, {"key": "name", "label": "Name", "fmt": None}, {"key": "sector", "label": "Sector", "fmt": None}, {"key": "rank_ra", "label": "# (risk-adj.)", "fmt": None}, {"key": "rank_raw", "label": "# (raw)", "fmt": None}, {"key": "rank_pct", "label": "Raw rank pct", "fmt": "pct"}, {"key": "score", "label": "Score", "fmt": "0.000"}, {"key": "score_ra", "label": "Score/ATR", "fmt": "0.00"}, {"key": "pick", "label": "Pick", "fmt": None}, {"key": "eligible", "label": "Eligible", "fmt": None},
                               {"key": "close", "label": "Last close", "fmt": "0.00"}, {"key": "stop_pct", "label": "Stop % (3×ATR)", "fmt": "0.0"}, {"key": "atr_pct14", "label": "ATR %", "fmt": "pct"}, {"key": "dvol_m", "label": "$Vol/day $M", "fmt": "0.0"}, {"key": "mcap_b", "label": "Mcap $B", "fmt": "0.0"}, {"key": "rs_1m", "label": "RS 1m", "fmt": "pct"}, {"key": "px_52wh", "label": "vs 52w high", "fmt": "pct"}, {"key": "sue", "label": "Earnings surprise σ", "fmt": "0.0"}, {"key": "share_chg_yoy", "label": "Share count yoy", "fmt": "pct"}, {"key": "thesis", "label": "Why", "fmt": None}],
              "stamp": {"files": ["results/scores_meta.json"], "key": "as_of"}}}
-json.dump(card, open(os.path.join(ROOT, "MODEL_CARD.json"), "w"), indent=1); print("MODEL_CARD.json written; champion", cfg_name, "gates", gates)
+vo = card["validation"].get("observations") or []
+for sev in ("High", "Medium", "Low"): card["validation"][f"open_{sev.lower()}"] = sum(1 for o in vo if o.get("severity") == sev and o.get("status") == "open")
+card["validation"]["oldest_open_days"] = 0
+json.dump(card, open(os.path.join(ROOT, "MODEL_CARD.json"), "w"), indent=1); print("MODEL_CARD.json written; champion", cfg_name, "gates", {k: v for k, v in gates.items() if not isinstance(v, dict)})
 if not NOSCORE: subprocess.run([sys.executable, os.path.join(ROOT, "code", "score_m022.py")], check=True, env=dict(os.environ, PYTHONWARNINGS="ignore"))
 if REG:
     reg_p = os.path.join(TV, "model-risk-platform", "pipeline", "models_registry.json"); reg = json.load(open(reg_p))
