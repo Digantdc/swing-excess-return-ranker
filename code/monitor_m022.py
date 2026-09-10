@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M-022 monitoring: freshness (as_of = panel end), coverage, top-30 overlap with the previous run, settled 21-session outcomes of
+"""M-022 monitoring: freshness (as_of = panel end), coverage, score rank correlation with the previous session (fault detector; top-30 overlap informational), settled 21-session outcomes of
 the weekly picks (entry next open; disaster stop 3xATR on closes; vs SPY) against the walk-forward bands; verdict first.
 Writes results/monitoring/latest.json, appends results/picks_log.json and results/monitoring/history.jsonl."""
 import json, os, time
@@ -15,15 +15,25 @@ if pd.Timestamp(meta["as_of"]) != last: raise_("RED", "stale", f"scores as_of {m
 hist_p = os.path.join(MON, "history.jsonl"); hist = [json.loads(l) for l in open(hist_p)] if os.path.exists(hist_p) else []
 if meta["scored"] < 0.9 * np.median([h["scored"] for h in hist[-20:]] or [meta["scored"]]): raise_("AMBER", "coverage", f"scored {meta['scored']} < 90% of the trailing median")
 top30 = sc[sc.eligible].sort_values("rank_ra").symbol.head(30).tolist(); prev = next((h["top30"] for h in reversed(hist) if h.get("as_of") != meta["as_of"]), [])
-overlap = len(set(top30) & set(prev)) / 30 if prev else None
-if overlap is not None and overlap < 0.3: raise_("AMBER", "instability", f"top-30 overlap with the previous run {overlap:.0%}")
+overlap = len(set(top30) & set(prev)) / 30 if prev else None      # informational only: baseline mean 27%/day (code/stability_probe.py, 2026-09-10) — score/ATR flips low-ATR names on a sign change
+prev_p = os.path.join(MON, "scores_prev.parquet"); rho_prev = None    # fault detector: whole-universe score rank correlation with the previous session (baseline 0.69–0.92)
+if os.path.exists(prev_p):
+    pv = pd.read_parquet(prev_p)
+    if str(pv.as_of.iloc[0]) != meta["as_of"]:
+        m = sc[sc.eligible][["symbol", "score"]].merge(pv[pv.eligible][["symbol", "score"]], on="symbol", suffixes=("", "_prev"))
+        if len(m) >= 500: rho_prev = float(m.score.rank().corr(m.score_prev.rank()))
+        if rho_prev is not None and rho_prev < 0.5: raise_("AMBER", "instability", f"score rank correlation with the previous session {rho_prev:.2f} (baseline 0.69–0.92) — inspect the panel refresh")
+sc[["symbol", "score", "atr_pct14", "eligible"]].assign(as_of=meta["as_of"]).to_parquet(prev_p, index=False)
+notes_p = os.path.join(MON, "notes.json"); notes = json.load(open(notes_p)) if os.path.exists(notes_p) else {}    # analyst annotations by as_of
 log_p = os.path.join(RES, "picks_log.json"); log = json.load(open(log_p)) if os.path.exists(log_p) else {"_doc": "M-022 picks by vintage (top-10 by score/ATR one per sector); entry next open; hold 21; stop 3xATR on closes; never deleted", "vintages": []}
 if not any(v["as_of"] == meta["as_of"] for v in log["vintages"]):
-    log["vintages"].append({"as_of": meta["as_of"], "champion": meta["champion"], "picks": [{"symbol": r.symbol, "rank_ra": int(r.rank_ra), "score": float(r.score), "atr_pct": float(r.atr_pct14)} for _, r in sc[sc.pick].iterrows()]})
+    atr = dict(zip(sc.symbol, sc.atr_pct14))    # C5: the 12-1 momentum/ATR benchmark picks are stored and settled beside the champion's, per vintage
+    log["vintages"].append({"as_of": meta["as_of"], "champion": meta["champion"], "picks": [{"symbol": r.symbol, "rank_ra": int(r.rank_ra), "score": float(r.score), "atr_pct": float(r.atr_pct14)} for _, r in sc[sc.pick].iterrows()],
+                            "mom121": [{"symbol": x, "atr_pct": float(atr.get(x, np.nan))} for x in meta.get("bench_mom121_picks", [])]})
 def settle(v):
     d0 = pd.Timestamp(v["as_of"])
-    for p in v["picks"]:
-        if p.get("settled"): continue
+    for p in v["picks"] + v.get("mom121", []):
+        if p.get("settled") or not np.isfinite(p.get("atr_pct", np.nan)): continue
         b = panel[(panel.symbol == p["symbol"]) & (panel.date > d0)].sort_values("date").head(22)
         if b.empty: continue
         E = float(b.open.iloc[0]); stop = E * (1 - 3 * p["atr_pct"]); out = None
@@ -36,11 +46,15 @@ def settle(v):
 for v in log["vintages"]: settle(v)
 json.dump(log, open(log_p, "w"), indent=1)
 rows = [{"as_of": v["as_of"], **p} for v in log["vintages"] for p in v["picks"] if p.get("settled")]; outcome = {}
+rows_m = [{"as_of": v["as_of"], **p} for v in log["vintages"] for p in v.get("mom121", []) if p.get("settled")]
 if rows:
     oc = pd.DataFrame(rows); outcome = {"settled": int(len(oc)), "vintages": int(oc.as_of.nunique()), "mean_net_pct": float(oc.ret.mean() * 100), "median_pct": float(oc.ret.median() * 100), "share_pos": float((oc.ret > 0).mean()), "stopped_share": float(oc.stopped.mean()), "vs_spy_pct": float((oc.ret - oc.spy_now.fillna(0)).mean() * 100)}
+    if rows_m:    # paired by vintage: champion picks minus the 12-1 momentum picks, same entry/hold/stop rules
+        om = pd.DataFrame(rows_m); pv = oc.groupby("as_of").ret.mean(); pm = om.groupby("as_of").ret.mean(); both = pv.index.intersection(pm.index)
+        outcome.update({"mom121_settled": int(len(om)), "mom121_mean_net_pct": float(om.ret.mean() * 100), "vs_mom121_pct": float((pv[both] - pm[both]).mean() * 100) if len(both) else None, "paired_vintages": int(len(both))})
     if len(oc) >= 60 and oc.ret.mean() + 1.96 * oc.ret.std() / np.sqrt(len(oc)) < 0: raise_("RED", "outcomes", f"settled mean net return {oc.ret.mean()*100:+.2f}% with CI below zero — suspend and retrain")
-rec = {"as_of": meta["as_of"], "verdict": verdict, "alerts": alerts, "scored": meta["scored"], "eligible": meta["eligible"], "top30": top30, "overlap_prev": overlap, "outcomes": outcome, "regime": meta.get("regime"), "champion": meta["champion"], "ts": time.strftime("%Y-%m-%d %H:%M"),
-       "triggers": {"stale": "RED — do not use the list", "coverage<90%": "AMBER — inspect the panel refresh", "overlap<30%": "AMBER — inspect inputs", "settled net return CI<0 (n>=60)": "RED — suspend + retrain", "retrain": "quarterly, or two consecutive quarters of negative walk-forward IC on settled vintages"}}
+rec = {"as_of": meta["as_of"], "verdict": verdict, "alerts": alerts, "scored": meta["scored"], "eligible": meta["eligible"], "top30": top30, "overlap_prev": overlap, "rank_rho_prev": rho_prev, "note": notes.get(meta["as_of"]), "outcomes": outcome, "mom121_today": meta.get("bench_mom121_picks", []), "regime": meta.get("regime"), "champion": meta["champion"], "ts": time.strftime("%Y-%m-%d %H:%M"),
+       "triggers": {"stale": "RED — do not use the list", "coverage<90%": "AMBER — inspect the panel refresh", "score rank rho vs previous session<0.5": "AMBER — inspect the panel refresh (top-30 overlap is informational: baseline 27%/day under the score/ATR rule)", "settled net return CI<0 (n>=60)": "RED — suspend + retrain", "retrain": "quarterly, or two consecutive quarters of negative walk-forward IC on settled vintages"}}
 json.dump(rec, open(os.path.join(MON, "latest.json"), "w"), indent=1)
-with open(hist_p, "a") as f: f.write(json.dumps({k: rec[k] for k in ("as_of", "verdict", "scored", "eligible", "top30", "overlap_prev", "ts")}) + "\n")
+with open(hist_p, "a") as f: f.write(json.dumps({k: rec[k] for k in ("as_of", "verdict", "scored", "eligible", "top30", "overlap_prev", "rank_rho_prev", "note", "outcomes", "mom121_today", "ts")}) + "\n")
 print(f"monitor {meta['as_of']}: {verdict} | scored {meta['scored']} eligible {meta['eligible']} overlap {overlap} outcomes {outcome} alerts {[a['code'] for a in alerts]}")

@@ -9,61 +9,291 @@
      "symbol": "RNW",
      "rank_ra": 1,
      "score": 0.010992856,
-     "atr_pct": 0.011272861
+     "atr_pct": 0.011272861,
+     "entry_open": 6.86,
+     "sessions": 1,
+     "ret_now": -0.001457725947521915,
+     "spy_now": 0.0
     },
     {
      "symbol": "NAVN",
      "rank_ra": 42,
      "score": 0.018958021,
-     "atr_pct": 0.05187905
+     "atr_pct": 0.05187905,
+     "entry_open": 26.685,
+     "sessions": 1,
+     "ret_now": -0.029792017987633423,
+     "spy_now": 0.0
     },
     {
      "symbol": "ECO",
      "rank_ra": 60,
      "score": 0.0088893445,
-     "atr_pct": 0.034118447
+     "atr_pct": 0.034118447,
+     "entry_open": 71.04,
+     "sessions": 1,
+     "ret_now": 0.008868243243243201,
+     "spy_now": 0.0
     },
     {
      "symbol": "ROST",
      "rank_ra": 61,
      "score": 0.005967451,
-     "atr_pct": 0.024074495
+     "atr_pct": 0.024074495,
+     "entry_open": 227.03,
+     "sessions": 1,
+     "ret_now": -0.007752279434435905,
+     "spy_now": 0.0
     },
     {
      "symbol": "IRDM",
      "rank_ra": 74,
      "score": 0.005001466,
-     "atr_pct": 0.024363657
+     "atr_pct": 0.024363657,
+     "entry_open": 48.0,
+     "sessions": 1,
+     "ret_now": -0.019583333333333286,
+     "spy_now": 0.0
     },
     {
      "symbol": "NESR",
      "rank_ra": 79,
      "score": 0.008722752,
-     "atr_pct": 0.044051845
+     "atr_pct": 0.044051845,
+     "entry_open": 34.2,
+     "sessions": 1,
+     "ret_now": 0.014619883040935644,
+     "spy_now": 0.0
     },
     {
      "symbol": "CBL",
      "rank_ra": 114,
      "score": 0.00460989,
-     "atr_pct": 0.02787847
+     "atr_pct": 0.02787847,
+     "entry_open": 55.4,
+     "sessions": 1,
+     "ret_now": -0.002527075812274404,
+     "spy_now": 0.0
     },
     {
      "symbol": "BFLY",
      "rank_ra": 125,
      "score": 0.012749111,
-     "atr_pct": 0.08032112
+     "atr_pct": 0.08032112,
+     "entry_open": 7.51,
+     "sessions": 1,
+     "ret_now": -0.0066577896138482195,
+     "spy_now": 0.0
     },
     {
      "symbol": "CGAU",
      "rank_ra": 171,
      "score": 0.0053945063,
-     "atr_pct": 0.039478805
+     "atr_pct": 0.039478805,
+     "entry_open": 23.31,
+     "sessions": 1,
+     "ret_now": -0.00042900042900029245,
+     "spy_now": 0.0
     },
     {
      "symbol": "NP",
      "rank_ra": 184,
      "score": 0.005546753,
-     "atr_pct": 0.042866148
+     "atr_pct": 0.042866148,
+     "entry_open": 32.56,
+     "sessions": 1,
+     "ret_now": -0.028869778869778928,
+     "spy_now": 0.0
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "WOLF",
+     "atr_pct": 0.09231354296207428,
+     "entry_open": 28.4,
+     "sessions": 1,
+     "ret_now": -0.03943661971830981,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.009348171763122082,
+     "entry_open": 82.13,
+     "sessions": 1,
+     "ret_now": -0.005479118470717026,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "NUAI",
+     "atr_pct": 0.08109536021947861,
+     "entry_open": 6.56,
+     "sessions": 1,
+     "ret_now": -0.012195121951219412,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "ERAS",
+     "atr_pct": 0.06895238161087036,
+     "entry_open": 16.06,
+     "sessions": 1,
+     "ret_now": -0.02241594022415938,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "VSTS",
+     "atr_pct": 0.03831546753644943,
+     "entry_open": 13.45,
+     "sessions": 1,
+     "ret_now": -0.024535315985130146,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "ATI",
+     "atr_pct": 0.038964539766311646,
+     "entry_open": 205.75,
+     "sessions": 1,
+     "ret_now": 0.0038396111786147546,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "ENLT",
+     "atr_pct": 0.03908979520201683,
+     "entry_open": 77.19,
+     "sessions": 1,
+     "ret_now": -0.013214146910221491,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "NESR",
+     "atr_pct": 0.044051844626665115,
+     "entry_open": 34.2,
+     "sessions": 1,
+     "ret_now": 0.014619883040935644,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "HSBC",
+     "atr_pct": 0.01360551081597805,
+     "entry_open": 105.01,
+     "sessions": 1,
+     "ret_now": 0.0009522902580705317,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0049972208216786385,
+     "entry_open": 60.78,
+     "sessions": 1,
+     "ret_now": 0.0,
+     "spy_now": 0.0
+    }
+   ]
+  },
+  {
+   "as_of": "2026-09-09",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "NAVN",
+     "rank_ra": 1,
+     "score": 0.01694143,
+     "atr_pct": 0.053100348
+    },
+    {
+     "symbol": "ROST",
+     "rank_ra": 3,
+     "score": 0.0051742326,
+     "atr_pct": 0.024173148
+    },
+    {
+     "symbol": "FLS",
+     "rank_ra": 5,
+     "score": 0.006318852,
+     "atr_pct": 0.031370986
+    },
+    {
+     "symbol": "PUMP",
+     "rank_ra": 17,
+     "score": 0.00803908,
+     "atr_pct": 0.047871985
+    },
+    {
+     "symbol": "ENLT",
+     "rank_ra": 18,
+     "score": 0.006477603,
+     "atr_pct": 0.038661685
+    },
+    {
+     "symbol": "BFLY",
+     "rank_ra": 23,
+     "score": 0.012856028,
+     "atr_pct": 0.078870095
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 63,
+     "score": 0.003341944,
+     "atr_pct": 0.024861231
+    },
+    {
+     "symbol": "CHEF",
+     "rank_ra": 98,
+     "score": 0.0042070383,
+     "atr_pct": 0.03672154
+    },
+    {
+     "symbol": "AAMI",
+     "rank_ra": 144,
+     "score": 0.003218156,
+     "atr_pct": 0.031508345
+    },
+    {
+     "symbol": "COMP",
+     "rank_ra": 206,
+     "score": 0.0042614467,
+     "atr_pct": 0.049040228
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.06946337223052979
+    },
+    {
+     "symbol": "NUAI",
+     "atr_pct": 0.08242925256490707
+    },
+    {
+     "symbol": "PRAX",
+     "atr_pct": 0.05108434706926346
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.009227546863257885
+    },
+    {
+     "symbol": "NESR",
+     "atr_pct": 0.042906541377305984
+    },
+    {
+     "symbol": "VSTS",
+     "atr_pct": 0.041697949171066284
+    },
+    {
+     "symbol": "ATI",
+     "atr_pct": 0.03809554874897003
+    },
+    {
+     "symbol": "ENLT",
+     "atr_pct": 0.03866168484091759
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.005661441944539547
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.004815790336579084
     }
    ]
   }
