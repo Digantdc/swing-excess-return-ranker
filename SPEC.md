@@ -83,3 +83,69 @@ Ten selection variants were inspected, so these are inflated by selection; they 
 - Success criteria S1–S5 as in §0, applied to the risk-adjusted selection; the acceptance window is scored once, after the choice.
 - Blocks: A (89 price/volume/regime) + E (events) + F (PIT fundamentals) + X (cross-sectional structure); short interest needs the
   FINRA history pull (only a snapshot exists locally) — phase 2 unless pulled in time.
+
+## 4. v2 programme — US enhancement + global coverage (SPEC v0.3, pre-registered 2026-09-17 05:15 SGT, before any v2 run)
+Owner's ask (2026-09-17): "enhance the Swing Excess-Return Ranker for the US, then expand its coverage to other countries."
+Assessment. The v1 verdict stands: a real but small cross-sectional signal (IC +0.024) whose 10-name long-only expression does not beat SPY
+(the pond lagged SPY; 10 names are noisy; score/ATR flips low-ATR sectors in and out). Four levers can move the *US* result, none of them a
+new learner: (1) recency — the IC decayed 0.033 → 0.017, so time-decayed training is the first hypothesis; (2) variance — ensembles across
+feature sets, horizons and seeds (the production scorer already averages 3 seeds, the walk-forward numbers are single-seed); (3) the
+selection rule — a positive-margin or rank-blend risk adjustment should cut the list churn without giving up the per-entry excess; (4) the
+expression — a beta-hedged overlay on top of SPY turns the measured *excess* into the P&L, which is the only honest way this signal can
+"beat SPY". Coverage expansion is a *data* exercise: the dashboard's TradingView panel holds ~10 years of split-adjusted daily bars for
+21 non-US markets (seeded over the anonymous TradingView websocket, never-Yahoo compliant; survivor-only — no delistings), enough for
+a 2019–2025 walk-forward on the price/volume block (block A; the EDGAR/XBRL blocks are US-only and did not help the US production rule).
+
+### 4.1 Part A — US challengers (identical folds to v1; harness `code/wf_m022_v2.py`; incumbent `xgb_A`)
+| id | hypothesis | definition |
+|---|---|---|
+| xgb_A_hl4 / xgb_AEF_hl4 | recency decay | sample weight 0.5^(age/4y), age = fold cutoff − fdate; hl8 = sensitivity |
+| xgb_A_3seed | seed variance | mean of xgb_A OOS predictions at seeds 7/11/23 (two extra walk-forwards) |
+| ens_A_AEF | feature-set ensemble | mean within-date pct-rank of the saved v1 OOS preds {xgb_A, xgb_AEF} |
+| ens_5 | learner/horizon ensemble | same over {xgb_A, xgb_AEF, ridge_AEF, xgb_AEF_y42, xgb_AEF_y10} (list fixed here) |
+| xgb_A_mom | momentum blend | 0.5·rank(xgb_A pred) + 0.5·rank(r_12_1) within date (the validator's "one input beside 12-1 momentum", made formal) |
+Selection rules, reported for the incumbent and every challenger: `top10_ra_sector` (production), `top10_ra_margin` (pred > 0 and in the top
+20% by pred, then score/ATR, one per sector), `top10_rankblend` (rank(pred) − 0.5·rank(ATR%), one per sector), `top10_ra_floor100` (pond
+≥ $100M/day), `top5_ra_sector`. Turnover = mean day-to-day overlap of the list over the daily era (2025-09→), reported per rule.
+Hedged expression, reported for every configuration/rule: per-entry beta-adjusted excess vs SPY and the SPY+overlay tranche book
+(r = SPY + (raw − β63·SPY) − 0.25% − 0.05% hedge cost per tranche): annualised return, Sharpe, max drawdown vs SPY buy-and-hold.
+**Champion-swap rule (US, written before results).** A challenger replaces xgb_A only if BOTH paired differences (per-date IC, per-date
+production-rule excess) have month-block bootstrap CIs above zero; otherwise xgb_A stays and the challenger is logged. A selection rule
+replaces the production rule only if its per-date excess is not lower (paired CI includes or exceeds zero) AND its daily-era turnover is
+lower by ≥ 10 points. Gate S3h (new): the SPY+overlay book of the production rule beats SPY buy-and-hold per tranche with CI > 0 and
+positive in ≥ 6/10 years — pass → the model may be re-rated "hedged overlay candidate" (validation lane required); fail → the v1 rating stands.
+
+### 4.2 Part B — global coverage (new files `code/build_dataset_mkt.py`, `code/build_global.py`, `code/wf_global.py`)
+Markets (22): US (its own deep panel, unchanged) + China, Japan, India, Hong Kong, Taiwan, Korea, Canada, Australia, UK, Singapore,
+Germany, France, Switzerland, Netherlands, Italy, Spain, Sweden, Denmark, Norway, Poland, Finland from `sp500-dashboard/data/ohlcv.parquet`.
+Lists are produced per bloc: each market above, with the 11 continental-European markets pooled into one "Europe" list (≤ 3 per country).
+Data rules: local-currency bars; UK pence ÷ 100; USD floors via `fx_series.parquet` (ccy per USD, point-in-time from 2020-02-25, the first
+observation carried back before that — affects only eligibility, never a feature or label); training floor USD 2M/day and close ≥ USD 1,
+≥ 126 sessions; production floor USD 5M/day (US keeps $10M / $5); a bloc publishes a list only when ≥ 60 names pass the production floor
+on the date (else "signal-only"). Formation dates every 5th session from 2016-07 (weekday rotating), every session from 2025-09-01.
+Features `A_g` = the 96 block-A features minus the 7 EDGAR event/insider features and the 5 US date-level features (SPY, VIX), plus
+`idx_r_5d`/`idx_r_21d` from the market's headline index when the TradingView websocket serves it (NaN otherwise) = 86; cross-sectional
+features ranked within (market, date); date-level features as an expanding percentile within market. Labels as v1 (y21 = 21-session
+return from the next open minus the (market, date) mean; y10/y42/close-entry variants), MFE/MAE 21 for the disaster stop.
+Survivorship: every non-US universe is today's listing (no delistings) — an upward bias on absolute returns and on any "avoid distress"
+signal; claims are therefore restricted to *relative* ranking quality, and the acceptance window (2025-09→) is the closest thing to live.
+Protocol: expanding walk-forward, annual refits, OOS 2019–2025 (cutoff 1 Jan − 90 days), acceptance 2025-09→ scored once by the model
+fitted through 2025-06; month-block bootstrap CIs; the US rows (2003→) join the pooled training set.
+Configurations (all pre-registered): benchmarks per market {random, ATR%, 1-month reversal, 12-1 momentum, residual momentum};
+`G_transfer_US` (trained on US rows only, applied to every market — does the US signal transfer?); `G_pooled` (all markets);
+`G_pooled_exUS`; `G_pooled_hl4` (time decay); `G_pooled_mkcat` (pooled + integer market code); `G_ridge_pooled`; per-market fits
+`G_pm_<market>` for China, Japan, India, Hong Kong, Taiwan, Korea, Canada (challengers per market only).
+Metrics per market: per-date rank IC (CI, years > 0), floored top-10 by score/ATR one per sector: mean/median excess per entry (CI), share
+negative, 5th percentile, vs the market index where available, 3×ATR disaster-stop variant; pooled: mean of per-(market, date) ICs.
+**Gates per market.** S1g: IC ≥ 0.02, CI > 0, IC > 0 in ≥ 5/7 years · S2g: top-10 excess ≥ +0.8%/entry, CI > 0 · S5g: acceptance same sign.
+Status: COVERED = S1g ∧ S2g ∧ median ≥ 60 eligible names; SIGNAL-ONLY = S1g only; NOT FIT otherwise — every market gets one of the three.
+**Champion rule (global, written before results).** Among {G_ridge_pooled, G_transfer_US, G_pooled, G_pooled_exUS, G_pooled_hl4,
+G_pooled_mkcat}: highest pooled non-US IC with CI > 0; ties within 0.005 resolved in that (parsimony) order. A per-market fit replaces the
+global champion for its market only if its IC beats the champion's by ≥ 0.01 with a paired month-block CI > 0.
+
+### 4.3 Part C — deployment and governance
+Weekly/daily scoring per bloc (`code/score_global.py`) into `results/global/`; Model Hub card M-022 v2 (regions = the covered blocs,
+scope multi-country, the US champion unchanged unless §4.1 swaps it); change memo `docs/CHG_M-022_2026-09-17.md`; DEV v2 and an
+independent validation lane (replication of the headline global numbers from the per-market datasets with independent code, leakage
+and survivorship tests) before any non-US list leaves SHADOW; monitoring extended per bloc (freshness, coverage, list turnover, settled
+outcomes). Tier stays 2. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.
