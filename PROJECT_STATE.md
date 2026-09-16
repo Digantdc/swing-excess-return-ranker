@@ -11,9 +11,10 @@ Data: data/panel.parquet -> symlink to swing-odds-model's panel; EDGAR/XBRL unde
 - [x] P6 owner report; vendor-comparison protocol document (docs/BENCHMARK_PROTOCOL.md)
 ## v2 (2026-09-17): US enhancement + global coverage — SPEC §4 pre-registered BEFORE any run
 - [x] P7 SPEC §4 (challengers, rules, global design, champion-swap rules) committed e1bdae3
-- [ ] P8 Lane U (agent): code/wf_m022_v2.py + run_wf_v2.sh -> results/walkforward_m022_v2.json, results/US_V2_REPORT.md; marker state/WF_V2_DONE; brief state/LANE_U.md
+- [x] P8 Lane U DONE 06:30 — NO SWAP on either leg (0/7 challengers pass the paired rule; ens_5 IC +0.032 but production excess −0.99pp: rank-scale/ATR artefact; xgb_A_3seed = null; S3h FAIL: hedged +0.50%/tranche CI [−0.43, +1.58], Sharpe 0.68 vs SPY 0.92, DD −34.7% vs −20%). results/US_V2_REPORT.md. Lane U (agent): code/wf_m022_v2.py + run_wf_v2.sh -> results/walkforward_m022_v2.json, results/US_V2_REPORT.md; marker state/WF_V2_DONE; brief state/LANE_U.md
 - [x] P9 global data: code/build_dataset_mkt.py (21 markets, data/mkt/, results/mkt/*_meta.json), code/pull_indices.py (data/mkt/indices.parquet), job com.digant.m022.mktbuild (state/mktbuild.log) -> state/MKT_DATASET_DONE 05:35
 - [~] P10 global harness (smoke PASSED 05:27: 6.9M rows/22 markets, 4 configs; FULL job com.digant.m022.globalwf submitted 05:29, gated to start 08:00 SGT, ~5 h; monitor armed on state/global_wf.log): code/build_global.py -> data/dataset_global.parquet; code/wf_global.py (configs SPEC §4.2) -> results/walkforward_global.json; smoke job com.digant.m022.globalsmoke (state/global_smoke.log, marker GLOBAL_SMOKE_DONE); full job com.digant.m022.globalwf (code/run_global_wf.sh: gated on MKT_DATASET_DONE + clock >= 11:00 SGT + 6 GB free; state/global_wf.log; marker GLOBAL_WF_DONE)
+- [~] P11 Lane V3 (validation agent, brief state/LANE_V3.md) spawned 06:40: US replication now, global after GLOBAL_WF_DONE -> docs/VAL_M-022_v2.md
 - [ ] P11 champion: code/pick_champion_global.py --write -> results/global/champion.json (rule SPEC §4.2); US swap decision from Lane U report (rule SPEC §4.1)
 - [ ] P12 productionise: code/score_global.py (per-bloc lists into results/global/), daily job extension, card v2 (regions/scope/versions), docs/CHG_M-022_2026-09-17.md, DEV v2, Lane V3 validation, monitor per bloc, owner report
 ## Job log
