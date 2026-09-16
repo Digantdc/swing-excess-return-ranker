@@ -45,9 +45,10 @@ lists for the non-US markets.
 | V3-B | Survivor-only universe return vs each market's headline index | `data/dataset_global.parquet` | DONE (added by this lane; §3.6b) |
 | V3-5 | Replicate the global champion's per-market IC and production excess (China, Japan, Germany, UK, India) + the label-shuffle placebo | `results/walkforward_global.json`, `validation/global_preds/*` | PENDING — the developer's walk-forward is gated to 08:00 SGT; harness written and smoke-tested |
 
-Environment: Python 3.13, pandas 2.2.3, numpy; ≤ 4 threads; peak RSS of the V3 scripts ≈ 2.4 GB
-(the eval load is 12 columns of `dataset_m022.parquet`, and the global checks read 10–12 columns of
-`dataset_global.parquet`).
+Environment: Python 3.13, pandas 2.2.3, numpy, pyarrow; `OMP_NUM_THREADS=4`. Every script loads only
+the columns it needs — 12 of the 162 in `dataset_m022.parquet`, 10–12 of the 118 in
+`dataset_global.parquet` — and no V3 script was run while the developer's global walk-forward held
+memory.
 
 ---
 
