@@ -126,6 +126,6 @@ def main():
             import traceback; log(f"FAILED {n}: {e}\n{traceback.format_exc()[-1500:]}"); continue
         res[n] = r; json.dump(res, open(OUT, "w"), indent=1, default=str)
         with open(os.path.join(ROOT, "results", "global", "trial_ledger.jsonl"), "a") as f: f.write(json.dumps({"config": n, "cfg": r["config"], "pooled_nonus_ic": r["pooled"]["pooled"].get("ic_mean_nonus"), "status": {k: v["status"] for k, v in r["gates"].items()}, "ts": r["ts"], "quick": QUICK}) + "\n")
-        p = r["pooled"]["pooled"]; log(f"{n}: pooled non-US IC {p.get('ic_mean_nonus')} CI {p.get('ic_ci_nonus')} | by market {p.get('ic_by_market')} | status {{k: v['status'] for k, v in r['gates'].items()}}")
+        p = r["pooled"]["pooled"]; log(f"{n}: pooled non-US IC {p.get('ic_mean_nonus')} CI {p.get('ic_ci_nonus')} | by market {p.get('ic_by_market')} | status { {k: v['status'] for k, v in r['gates'].items()} }")
     open(os.path.join(ROOT, "state", os.environ.get("DONE_MARK", "GLOBAL_WF_DONE")), "w").write(time.strftime("%Y-%m-%d %H:%M")); log("all done")
 if __name__ == "__main__": main()
