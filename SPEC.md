@@ -148,4 +148,7 @@ Weekly/daily scoring per bloc (`code/score_global.py`) into `results/global/`; M
 scope multi-country, the US champion unchanged unless §4.1 swaps it); change memo `docs/CHG_M-022_2026-09-17.md`; DEV v2 and an
 independent validation lane (replication of the headline global numbers from the per-market datasets with independent code, leakage
 and survivorship tests) before any non-US list leaves SHADOW; monitoring extended per bloc (freshness, coverage, list turnover, settled
-outcomes). Tier stays 2. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.
+outcomes). Tier stays 2. Pre-registered validation stress for the survivor-only panels (V-S1): build a survivor-only US dataset from the dashboard panel (MARKET=US in
+`build_dataset_mkt.py`, 2016→) and score it with the same walk-forward models as the deep-panel US rows (which include recovered delistings
+2016→); the IC and top-10 excess gap between the two US views is the survivorship inflation estimate and is subtracted from every non-US
+headline as a haircut band. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.

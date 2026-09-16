@@ -37,7 +37,7 @@ def transform(d):
     out["f_dow"] = (d["dow"] / 6.0).astype("float32"); out["f_month"] = (d["month"] / 12.0).astype("float32")
     return out
 parts = []; meta = {"markets": {}}
-us = pd.read_parquet(os.path.join(ROOT, "data", "dataset_a.parquet"), columns=["fdate", "symbol", "sector", "daily"] + [c for c in EVAL if c not in ("idx_ret_21", "dv20_usd", "close_usd", "matured_42")] + ["matured_42", "spy_r_5d", "spy_r_21d", "spy_ret_21"] + [f for f in A_G if f not in ("idx_r_5d", "idx_r_21d")])
+us = pd.read_parquet(os.path.join(ROOT, "data", "dataset_a.parquet"), columns=list(dict.fromkeys(["fdate", "symbol", "sector", "daily"] + [c for c in EVAL if c not in ("idx_ret_21", "dv20_usd", "close_usd", "matured_42")] + ["matured_42", "spy_r_5d", "spy_r_21d", "spy_ret_21"] + [f for f in A_G if f not in ("idx_r_5d", "idx_r_21d")])))
 us["market"] = "US"; us["idx_r_5d"] = us.pop("spy_r_5d"); us["idx_r_21d"] = us.pop("spy_r_21d"); us["idx_ret_21"] = us.pop("spy_ret_21"); us["dv20_usd"] = np.exp(us.log_dv20).astype("float32"); us["close_usd"] = np.exp(us.log_price).astype("float32")
 log(f"US rows {len(us):,}"); parts.append(transform(us)); meta["markets"]["US"] = {"rows": int(len(us)), "symbols": int(us.symbol.nunique()), "first": str(us.fdate.min().date())}; del us
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "mkt", "dataset_*.parquet"))):

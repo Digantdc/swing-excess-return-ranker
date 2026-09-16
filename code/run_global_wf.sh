@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME=$HOME PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3; ts() { date '+%F %T'; }
 while [ ! -f state/MKT_DATASET_DONE ]; do sleep 120; done; echo "$(ts) builds done"
-while [ "$(date +%H%M)" -lt "${GATE:-1100}" ]; do sleep 300; done; echo "$(ts) clock gate passed"
+now() { echo $((10#$(date +%H)*100+10#$(date +%M))); }; while [ "$(now)" -lt "${GATE:-0800}" ]; do sleep 300; done; echo "$(ts) clock gate passed"
 freegb() { vm_stat | awk '/Pages (free|inactive|speculative)/ {gsub("\\.","",$NF); s+=$NF} END {printf "%d", s*16384/1073741824}'; }
 while [ "$(freegb)" -lt 6 ]; do echo "$(ts) waiting for memory ($(freegb) GB free)"; sleep 300; done
 if [ ! -f data/dataset_global.parquet ] || [ "${REBUILD:-0}" = "1" ]; then "$PY" code/build_global.py || { echo "$(ts) build_global FAILED"; launchctl remove com.digant.m022.globalwf; exit 1; }; fi

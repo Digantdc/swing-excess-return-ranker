@@ -15,7 +15,7 @@ FIRST_FDATE = "2016-07-01"; DAILY_FROM = "2025-09-01"; HORIZONS = (10, 21, 42); 
 t0 = time.time()
 def log(m): print(f"[{time.time()-t0:7.1f}s] {MARKET}: {m}", flush=True)
 # listing currency per region (the dashboard's markets.py table); UK quotes in PENCE (÷100 -> GBP)
-CCY = {"China": "CNY", "Japan": "JPY", "India": "INR", "Hong Kong": "HKD", "Taiwan": "TWD", "Korea": "KRW", "Canada": "CAD", "Australia": "AUD", "UK": "GBP", "Singapore": "SGD",
+CCY = {"US": "USD", "China": "CNY", "Japan": "JPY", "India": "INR", "Hong Kong": "HKD", "Taiwan": "TWD", "Korea": "KRW", "Canada": "CAD", "Australia": "AUD", "UK": "GBP", "Singapore": "SGD",
        "Germany": "EUR", "France": "EUR", "Switzerland": "CHF", "Netherlands": "EUR", "Italy": "EUR", "Spain": "EUR", "Sweden": "SEK", "Denmark": "DKK", "Norway": "NOK", "Poland": "PLN", "Finland": "EUR"}
 MINOR_UNIT = {"UK": 100.0}
 assert MARKET in CCY, f"unknown market {MARKET}"
@@ -39,6 +39,7 @@ idx = C.index; syms = C.columns
 log(f"grid {len(idx)} dates x {len(syms)} syms")
 # FX (ccy per USD) on the grid: point-in-time from 2020-02-25, first observation carried back
 fx = pd.read_parquet(os.path.join(DASH, "fx_series.parquet")); fx = fx[fx.symbol == ccy].set_index("date").value.sort_index()
+if ccy == "USD" and fx.empty: fx = pd.Series(1.0, index=pd.DatetimeIndex(["2020-02-25"]))
 FX = fx.reindex(idx.union(fx.index)).ffill().bfill().reindex(idx).astype("float32")          # ccy per USD
 if FX.isna().all(): raise SystemExit(f"no FX for {ccy}")
 USD = 1.0 / (FX * unit)                                                                       # local price -> USD multiplier
