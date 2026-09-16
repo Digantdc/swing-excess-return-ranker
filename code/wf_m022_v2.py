@@ -29,6 +29,7 @@ import wf_m022 as W                                     # library only - never e
 
 DS_PATH   = os.environ.get("DS", os.path.join(ROOT, "data", "dataset_m022.parquet"))
 PRED_DIR  = os.environ.get("PRED_DIR", os.path.join(ROOT, "validation", "wf_preds"))
+SCRATCH   = os.environ.get("SCRATCH", "<scratchpad>")
 OUT       = os.environ.get("WF2_OUT", os.path.join(ROOT, "results", "walkforward_m022_v2.json"))
 V1_JSON   = os.path.join(ROOT, "results", "walkforward_m022.json")
 ACCEPT_FROM = "2025-09-01"; PURGE_DAYS = 90
@@ -65,11 +66,17 @@ def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 # ----------------------------------------------------------------------------- data
 _CACHE = {}
 def load_cols(cols):
-    """W.load semantics (sort fdate,symbol; reset index; fyear) but only the columns we need."""
+    """W.load semantics (rows in (fdate, symbol) order, RangeIndex, fyear) but only the columns we need, and with the
+    arrow buffers released during conversion (self_destruct) so the read peak stays inside the memory budget.
+    The dataset is written in (fdate, symbol) order; the sort is applied only if that is ever not true."""
+    import pyarrow.parquet as pq
     key = tuple(sorted(set(cols)))
     if key not in _CACHE:
-        d = pd.read_parquet(DS_PATH, columns=list(key)).sort_values(["fdate", "symbol"]).reset_index(drop=True)
-        d["fyear"] = d.fdate.dt.year; _CACHE[key] = d
+        t = pq.read_table(DS_PATH, columns=list(key))
+        d = t.to_pandas(self_destruct=True, split_blocks=True); del t; gc.collect()
+        if not d.fdate.is_monotonic_increasing:
+            d = d.sort_values(["fdate", "symbol"])
+        d = d.reset_index(drop=True); d["fyear"] = d.fdate.dt.year.astype("int16"); _CACHE[key] = d
     return _CACHE[key]
 
 def feature_list(which):
@@ -82,25 +89,39 @@ def feature_list(which):
     EF = [f for f in ef if f in cols and f != "mcap_pit"]
     return A + EF
 
-def rank_chunked(d, feats, chunk=8):
-    """W.rank_transform is column-wise independent; chunk it (float64 rank intermediate) into a preallocated float32
-    array so peak memory stays well under the 5 GB budget. Numerically identical to one W.rank_transform call."""
-    Xa = np.empty((len(d), len(feats)), dtype="float32")
+def rank_chunked(feats, chunk=8):
+    """W.rank_transform is column-wise independent, so rank a few feature columns at a time, reading each chunk straight
+    from the parquet, into a preallocated float32 array. The full feature block is never resident: peak stays ~2 GB
+    (this Mac has 16 GB and another lane is building datasets). Numerically identical to one W.rank_transform call."""
+    base = pd.read_parquet(DS_PATH, columns=["fdate"])          # file is written in (fdate, symbol) order
+    Xa = np.empty((len(base), len(feats)), dtype="float32")
     for i in range(0, len(feats), chunk):
-        part = W.rank_transform(d, feats[i:i + chunk])
-        Xa[:, i:i + len(part.columns)] = part.values
-        del part; gc.collect()
+        cs = feats[i:i + chunk]
+        part = pd.read_parquet(DS_PATH, columns=cs)
+        assert len(part) == len(base)
+        part.insert(0, "fdate", base.fdate.values)
+        r = W.rank_transform(part, cs)
+        Xa[:, i:i + len(cs)] = r.values
+        del part, r; gc.collect()
+    del base; gc.collect()
     return Xa
 
 # ----------------------------------------------------------------------------- training (retrains)
 def run_train(name, cfg):
     feats = feature_list(cfg["feats"])
-    d = load_cols(["fdate", "symbol", LAB, "daily", "matured_21"] + feats)   # training needs nothing else
-    log(f"{name}: {len(d):,} rows, {len(feats)} feats, ranking ...")
-    X = rank_chunked(d, feats)
-    keep = d[["fdate", "symbol", LAB, "daily", "matured_21", "fyear"]].copy()
-    _CACHE.clear(); del d; gc.collect()
-    log(f"{name}: ranked, X {X.nbytes / 2**30:.2f} GB")
+    keep = load_cols(["fdate", "symbol", LAB, "daily", "matured_21"])        # training needs nothing else
+    keep = keep.copy(); keep["symbol"] = keep.symbol.astype("category")
+    _CACHE.clear(); gc.collect()
+    log(f"{name}: {len(keep):,} rows, {len(feats)} feats, ranking ...")
+    Xa = rank_chunked(feats)
+    assert len(Xa) == len(keep)
+    # spill the rank matrix to disk and memory-map it: it is read-only from here on, so it becomes evictable
+    # file-backed pages instead of ~1 GB of anonymous RSS (this Mac has 16 GB and another lane is building data).
+    xpath = os.path.join(SCRATCH, f"X_{name}.npy"); np.save(xpath, Xa)
+    nb = Xa.nbytes; del Xa; gc.collect()
+    X = np.load(xpath, mmap_mode="r")
+    log(f"{name}: ranked, X {nb / 2**30:.2f} GB memmapped at {xpath}")
+    buf = np.empty((int(((keep.matured_21 == 1) & (keep.daily == 0)).sum()) + 1, len(feats)), dtype="float32")
     from xgboost import XGBRegressor
     mat = (keep.matured_21 == 1) & keep[LAB].notna()
     preds = pd.Series(np.nan, index=keep.index, dtype="float64")
@@ -119,8 +140,9 @@ def run_train(name, cfg):
         m = XGBRegressor(n_estimators=500, max_depth=4, learning_rate=0.03, subsample=0.8, colsample_bytree=0.6,
                          min_child_weight=200, reg_lambda=5.0, tree_method="hist", n_jobs=6, random_state=seed,
                          objective="reg:pseudohubererror")
-        m.fit(X[itr], ytr, sample_weight=sw)
-        preds.iloc[ite] = m.predict(X[ite])
+        np.take(X, itr, axis=0, out=buf[:len(itr)])
+        m.fit(buf[:len(itr)], ytr, sample_weight=sw)
+        preds.iloc[ite] = m.predict(np.asarray(X[ite]))
         folds[tag] = {"n_train": int(len(itr)), "n_test": int(len(ite)), "cutoff": str(pd.Timestamp(cutoff).date()),
                       "secs": round(time.time() - t1, 1), "w_mean": float(sw.mean()) if sw is not None else 1.0}
         log(f"  {name} {tag}: train {len(itr):,} test {len(ite):,} w_mean {folds[tag]['w_mean']:.3f} ({folds[tag]['secs']}s)")
@@ -136,7 +158,9 @@ def run_train(name, cfg):
     json.dump({"config": name, "feats": cfg["feats"], "n_feats": len(feats), "hl": hl, "seed": seed, "folds": folds,
                "ts": time.strftime("%Y-%m-%d %H:%M")},
               open(os.path.join(ROOT, "results", f"wf2_train_{name}.json"), "w"), indent=1)
-    del X, keep, preds; gc.collect()
+    del X, buf, keep, preds; gc.collect()
+    try: os.remove(xpath)
+    except OSError: pass
 
 # ----------------------------------------------------------------------------- derived predictions
 def _pred(name):
@@ -184,7 +208,7 @@ def rule_rows(f, rule):
 
 def mdd(rets, nslot=NSLOT):
     """Overlapping 21-session tranches -> nslot staggered compounded curves, averaged. Same construction for SPY."""
-    r = np.asarray(rets, "float64")
+    r = np.asarray(rets, "float64"); r = r[~np.isnan(r)]     # spy_ret_21 is missing on the first 25 formation dates
     if len(r) < nslot * 3: return None
     n = min(len(r[s::nslot]) for s in range(nslot))
     curves = np.vstack([np.cumprod(1.0 + r[s::nslot][:n]) for s in range(nslot)])
@@ -221,7 +245,7 @@ def rule_metrics(f, rule):
          "hedge_sharpe_tranche": float(hedge.mean() / hedge.std() * np.sqrt(ann)) if hedge.std() > 0 else None,
          "hedge_maxdd_pct": mdd(hedge.values),
          "hedge_minus_spy_pct": float(hx.mean() * 100), "hedge_minus_spy_ci_pct": [x * 100 for x in W.boot(hx)],
-         "hedge_years_pos": int((yrs_h > 0).sum())}
+         "hedge_years_pos": int((yrs_h > 0).sum()), "hedge_dates": int(hx.notna().sum())}
     return m, pdm, hx, top
 
 def ic_series(f):
@@ -249,6 +273,9 @@ def evaluate_config(name, preds, ev, emax):
         if len(f) == 0: continue
         f["ra"] = f.pred / f.atr_pct14.clip(lower=0.01)
         sc = W.screening(f); ics = ic_series(f)
+        yic = ics.groupby(ics.index.year).mean()
+        sc["ic_years_pos"] = int((yic > 0).sum()); sc["ic_n_years"] = int(len(yic))
+        sc["ic_by_year"] = {str(k): round(float(v), 4) for k, v in yic.items()}
         e = {"screen": sc, "rules": {}}
         ser = {"ic": ics, "rules": {}}
         for r in RULES:

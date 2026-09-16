@@ -23,5 +23,15 @@ Deliverables (all inside this repo):
 4. Append to experiments.log BEFORE each retrain; keep this file's "Progress" section <= 12 lines, updated at each milestone.
 Rules: never touch data/panel.parquet, data/dataset_m022.parquet, results/walkforward_m022.json, MODEL_CARD.json; no post-hoc configs
 (anything extra is labelled "post-hoc" in the ledger and excluded from the swap decision); report honestly, negative results included.
-## Progress
-- 05:30 lane opened
+## Progress  (LANE U COMPLETE 2026-09-17 06:35 SGT)
+- Repro gate PASSED before any retrain: re-evaluating the saved v1 xgb_A preds reproduces v1 pooled EXACTLY (IC +0.0244475,
+  ra-top10 +1.04997%, vs SPY +0.73849%, top5 +1.80638%, 486 dates; max abs diff 0.0).
+- experiments.log appended 05:25 BEFORE the retrains. No post-hoc configurations were run - everything is SPEC §4.1.
+- 5 retrains ran detached (launchd com.digant.m022.wfv2, 05:42->06:29, job removed itself, marker WF_V2_DONE, peak 3.96 GB):
+  hl4/AEF_hl4/hl8/seed11/seed23; derived 3seed, ens_A_AEF, ens_5, xgb_A_mom. All 9 + incumbent on 5 rules + hedge + turnover.
+- CHAMPION SWAP: NO. 0 of 7 challengers clear both legs. Best ranking = ens_5 (IC +0.0321 vs +0.0244) but paired dIC
+  +0.0076 [-0.0009,+0.0169] includes 0 and its production excess is -0.99pp [-1.95,-0.08]. Decay lifts IC (hl4 +0.0282,
+  AEF_hl4 +0.0306) and costs -0.70pp / -0.57pp of top-10 excess. xgb_A_3seed is a null (dIC +0.0004, dExcess +0.04pp).
+- RULE SWAP: NO. 3 of 4 alternatives clear the excess leg, none is >=10 turnover points cheaper (top5 earns +0.76pp
+  [+0.36,+1.22] but churns MORE). S3h: FAIL - hedged-SPY +0.50% CI [-0.43,+1.58] (6/10 yrs), Sharpe 0.68 vs 0.92, DD -34.7% vs -20.0%.
+- Delivered: code/wf_m022_v2.py, code/run_wf_v2.sh, results/walkforward_m022_v2.json, results/US_V2_REPORT.md, 9 pred files.
