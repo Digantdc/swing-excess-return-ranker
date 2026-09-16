@@ -1,0 +1,1923 @@
+{
+ "meta": {
+  "lane": "V3",
+  "ts": "2026-09-17 07:06",
+  "model": "M-022 v2",
+  "spec": "SPEC.md \u00a74",
+  "independence": "all V3 numbers from validation/v3_code/*.py; code/wf_m022*.py and code/wf_global.py not imported",
+  "tolerance": {
+   "ic": 0.001,
+   "excess_pp": 0.1
+  },
+  "part2_status": "pending state/GLOBAL_WF_DONE"
+ },
+ "V3_1_replication": {
+  "result": "PASS \u2014 exact",
+  "max_abs_d_ic": 6.938893903907228e-18,
+  "max_abs_d_excess_pp": 0.0,
+  "per_config": {
+   "xgb_A": {
+    "v3_ic": 0.024447541417322357,
+    "dev_ic": 0.024447541417322357,
+    "d_ic": 0.0,
+    "v3_excess_pct": 1.0499683618545532,
+    "dev_excess_pct": 1.0499683618545532,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "ens_5": {
+    "v3_ic": 0.03206021971175202,
+    "dev_ic": 0.03206021971175202,
+    "d_ic": 0.0,
+    "v3_excess_pct": 0.06183282658457756,
+    "dev_excess_pct": 0.06183282658457756,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_hl4": {
+    "v3_ic": 0.02816979021114598,
+    "dev_ic": 0.02816979021114598,
+    "d_ic": 0.0,
+    "v3_excess_pct": 0.3524206876754761,
+    "dev_excess_pct": 0.3524206876754761,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_3seed": {
+    "v3_ic": 0.02485035473867219,
+    "dev_ic": 0.024850354738672187,
+    "d_ic": 3.469446951953614e-18,
+    "v3_excess_pct": 1.089024305343628,
+    "dev_excess_pct": 1.089024305343628,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_AEF_hl4": {
+    "v3_ic": 0.030614009073724024,
+    "dev_ic": 0.030614009073724024,
+    "d_ic": 0.0,
+    "v3_excess_pct": 0.47801458835601807,
+    "dev_excess_pct": 0.47801458835601807,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_hl8": {
+    "v3_ic": 0.0286797957937773,
+    "dev_ic": 0.028679795793777302,
+    "d_ic": -3.469446951953614e-18,
+    "v3_excess_pct": 0.5623277425765991,
+    "dev_excess_pct": 0.5623277425765991,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "ens_A_AEF": {
+    "v3_ic": 0.02696001247450651,
+    "dev_ic": 0.026960012474506512,
+    "d_ic": -3.469446951953614e-18,
+    "v3_excess_pct": -0.10202779620885849,
+    "dev_excess_pct": -0.10202779620885849,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_mom": {
+    "v3_ic": 0.021474511353455288,
+    "dev_ic": 0.021474511353455288,
+    "d_ic": 0.0,
+    "v3_excess_pct": -0.49129003286361694,
+    "dev_excess_pct": -0.49129003286361694,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_seed11": {
+    "v3_ic": 0.024108105262223085,
+    "dev_ic": 0.024108105262223085,
+    "d_ic": 0.0,
+    "v3_excess_pct": 0.8836014270782471,
+    "dev_excess_pct": 0.8836014270782471,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   },
+   "xgb_A_seed23": {
+    "v3_ic": 0.024946650423287677,
+    "dev_ic": 0.024946650423287683,
+    "d_ic": -6.938893903907228e-18,
+    "v3_excess_pct": 1.0377699136734009,
+    "dev_excess_pct": 1.0377699136734009,
+    "d_excess_pp": 0.0,
+    "v3_dates": 486,
+    "dev_dates": 486
+   }
+  },
+  "derived_rebuild_vs_developer": {
+   "ens_5": {
+    "my_rows": 1640715,
+    "dev_rows": 1640715,
+    "matched": 1640715,
+    "unmatched": 0,
+    "max_abs_diff": 0.0,
+    "corr": 1.0
+   },
+   "xgb_A_3seed": {
+    "my_rows": 1703162,
+    "dev_rows": 1703162,
+    "matched": 1703162,
+    "unmatched": 0,
+    "max_abs_diff": 0.0,
+    "corr": 1.0
+   },
+   "ens_A_AEF": {
+    "my_rows": 1703162,
+    "dev_rows": 1703162,
+    "matched": 1703162,
+    "unmatched": 0,
+    "max_abs_diff": 0.0,
+    "corr": 1.0
+   },
+   "xgb_A_mom": {
+    "my_rows": 1675657,
+    "dev_rows": 1675657,
+    "matched": 1675657,
+    "unmatched": 0,
+    "max_abs_diff": 0.0,
+    "corr": 1.0
+   }
+  },
+  "paired_vs_incumbent": {
+   "ens_5": {
+    "d_ic": 0.007612678294429668,
+    "d_ic_ci": [
+     -0.000872824004561945,
+     0.016867061445543098
+    ],
+    "d_excess_pp": -0.9881354868412018,
+    "d_excess_ci_pp": [
+     -1.9466028129681945,
+     -0.08089593640761457
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_hl4": {
+    "d_ic": 0.003722248793823623,
+    "d_ic_ci": [
+     -0.002476535063746641,
+     0.01037820013069945
+    ],
+    "d_excess_pp": -0.697547709569335,
+    "d_excess_ci_pp": [
+     -1.2908478290773928,
+     -0.15300625149393507
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_3seed": {
+    "d_ic": 0.000402813321349834,
+    "d_ic_ci": [
+     -0.0010763297701204713,
+     0.0020885396224633655
+    ],
+    "d_excess_pp": 0.039055992965586483,
+    "d_excess_ci_pp": [
+     -0.24866213032510134,
+     0.3061238361988216
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_AEF_hl4": {
+    "d_ic": 0.006166467656401665,
+    "d_ic_ci": [
+     -0.0044575260442274505,
+     0.016629629638637154
+    ],
+    "d_excess_pp": -0.5719538312405348,
+    "d_excess_ci_pp": [
+     -1.30922423209995,
+     0.05906805905397048
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_hl8": {
+    "d_ic": 0.004232254376454949,
+    "d_ic_ci": [
+     -0.0009361832331723219,
+     0.009333103243793118
+    ],
+    "d_excess_pp": -0.4876405466347933,
+    "d_excess_ci_pp": [
+     -0.9269658150151372,
+     -0.05107693978061446
+    ],
+    "both_ci_above_zero": false
+   },
+   "ens_A_AEF": {
+    "d_ic": 0.002512471057184158,
+    "d_ic_ci": [
+     -0.0022265921017025764,
+     0.007321230472921326
+    ],
+    "d_excess_pp": -1.1519961059093475,
+    "d_excess_ci_pp": [
+     -2.07817112095654,
+     -0.2772508963244042
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_mom": {
+    "d_ic": -0.002973030063867067,
+    "d_ic_ci": [
+     -0.021939667510600766,
+     0.018230033275116984
+    ],
+    "d_excess_pp": -1.5412583015859127,
+    "d_excess_ci_pp": [
+     -2.6701741851866245,
+     -0.5542401398997756
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_seed11": {
+    "d_ic": -0.0003394361550992691,
+    "d_ic_ci": [
+     -0.003782563449891863,
+     0.002997930955715311
+    ],
+    "d_excess_pp": -0.16636688960716128,
+    "d_excess_ci_pp": [
+     -0.6002186518162489,
+     0.20997707615606465
+    ],
+    "both_ci_above_zero": false
+   },
+   "xgb_A_seed23": {
+    "d_ic": 0.0004991090059653287,
+    "d_ic_ci": [
+     -0.002159373804031432,
+     0.0028419654379678995
+    ],
+    "d_excess_pp": -0.012198372860439122,
+    "d_excess_ci_pp": [
+     -0.3957293380517512,
+     0.3963815502356738
+    ],
+    "both_ci_above_zero": false
+   }
+  },
+  "champion_swap_verdict": "NO SWAP \u2014 0 of 7 challengers pass both legs (replicated)",
+  "rule_swap_verdict": "NO SWAP \u2014 0 of 4 alternatives clear the 10-point turnover leg (replicated)",
+  "rule_swap_legs": {
+   "top10_ra_margin": {
+    "d": {
+     "mean": 0.0007981957169249654,
+     "ci": [
+      -0.0006419187280698679,
+      0.0026022779871709627
+     ],
+     "n_dates": 486,
+     "ci_seeds": {
+      "7": [
+       -0.0006419187280698679,
+       0.0026022779871709627
+      ],
+      "101": [
+       -0.0004648197813367005,
+       0.002784964989405125
+      ],
+      "202": [
+       -0.00045048128522466867,
+       0.002852063003228977
+      ],
+      "303": [
+       -0.0005456741637317464,
+       0.0025507826008833905
+      ],
+      "404": [
+       -0.0005227799512795173,
+       0.0028063302219379677
+      ]
+     }
+    },
+    "turnover_pct": 44.99050332383665,
+    "prod_turnover_pct": 43.547008547008545,
+    "drop_points": -1.4434947768281035,
+    "excess_not_lower": true,
+    "turnover_lower_by_10": false
+   },
+   "top10_rankblend": {
+    "d": {
+     "mean": -0.010111307725310326,
+     "ci": [
+      -0.019874707283452153,
+      -0.0019324441236676663
+     ],
+     "n_dates": 486,
+     "ci_seeds": {
+      "7": [
+       -0.019874707283452153,
+       -0.0019324441236676663
+      ],
+      "101": [
+       -0.019935862766578792,
+       -0.0023371476330794417
+      ],
+      "202": [
+       -0.01827830420807004,
+       -0.0010375206475146132
+      ],
+      "303": [
+       -0.019653727347031236,
+       -0.001426975667709489
+      ],
+      "404": [
+       -0.020132400654256345,
+       -0.001188407363952152
+      ]
+     }
+    },
+    "turnover_pct": 49.743589743589745,
+    "prod_turnover_pct": 43.547008547008545,
+    "drop_points": -6.196581196581199,
+    "excess_not_lower": false,
+    "turnover_lower_by_10": false
+   },
+   "top10_ra_floor100": {
+    "d": {
+     "mean": -0.002476167632266879,
+     "ci": [
+      -0.00864058283623308,
+      0.003096486546564843
+     ],
+     "n_dates": 486,
+     "ci_seeds": {
+      "7": [
+       -0.00864058283623308,
+       0.003096486546564843
+      ],
+      "101": [
+       -0.008775170799344778,
+       0.0033026550430804444
+      ],
+      "202": [
+       -0.008090314758010208,
+       0.0034089800203219054
+      ],
+      "303": [
+       -0.008594903023913502,
+       0.0028757775900885426
+      ],
+      "404": [
+       -0.008723492408171296,
+       0.003521906270179897
+      ]
+     }
+    },
+    "turnover_pct": 45.42735042735042,
+    "prod_turnover_pct": 43.547008547008545,
+    "drop_points": -1.8803418803418737,
+    "excess_not_lower": true,
+    "turnover_lower_by_10": false
+   },
+   "top5_ra_sector": {
+    "d": {
+     "mean": 0.007564087864011526,
+     "ci": [
+      0.0035695953469257803,
+      0.012194096436724066
+     ],
+     "n_dates": 486,
+     "ci_seeds": {
+      "7": [
+       0.0035695953469257803,
+       0.012194096436724066
+      ],
+      "101": [
+       0.003154227382037789,
+       0.01206049225293099
+      ],
+      "202": [
+       0.003402296011336148,
+       0.012252677814103661
+      ],
+      "303": [
+       0.003022766223875806,
+       0.011984722246415912
+      ],
+      "404": [
+       0.003068671969231218,
+       0.011791425268165763
+      ]
+     }
+    },
+    "turnover_pct": 45.81196581196581,
+    "prod_turnover_pct": 43.547008547008545,
+    "drop_points": -2.2649572649572676,
+    "excess_not_lower": true,
+    "turnover_lower_by_10": false
+   }
+  },
+  "turnover": {
+   "top10_ra_sector": {
+    "dates": 235,
+    "overlap_pct": 56.452991452991455,
+    "turnover_pct": 43.547008547008545
+   },
+   "top10_ra_margin": {
+    "dates": 235,
+    "overlap_pct": 55.00949667616335,
+    "turnover_pct": 44.99050332383665
+   },
+   "top10_rankblend": {
+    "dates": 235,
+    "overlap_pct": 50.256410256410255,
+    "turnover_pct": 49.743589743589745
+   },
+   "top10_ra_floor100": {
+    "dates": 235,
+    "overlap_pct": 54.57264957264958,
+    "turnover_pct": 45.42735042735042
+   },
+   "top5_ra_sector": {
+    "dates": 235,
+    "overlap_pct": 54.18803418803419,
+    "turnover_pct": 45.81196581196581
+   },
+   "daily_dates": 235
+  }
+ },
+ "V3_2_mechanism": {
+  "result": "CONFIRMED \u2014 the rank scale is the entire effect",
+  "monotone_transform_test": {
+   "description": "xgb_A predictions replaced by their within-date percentile rank; Spearman IC is invariant by construction, the production rule is not",
+   "ic_raw": 0.024447541417322357,
+   "ic_rankscaled": 0.024447541417322357,
+   "ic_max_abs_date_diff": 0.0,
+   "prod_excess_raw_pct": 1.0499683618545532,
+   "prod_excess_rankscaled_pct": -0.11826250702142715,
+   "prod_excess_rankscaled_ci_pct": [
+    -0.6602357479277998,
+    0.4284433589782556
+   ],
+   "median_atr_raw_pct": 2.7273221015930176,
+   "median_atr_rankscaled_pct": 1.4941575527191162,
+   "paired_delta_excess_pct": -1.1682308912277222,
+   "paired_delta_ci_pct": [
+    -2.1586095448583364,
+    -0.2607628342229875
+   ],
+   "list_overlap_mean": 0.21934156378600828
+  },
+  "per_config": {
+   "xgb_A": {
+    "median_atr_of_picks_pct": 2.7273221015930176,
+    "prod_excess_pct": 1.0499683618545532,
+    "rho_ra_vs_negATR": -0.13510479457637287
+   },
+   "ens_5": {
+    "median_atr_of_picks_pct": 1.5280168056488037,
+    "prod_excess_pct": 0.06183282658457756,
+    "rho_ra_vs_negATR": 0.4314702879402415
+   },
+   "ens_A_AEF": {
+    "median_atr_of_picks_pct": 1.4974881410598755,
+    "prod_excess_pct": -0.10202779620885849,
+    "rho_ra_vs_negATR": 0.3986239219708972
+   },
+   "xgb_A_mom": {
+    "median_atr_of_picks_pct": 1.4472272396087646,
+    "prod_excess_pct": -0.49129003286361694,
+    "rho_ra_vs_negATR": 0.6587033865161019
+   },
+   "xgb_A_hl4": {
+    "median_atr_of_picks_pct": 2.678102493286133,
+    "prod_excess_pct": 0.3524206876754761,
+    "rho_ra_vs_negATR": -0.09326885621112674
+   },
+   "xgb_A_3seed": {
+    "median_atr_of_picks_pct": 2.683603525161743,
+    "prod_excess_pct": 1.089024305343628,
+    "rho_ra_vs_negATR": -0.14147761629320013
+   }
+  },
+  "universe_median_atr_pct": 2.843747138977051,
+  "atr_dispersion": {
+   "p99_over_p50_median": 3.2745404209466127,
+   "p99_over_p01_median": 6.810118490072178,
+   "p95_over_p05_median": 3.888536931511294,
+   "sd_log_atr_within_date_median": 0.422801673412323
+  },
+  "log_ra_decomposition": {
+   "xgb_A": {
+    "share_pred_positive": 0.46727999306171736,
+    "median_sd_log_pred": 1.177474021911621,
+    "median_sd_log_atr": 0.3941933512687683,
+    "ratio_sd_logpred_over_sd_logatr": 2.9602813720703125,
+    "median_corr_logpred_logatr": 0.3117864985293221
+   },
+   "ens_5": {
+    "share_pred_positive": 1.0,
+    "median_sd_log_pred": 0.6531306553744696,
+    "median_sd_log_atr": 0.422801673412323,
+    "ratio_sd_logpred_over_sd_logatr": 1.558487573500284,
+    "median_corr_logpred_logatr": 0.040823183330349275
+   }
+  },
+  "posthoc_ens5_return_scale": {
+   "label": "POST-HOC \u2014 not in SPEC \u00a74.1; reported as an exploration, never as a decision input",
+   "excess_mean_pct": 1.076207160949707,
+   "ci_pct": [
+    0.33530368586070836,
+    1.8096468830481165
+   ],
+   "median_atr_pct": 2.5297839641571045,
+   "vs_spy_pct": 0.8323796987533569,
+   "incumbent_excess_pct": 1.0499683618545532
+  }
+ },
+ "V3_3_S3h": {
+  "result": "FAIL confirmed (replicated exactly)",
+  "hedge_minus_spy_pct": 0.5013992786407471,
+  "ci_pct": [
+   -0.4269234754610806,
+   1.5848007053136826
+  ],
+  "ci_across_seeds": {
+   "7": [
+    -0.4269234754610806,
+    1.5848007053136826
+   ],
+   "101": [
+    -0.4233875242061913,
+    1.4448990044184025
+   ],
+   "202": [
+    -0.2776977635221555,
+    1.483654142357409
+   ],
+   "303": [
+    -0.37113247788511217,
+    1.47722580935806
+   ],
+   "404": [
+    -0.363004716928117,
+    1.41926429932937
+   ]
+  },
+  "years_pos": 6,
+  "years_detail_pct": {
+   "2016": 0.339,
+   "2017": -0.652,
+   "2018": 1.411,
+   "2019": 0.725,
+   "2020": 3.676,
+   "2021": 0.376,
+   "2022": 0.668,
+   "2023": -1.326,
+   "2024": -0.35,
+   "2025": -0.194
+  },
+  "robustness": {
+   "all": {
+    "mean_pct": 0.5013992786407471,
+    "ci_pct": [
+     -0.4269234754610806,
+     1.5848007053136826
+    ],
+    "dates": 461
+   },
+   "ex2020": {
+    "mean_pct": 0.10645008832216263,
+    "ci_pct": [
+     -0.5102291004732251,
+     0.8150727557949714
+    ],
+    "dates": 410
+   },
+   "ex2016_ex2020": {
+    "mean_pct": 0.09135837852954865,
+    "ci_pct": [
+     -0.6917878391686827,
+     0.8507104893215
+    ],
+    "dates": 385
+   },
+   "last5y_2021_2025": {
+    "mean_pct": -0.16406548023223877,
+    "ci_pct": [
+     -1.0957563878037035,
+     0.7459976896643638
+    ],
+    "dates": 234
+   },
+   "dates_per_year": {
+    "2016": 25,
+    "2017": 51,
+    "2018": 50,
+    "2019": 50,
+    "2020": 51,
+    "2021": 50,
+    "2022": 50,
+    "2023": 50,
+    "2024": 51,
+    "2025": 33
+   }
+  }
+ },
+ "V3_4_governance": {
+  "result": "PASS",
+  "spec_committed": "2026-09-17 05:09 (e1bdae3)",
+  "first_retrain_pred": "05:51",
+  "spec_4_1_4_2_unchanged_after_preregistration": true,
+  "pred_files_written_2026_09_17": 9,
+  "expected": "5 retrains + 4 derived",
+  "post_hoc_configs": 0,
+  "notes": [
+   "hl8 is a SENSITIVITY in SPEC \u00a74.1 but appears as a challenger in the report's swap table",
+   "block A feature count: SPEC \u00a70 says 89, \u00a74.2 says 96, the model fits 94"
+  ]
+ },
+ "V3_5_global_replication": {
+  "status": "PENDING \u2014 waiting for state/GLOBAL_WF_DONE"
+ },
+ "V3_6_survivorship": {
+  "result": "V-S1(b) UNDERPOWERED \u2014 haircut Not measurable from it",
+  "coverage": {
+   "distinct_symbols_in_floored_oos_pond": 2686,
+   "of_which_in_dashboard_universe": 2619,
+   "share_in_universe": 0.9751,
+   "still_trading_proxy_last95d": 2579,
+   "still_trading_and_in_universe": 2576,
+   "share_of_live_names_kept": 0.9988,
+   "note": "a pure survivorship filter would keep ~all still-trading names; a lower share means the dashboard universe is also a curation (index-membership / coverage) filter, so the estimate below is survivorship PLUS curation, not survivorship alone"
+  },
+  "power": {
+   "pond_rows": 749465,
+   "pond_names": 2686,
+   "rows_from_names_gone_by_panel_end": 8490,
+   "share_rows_gone": 0.01133,
+   "names_gone": 107,
+   "share_names_gone": 0.0398,
+   "distinct_names_in_full_panel_2016plus": 3250,
+   "of_which_gone_by_panel_end": 211
+  },
+  "estimate_preregistered_universe_csv": {
+   "definition": "survivors minus all, on identical formation dates (paired)",
+   "d_ic": {
+    "point": -0.0011645642919834408,
+    "mean": -0.0011645642919834369,
+    "ci": [
+     -0.0017576907975166204,
+     -0.0006131007894484084
+    ],
+    "n_dates": 486,
+    "ci_seeds": {
+     "7": [
+      -0.0017576907975166204,
+      -0.0006131007894484084
+     ],
+     "101": [
+      -0.0017514242165474472,
+      -0.0005689666244916658
+     ],
+     "202": [
+      -0.001738904975233643,
+      -0.0005816453857631191
+     ],
+     "303": [
+      -0.001673603938336633,
+      -0.000539836982164104
+     ],
+     "404": [
+      -0.0017448322291713939,
+      -0.0006035089210187771
+     ]
+    }
+   },
+   "d_prod_excess_pp": {
+    "point": 0.024967074394226074,
+    "mean": 0.024967105127871037,
+    "ci": [
+     -0.21342970838304606,
+     0.21172744513023645
+    ],
+    "n_dates": 486,
+    "ci_seeds": {
+     "7": [
+      -0.0021342970838304606,
+      0.0021172744513023646
+     ],
+     "101": [
+      -0.002273129328386858,
+      0.002368845941964536
+     ],
+     "202": [
+      -0.002267166582169011,
+      0.0022275276656728233
+     ],
+     "303": [
+      -0.002426183578791097,
+      0.0021003824018407603
+     ],
+     "404": [
+      -0.0026040004449896514,
+      0.0024514499178621913
+     ]
+    }
+   },
+   "d_prod_raw_pp": {
+    "point": 0.024967432022094727,
+    "mean": 0.024967093486338854,
+    "ci": [
+     -0.21342970896512267,
+     0.21172742242924872
+    ],
+    "n_dates": 486,
+    "ci_seeds": {
+     "7": [
+      -0.002134297089651227,
+      0.002117274224292487
+     ],
+     "101": [
+      -0.002273129328386858,
+      0.0023688461747951796
+     ],
+     "202": [
+      -0.0022671663493383674,
+      0.002227527654031291
+     ],
+     "303": [
+      -0.002426183584611863,
+      0.0021003828500397496
+     ],
+     "404": [
+      -0.002604000433348119,
+      0.0024514494638424363
+     ]
+    }
+   }
+  },
+  "estimate_panel_based": {
+   "survivors_prereg": {
+    "d_ic": -0.0010570160420133614,
+    "d_ic_ci": [
+     -0.0017616106476897441,
+     -0.00038570484413005986
+    ],
+    "d_excess_pp": 0.08032809710130095,
+    "d_excess_ci_pp": [
+     -0.1350663320044987,
+     0.30073003377765384
+    ]
+   },
+   "survivors_redemeaned": {
+    "d_ic": -0.0010570160420133614,
+    "d_ic_ci": [
+     -0.0017616106476897441,
+     -0.00038570484413005986
+    ],
+    "d_excess_pp": 0.1014754525385797,
+    "d_excess_ci_pp": [
+     -0.13578958518337458,
+     0.3214500000467521
+    ]
+   }
+  },
+  "views": {
+   "all": {
+    "rows": 749465,
+    "dates": 486,
+    "ic_mean": 0.024447541417322357,
+    "ic_ci": [
+     0.006695035610890943,
+     0.04348199330744475
+    ],
+    "prod_excess_pct": 1.0499683618545532,
+    "prod_excess_ci_pct": [
+     0.3189850866328925,
+     1.9439034210517996
+    ],
+    "prod_raw_mean_pct": 2.1588737964630127,
+    "prod_median_atr_pct": 2.7273221015930176
+   },
+   "survivors_prereg": {
+    "rows": 740975,
+    "dates": 486,
+    "ic_mean": 0.02339052537530899,
+    "ic_ci": [
+     0.00519094412302989,
+     0.042806364777437
+    ],
+    "prod_excess_pct": 1.1302964687347412,
+    "prod_excess_ci_pct": [
+     0.4090864327736199,
+     1.927410024218261
+    ],
+    "prod_raw_mean_pct": 2.2392020225524902,
+    "prod_median_atr_pct": 2.745359420776367
+   },
+   "survivors_redemeaned": {
+    "rows": 740975,
+    "dates": 486,
+    "ic_mean": 0.02339052537530899,
+    "ic_ci": [
+     0.00519094412302989,
+     0.042806364777437
+    ],
+    "prod_excess_pct": 1.1514438390731812,
+    "prod_excess_ci_pct": [
+     0.41217164834961295,
+     1.9725292408838868
+    ],
+    "prod_raw_mean_pct": 2.2392020225524902,
+    "prod_median_atr_pct": 2.745359420776367
+   }
+  },
+  "delisting_cohort": {
+   "dies_within_12m": {
+    "rows": 1408,
+    "share_of_pond": 0.00188,
+    "mean_y21_pct": -3.6788218021392822,
+    "mean_raw_pct": -3.1119351387023926,
+    "median_y21_pct": -1.958680510520935,
+    "p05_y21_pct": -38.9558470249176
+   },
+   "dies_within_6m": {
+    "rows": 632,
+    "share_of_pond": 0.00084,
+    "mean_y21_pct": -3.5566318035125732,
+    "mean_raw_pct": -3.4535512924194336,
+    "median_y21_pct": -1.6348682641983032,
+    "p05_y21_pct": -38.94797205924988
+   },
+   "production_top10_picks": {
+    "picks": 4860,
+    "picks_from_names_dying_within_12m": 91,
+    "share": 0.01872,
+    "mean_y21_of_those_picks_pct": -4.315280437469482,
+    "mean_y21_of_other_picks_pct": 1.1523457765579224
+   }
+  },
+  "haircut_sensitivity": {
+   "measured_gap_pp_dying_vs_pond": -3.6383907794952393,
+   "measured_pick_rate_of_dying_names": 0.01872,
+   "note": "if a survivor-only panel omits a dying cohort of share s that the rule would have picked at the measured rate, the mechanical inflation of the top-10 excess is approximately (pick-rate share of the list) x (gap). Rows below scale the panel's OWN measured pick rate to larger assumed delisting shares.",
+   "scenarios": {
+    "true_dying_share_2pct": -0.725,
+    "true_dying_share_5pct": -1.813,
+    "true_dying_share_10pct": -3.625
+   },
+   "panel_measured_dying_share": 0.00188
+  },
+  "v_s1a_built": false,
+  "v_s1a_expected_file": "data/mkt/dataset_us_dash.parquet"
+ },
+ "V3_7_point_in_time": {
+  "result": "PASS on 42 rows x 7 markets",
+  "summary": {
+   "r_21d": {
+    "n": 42,
+    "max_abs_diff": 8.556944841586756e-08,
+    "max_rel_diff": 3.807846741203346e-05,
+    "n_rel_gt_1e-3": 0
+   },
+   "atr_pct14": {
+    "n": 42,
+    "max_abs_diff": 1.9775159003365683e-08,
+    "max_rel_diff": 6.638730755385529e-07,
+    "n_rel_gt_1e-3": 0
+   },
+   "log_dv20": {
+    "n": 42,
+    "max_abs_diff": 9.736517867509065e-07,
+    "max_rel_diff": 5.340916964246352e-08,
+    "n_rel_gt_1e-3": 0
+   },
+   "r_o1_c21": {
+    "n": 42,
+    "max_abs_diff": 1.3304695900551167e-07,
+    "max_rel_diff": 7.34177375994788e-06,
+    "n_rel_gt_1e-3": 0
+   },
+   "entry_open": {
+    "n": 42,
+    "max_abs_diff": 9.666923642726033e-05,
+    "max_rel_diff": 3.8817454434127476e-08,
+    "n_rel_gt_1e-3": 0
+   },
+   "mae_21": {
+    "n": 42,
+    "max_abs_diff": 8.444549315367311e-08,
+    "max_rel_diff": 3.540390549591688e-05,
+    "n_rel_gt_1e-3": 0
+   }
+  },
+  "y21_within_market_date_mean": {
+   "n_market_dates": 14872,
+   "max_abs_mean": 2.7398909807629934e-08,
+   "p999_abs_mean": 1.3638456586306802e-08,
+   "share_over_1e-6": 0.0
+  },
+  "rank_transform_check": [
+   {
+    "market": "China",
+    "rows": 2077545,
+    "max_abs_diff_f_r_21d": 2.9795051759151647e-08,
+    "max_abs_diff_f_atr_pct14": 2.979506941169774e-08
+   },
+   {
+    "market": "Japan",
+    "rows": 577996,
+    "max_abs_diff_f_r_21d": 2.9774443688346253e-08,
+    "max_abs_diff_f_atr_pct14": 2.9774443688346253e-08
+   },
+   {
+    "market": "Germany",
+    "rows": 72516,
+    "max_abs_diff_f_r_21d": 2.9551882718692468e-08,
+    "max_abs_diff_f_atr_pct14": 2.9551882718692468e-08
+   },
+   {
+    "market": "UK",
+    "rows": 132927,
+    "max_abs_diff_f_r_21d": 2.967657419805647e-08,
+    "max_abs_diff_f_atr_pct14": 2.967657419805647e-08
+   },
+   {
+    "market": "India",
+    "rows": 238695,
+    "max_abs_diff_f_r_21d": 2.974682455914035e-08,
+    "max_abs_diff_f_atr_pct14": 2.974682455914035e-08
+   },
+   {
+    "market": "Sweden",
+    "rows": 52952,
+    "max_abs_diff_f_r_21d": 2.9523795963548594e-08,
+    "max_abs_diff_f_atr_pct14": 2.9523795963548594e-08
+   },
+   {
+    "market": "Canada",
+    "rows": 147778,
+    "max_abs_diff_f_r_21d": 2.9698481562867585e-08,
+    "max_abs_diff_f_atr_pct14": 2.9698481562867585e-08
+   }
+  ],
+  "placebo": "PENDING \u2014 needs the champion's global predictions",
+  "note": "session grid uses a CENTRED rolling median of the daily name count (not strictly PIT)"
+ },
+ "V3_8_fx": {
+  "fx_up_20pct": {
+   "rows_pre2020": 721748,
+   "flips": 80609,
+   "share_of_pre2020_rows": 0.11169,
+   "share_of_all_nonus_rows": 0.01863,
+   "in_to_out": 80609,
+   "out_to_in": 0,
+   "eligible_before": 532945,
+   "eligible_after": 452336,
+   "by_market_flip_share_of_eligible": {
+    "Australia": 0.0827,
+    "Canada": 0.0958,
+    "China": 0.2075,
+    "Denmark": 0.0481,
+    "Finland": 0.0549,
+    "France": 0.0589,
+    "Germany": 0.0612,
+    "Hong Kong": 0.1692,
+    "India": 0.1232,
+    "Italy": 0.0637,
+    "Japan": 0.094,
+    "Korea": 0.1385,
+    "Netherlands": 0.0403,
+    "Norway": 0.1284,
+    "Poland": 0.1338,
+    "Singapore": 0.124,
+    "Spain": 0.0694,
+    "Sweden": 0.1016,
+    "Switzerland": 0.0717,
+    "Taiwan": 0.177,
+    "UK": 0.065
+   }
+  },
+  "fx_dn_20pct": {
+   "rows_pre2020": 721748,
+   "flips": 51159,
+   "share_of_pre2020_rows": 0.07088,
+   "share_of_all_nonus_rows": 0.01182,
+   "in_to_out": 0,
+   "out_to_in": 51159,
+   "eligible_before": 532945,
+   "eligible_after": 584104,
+   "by_market_flip_share_of_eligible": {
+    "Australia": 0.083,
+    "Canada": 0.1334,
+    "China": 0.0841,
+    "Denmark": 0.0417,
+    "Finland": 0.0458,
+    "France": 0.0598,
+    "Germany": 0.0864,
+    "Hong Kong": 0.0814,
+    "India": 0.1017,
+    "Italy": 0.089,
+    "Japan": 0.1134,
+    "Korea": 0.1681,
+    "Netherlands": 0.0362,
+    "Norway": 0.1339,
+    "Poland": 0.2414,
+    "Singapore": 0.0727,
+    "Spain": 0.0831,
+    "Sweden": 0.1383,
+    "Switzerland": 0.0926,
+    "Taiwan": 0.1541,
+    "UK": 0.0731
+   }
+  },
+  "note": "the carried-back rate affects only fdate < 2020-02-25; the OOS window starts 2019, so only the 2019 + 2016-2018 training rows can move",
+  "share_of_nonus_rows_pre_fx_pit": 0.16676,
+  "share_of_nonus_OOS_rows_pre_fx_pit": 0.12716
+ },
+ "V3_9_indices": {
+  "rows": [
+   {
+    "market": "Australia",
+    "symbol": "ASX:XJO",
+    "bars": 2800,
+    "first": "2015-08-26",
+    "last": "2026-09-16",
+    "last_close": 8696.5,
+    "cagr_pct": 4.81,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Canada",
+    "symbol": "TSX:TSX",
+    "bars": 2800,
+    "first": "2015-07-21",
+    "last": "2026-09-16",
+    "last_close": 35491.3,
+    "cagr_pct": 8.44,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "China",
+    "symbol": "SSE:000001",
+    "bars": 2800,
+    "first": "2015-03-17",
+    "last": "2026-09-16",
+    "last_close": 3891.6,
+    "cagr_pct": 0.92,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Denmark",
+    "symbol": "OMXCOP:OMXC25",
+    "bars": 2433,
+    "first": "2016-12-19",
+    "last": "2026-09-16",
+    "last_close": 1851.3,
+    "cagr_pct": 6.53,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": false
+   },
+   {
+    "market": "Finland",
+    "symbol": "OMXHEX:OMXH25",
+    "bars": 2800,
+    "first": "2015-07-29",
+    "last": "2026-09-16",
+    "last_close": 6499.3,
+    "cagr_pct": 6.11,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "France",
+    "symbol": "EURONEXT:PX1",
+    "bars": 2800,
+    "first": "2015-10-09",
+    "last": "2026-09-16",
+    "last_close": 8140.6,
+    "cagr_pct": 5.15,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Germany",
+    "symbol": "XETR:DAX",
+    "bars": 2800,
+    "first": "2015-09-04",
+    "last": "2026-09-16",
+    "last_close": 25537.8,
+    "cagr_pct": 8.83,
+    "convention": "total_return",
+    "note": "TOTAL RETURN (DAX Performance-Index: dividends reinvested)",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Hong Kong",
+    "symbol": "HSI:HSI",
+    "bars": 2800,
+    "first": "2015-05-04",
+    "last": "2026-09-16",
+    "last_close": 24713.8,
+    "cagr_pct": -1.13,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "India",
+    "symbol": "NSE:NIFTY",
+    "bars": 2800,
+    "first": "2015-05-29",
+    "last": "2026-09-16",
+    "last_close": 23217.6,
+    "cagr_pct": 9.37,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Italy",
+    "symbol": "INDEX:FTSEMIB",
+    "bars": 2800,
+    "first": "2015-09-07",
+    "last": "2026-09-15",
+    "last_close": 51555.2,
+    "cagr_pct": 8.2,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Japan",
+    "symbol": "TVC:NI225",
+    "bars": 2800,
+    "first": "2015-04-01",
+    "last": "2026-09-16",
+    "last_close": 63922.8,
+    "cagr_pct": 11.15,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Korea",
+    "symbol": "KRX:KOSPI",
+    "bars": 2800,
+    "first": "2015-04-20",
+    "last": "2026-09-16",
+    "last_close": 6718.0,
+    "cagr_pct": 10.52,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Netherlands",
+    "symbol": "EURONEXT:AEX",
+    "bars": 2800,
+    "first": "2015-10-09",
+    "last": "2026-09-16",
+    "last_close": 1096.1,
+    "cagr_pct": 8.67,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Norway",
+    "symbol": "OSL:OBX",
+    "bars": 2800,
+    "first": "2015-07-16",
+    "last": "2026-09-16",
+    "last_close": 2043.6,
+    "cagr_pct": 11.81,
+    "convention": "uncertain",
+    "note": "OBX \u2014 check: the OSL OBX feed is commonly the TOTAL RETURN variant",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Poland",
+    "symbol": "GPW:WIG20",
+    "bars": 2800,
+    "first": "2015-07-08",
+    "last": "2026-09-16",
+    "last_close": 4082.9,
+    "cagr_pct": 5.61,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Singapore",
+    "symbol": "TVC:STI",
+    "bars": 2800,
+    "first": "2015-07-16",
+    "last": "2026-09-16",
+    "last_close": 5635.4,
+    "cagr_pct": 4.76,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Spain",
+    "symbol": "BME:IBC",
+    "bars": 2800,
+    "first": "2015-10-06",
+    "last": "2026-09-16",
+    "last_close": 19635.8,
+    "cagr_pct": 6.26,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Sweden",
+    "symbol": "OMXSTO:OMXS30",
+    "bars": 2800,
+    "first": "2015-07-28",
+    "last": "2026-09-16",
+    "last_close": 3250.6,
+    "cagr_pct": 6.64,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Switzerland",
+    "symbol": "SIX:SMI",
+    "bars": 2800,
+    "first": "2015-07-29",
+    "last": "2026-09-16",
+    "last_close": 13868.7,
+    "cagr_pct": 3.57,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Taiwan",
+    "symbol": "TWSE:TAIEX",
+    "bars": 2800,
+    "first": "2015-03-16",
+    "last": "2026-09-16",
+    "last_close": 45848.9,
+    "cagr_pct": 14.65,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "UK",
+    "symbol": "FTSE:UKX",
+    "bars": 2800,
+    "first": "2015-08-18",
+    "last": "2026-09-16",
+    "last_close": 10688.5,
+    "cagr_pct": 4.55,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   }
+  ],
+  "bar_cap_note": "every series except Denmark has exactly 2800 bars \u2014 the feed's bar cap, not a data-quality signal; it starts all histories around 2015",
+  "panel_convention": "sp500-dashboard/data/ohlcv.parquet is SPLIT-adjusted only, so stock returns exclude dividends; a PRICE index is therefore like-for-like and a TOTAL-RETURN index is not",
+  "markets_without_index": [
+   "US"
+  ]
+ },
+ "V3_9_europe_bloc_simulation": {
+  "dates": 267,
+  "share_lists_shorter_than_10": 0.056,
+  "length_distribution": {
+   "3": 1,
+   "7": 1,
+   "8": 2,
+   "9": 11,
+   "10": 252
+  },
+  "median_eligible_names": 469,
+  "median_sectors": 11,
+  "median_countries_in_list": 7,
+  "defect": "drop_duplicates('sector') applied before the <=3-per-country cap, with no backfill",
+  "extra_condition_not_in_spec": "Europe COVERED also requires >50% of eligible names from S1g markets (stricter than SPEC)"
+ },
+ "V3_10_sufficiency": {
+  "per_market": {
+   "Australia": {
+    "oos_weekly_dates": 337,
+    "median_eligible_names": 101.0,
+    "p10_eligible_names": 87.0,
+    "min_eligible_names": 75,
+    "dates_with_gt30_names": 337,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 337,
+    "share_dates_ge60": 1.0,
+    "rows": 33626,
+    "distinct_symbols": 191,
+    "sectors": 11,
+    "first_fdate": "2019-01-03",
+    "last_fdate": "2025-08-25"
+   },
+   "Canada": {
+    "oos_weekly_dates": 334,
+    "median_eligible_names": 132.0,
+    "p10_eligible_names": 112.30000000000001,
+    "min_eligible_names": 101,
+    "dates_with_gt30_names": 334,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 334,
+    "share_dates_ge60": 1.0,
+    "rows": 44310,
+    "distinct_symbols": 231,
+    "sectors": 11,
+    "first_fdate": "2019-01-08",
+    "last_fdate": "2025-08-26"
+   },
+   "China": {
+    "oos_weekly_dates": 323,
+    "median_eligible_names": 2236.0,
+    "p10_eligible_names": 1395.8,
+    "min_eligible_names": 857,
+    "dates_with_gt30_names": 323,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 323,
+    "share_dates_ge60": 1.0,
+    "rows": 716996,
+    "distinct_symbols": 4570,
+    "sectors": 11,
+    "first_fdate": "2019-01-08",
+    "last_fdate": "2025-08-27"
+   },
+   "Denmark": {
+    "oos_weekly_dates": 333,
+    "median_eligible_names": 21.0,
+    "p10_eligible_names": 18.0,
+    "min_eligible_names": 16,
+    "dates_with_gt30_names": 0,
+    "share_dates_ic_usable": 0.0,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 7009,
+    "distinct_symbols": 30,
+    "sectors": 8,
+    "first_fdate": "2019-01-07",
+    "last_fdate": "2025-08-27"
+   },
+   "Finland": {
+    "oos_weekly_dates": 335,
+    "median_eligible_names": 15.0,
+    "p10_eligible_names": 12.399999999999999,
+    "min_eligible_names": 11,
+    "dates_with_gt30_names": 0,
+    "share_dates_ic_usable": 0.0,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 5190,
+    "distinct_symbols": 23,
+    "sectors": 9,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-25"
+   },
+   "France": {
+    "oos_weekly_dates": 342,
+    "median_eligible_names": 77.0,
+    "p10_eligible_names": 71.0,
+    "min_eligible_names": 66,
+    "dates_with_gt30_names": 342,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 342,
+    "share_dates_ge60": 1.0,
+    "rows": 26526,
+    "distinct_symbols": 106,
+    "sectors": 11,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-28"
+   },
+   "Germany": {
+    "oos_weekly_dates": 339,
+    "median_eligible_names": 78.0,
+    "p10_eligible_names": 69.0,
+    "min_eligible_names": 64,
+    "dates_with_gt30_names": 339,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 339,
+    "share_dates_ge60": 1.0,
+    "rows": 26370,
+    "distinct_symbols": 126,
+    "sectors": 11,
+    "first_fdate": "2019-01-07",
+    "last_fdate": "2025-08-28"
+   },
+   "Hong Kong": {
+    "oos_weekly_dates": 327,
+    "median_eligible_names": 156.0,
+    "p10_eligible_names": 121.6,
+    "min_eligible_names": 93,
+    "dates_with_gt30_names": 327,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 327,
+    "share_dates_ge60": 1.0,
+    "rows": 51603,
+    "distinct_symbols": 421,
+    "sectors": 11,
+    "first_fdate": "2019-01-08",
+    "last_fdate": "2025-08-25"
+   },
+   "India": {
+    "oos_weekly_dates": 330,
+    "median_eligible_names": 185.0,
+    "p10_eligible_names": 119.0,
+    "min_eligible_names": 109,
+    "dates_with_gt30_names": 330,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 330,
+    "share_dates_ge60": 1.0,
+    "rows": 65597,
+    "distinct_symbols": 595,
+    "sectors": 11,
+    "first_fdate": "2019-01-04",
+    "last_fdate": "2025-08-25"
+   },
+   "Italy": {
+    "oos_weekly_dates": 339,
+    "median_eligible_names": 40.0,
+    "p10_eligible_names": 36.0,
+    "min_eligible_names": 29,
+    "dates_with_gt30_names": 337,
+    "share_dates_ic_usable": 0.9941,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 13656,
+    "distinct_symbols": 63,
+    "sectors": 10,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-26"
+   },
+   "Japan": {
+    "oos_weekly_dates": 325,
+    "median_eligible_names": 503.0,
+    "p10_eligible_names": 454.2,
+    "min_eligible_names": 411,
+    "dates_with_gt30_names": 325,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 325,
+    "share_dates_ge60": 1.0,
+    "rows": 163874,
+    "distinct_symbols": 966,
+    "sectors": 11,
+    "first_fdate": "2019-01-04",
+    "last_fdate": "2025-08-26"
+   },
+   "Korea": {
+    "oos_weekly_dates": 327,
+    "median_eligible_names": 193.0,
+    "p10_eligible_names": 119.6,
+    "min_eligible_names": 69,
+    "dates_with_gt30_names": 327,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 327,
+    "share_dates_ge60": 1.0,
+    "rows": 61832,
+    "distinct_symbols": 490,
+    "sectors": 11,
+    "first_fdate": "2019-01-08",
+    "last_fdate": "2025-08-26"
+   },
+   "Netherlands": {
+    "oos_weekly_dates": 342,
+    "median_eligible_names": 30.0,
+    "p10_eligible_names": 27.0,
+    "min_eligible_names": 25,
+    "dates_with_gt30_names": 161,
+    "share_dates_ic_usable": 0.4708,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 10412,
+    "distinct_symbols": 46,
+    "sectors": 10,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-28"
+   },
+   "Norway": {
+    "oos_weekly_dates": 335,
+    "median_eligible_names": 19.0,
+    "p10_eligible_names": 16.0,
+    "min_eligible_names": 9,
+    "dates_with_gt30_names": 0,
+    "share_dates_ic_usable": 0.0,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 6428,
+    "distinct_symbols": 44,
+    "sectors": 9,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-27"
+   },
+   "Poland": {
+    "oos_weekly_dates": 334,
+    "median_eligible_names": 10.0,
+    "p10_eligible_names": 7.300000000000004,
+    "min_eligible_names": 6,
+    "dates_with_gt30_names": 0,
+    "share_dates_ic_usable": 0.0,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 3595,
+    "distinct_symbols": 27,
+    "sectors": 9,
+    "first_fdate": "2019-01-03",
+    "last_fdate": "2025-08-29"
+   },
+   "Singapore": {
+    "oos_weekly_dates": 334,
+    "median_eligible_names": 25.0,
+    "p10_eligible_names": 22.0,
+    "min_eligible_names": 18,
+    "dates_with_gt30_names": 10,
+    "share_dates_ic_usable": 0.0299,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 8383,
+    "distinct_symbols": 43,
+    "sectors": 8,
+    "first_fdate": "2019-01-04",
+    "last_fdate": "2025-08-25"
+   },
+   "Spain": {
+    "oos_weekly_dates": 341,
+    "median_eligible_names": 29.0,
+    "p10_eligible_names": 25.0,
+    "min_eligible_names": 23,
+    "dates_with_gt30_names": 91,
+    "share_dates_ic_usable": 0.2669,
+    "dates_with_ge60_names": 0,
+    "share_dates_ge60": 0.0,
+    "rows": 9830,
+    "distinct_symbols": 47,
+    "sectors": 11,
+    "first_fdate": "2019-01-02",
+    "last_fdate": "2025-08-25"
+   },
+   "Sweden": {
+    "oos_weekly_dates": 335,
+    "median_eligible_names": 42.0,
+    "p10_eligible_names": 32.4,
+    "min_eligible_names": 28,
+    "dates_with_gt30_names": 322,
+    "share_dates_ic_usable": 0.9612,
+    "dates_with_ge60_names": 6,
+    "share_dates_ge60": 0.0179,
+    "rows": 14598,
+    "distinct_symbols": 100,
+    "sectors": 10,
+    "first_fdate": "2019-01-08",
+    "last_fdate": "2025-08-29"
+   },
+   "Switzerland": {
+    "oos_weekly_dates": 335,
+    "median_eligible_names": 52.0,
+    "p10_eligible_names": 45.0,
+    "min_eligible_names": 42,
+    "dates_with_gt30_names": 335,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 55,
+    "share_dates_ge60": 0.1642,
+    "rows": 17737,
+    "distinct_symbols": 90,
+    "sectors": 10,
+    "first_fdate": "2019-01-04",
+    "last_fdate": "2025-08-26"
+   },
+   "Taiwan": {
+    "oos_weekly_dates": 323,
+    "median_eligible_names": 203.0,
+    "p10_eligible_names": 119.0,
+    "min_eligible_names": 86,
+    "dates_with_gt30_names": 323,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 323,
+    "share_dates_ge60": 1.0,
+    "rows": 62978,
+    "distinct_symbols": 581,
+    "sectors": 11,
+    "first_fdate": "2019-01-07",
+    "last_fdate": "2025-08-25"
+   },
+   "UK": {
+    "oos_weekly_dates": 336,
+    "median_eligible_names": 118.0,
+    "p10_eligible_names": 103.0,
+    "min_eligible_names": 98,
+    "dates_with_gt30_names": 336,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 336,
+    "share_dates_ge60": 1.0,
+    "rows": 39590,
+    "distinct_symbols": 218,
+    "sectors": 11,
+    "first_fdate": "2019-01-04",
+    "last_fdate": "2025-08-22"
+   },
+   "US": {
+    "oos_weekly_dates": 335,
+    "median_eligible_names": 1658.0,
+    "p10_eligible_names": 1361.8,
+    "min_eligible_names": 1313,
+    "dates_with_gt30_names": 335,
+    "share_dates_ic_usable": 1.0,
+    "dates_with_ge60_names": 335,
+    "share_dates_ge60": 1.0,
+    "rows": 549122,
+    "distinct_symbols": 2614,
+    "sectors": 12,
+    "first_fdate": "2019-01-07",
+    "last_fdate": "2025-08-28"
+   }
+  },
+  "acceptance": {
+   "Australia": {
+    "dates": 243,
+    "median_names": 130.0
+   },
+   "Canada": {
+    "dates": 240,
+    "median_names": 189.0
+   },
+   "China": {
+    "dates": 231,
+    "median_names": 3704.0
+   },
+   "Denmark": {
+    "dates": 239,
+    "median_names": 23.0
+   },
+   "Finland": {
+    "dates": 240,
+    "median_names": 17.0
+   },
+   "France": {
+    "dates": 245,
+    "median_names": 81.0
+   },
+   "Germany": {
+    "dates": 243,
+    "median_names": 83.0
+   },
+   "Hong Kong": {
+    "dates": 234,
+    "median_names": 276.0
+   },
+   "India": {
+    "dates": 236,
+    "median_names": 276.0
+   },
+   "Italy": {
+    "dates": 243,
+    "median_names": 50.0
+   },
+   "Japan": {
+    "dates": 232,
+    "median_names": 617.0
+   },
+   "Korea": {
+    "dates": 232,
+    "median_names": 274.5
+   },
+   "Netherlands": {
+    "dates": 245,
+    "median_names": 34.0
+   },
+   "Norway": {
+    "dates": 240,
+    "median_names": 22.0
+   },
+   "Poland": {
+    "dates": 240,
+    "median_names": 21.0
+   },
+   "Singapore": {
+    "dates": 240,
+    "median_names": 33.0
+   },
+   "Spain": {
+    "dates": 245,
+    "median_names": 35.0
+   },
+   "Sweden": {
+    "dates": 240,
+    "median_names": 45.0
+   },
+   "Switzerland": {
+    "dates": 240,
+    "median_names": 63.0
+   },
+   "Taiwan": {
+    "dates": 231,
+    "median_names": 324.0
+   },
+   "UK": {
+    "dates": 243,
+    "median_names": 149.0
+   },
+   "US": {
+    "dates": 240,
+    "median_names": 2206.0
+   }
+  },
+  "not_measurable_markets": [
+   "Denmark",
+   "Finland",
+   "Norway",
+   "Poland"
+  ],
+  "thin_markets": [
+   "Singapore",
+   "Spain",
+   "Netherlands"
+  ],
+  "cannot_reach_covered_on_breadth": [
+   "Italy",
+   "Sweden",
+   "Switzerland",
+   "Netherlands",
+   "Spain",
+   "Singapore",
+   "Denmark",
+   "Norway",
+   "Finland"
+  ],
+  "gate_wording_vs_code": {
+   "S1g": "code min(5, n_years) == SPEC 5/7 at 7 years; stricter for short histories",
+   "S2g": "matches SPEC",
+   "S5g": "code tests accept excess > 0; SPEC says 'same sign' \u2014 not in the status ladder"
+  }
+ },
+ "V3_inherited_v1": {
+  "V-04_champion_minus_mom121": {
+   "d_ic": 0.01737690562896583,
+   "d_ic_ci": [
+    -0.02001871340765165,
+    0.05254883739747361
+   ],
+   "d_ex_pp": -0.24772968608886003,
+   "d_ex_ci_pp": [
+    -1.8139433208853009,
+    1.1154259485192575
+   ],
+   "n": 486
+  },
+  "bench_mom121_pooled": {
+   "ic": 0.007070635788356524,
+   "ic_ci": [
+    -0.017047436306449563,
+    0.03426497088597721
+   ],
+   "ex": 1.2976980209350586,
+   "ex_ci": [
+    0.24407548480667174,
+    2.5222784886136638
+   ],
+   "vs_spy": 1.2369585037231445,
+   "dates": 486
+  },
+  "xgb_A_pooled": {
+   "ic": 0.024447541417322357,
+   "ic_ci": [
+    0.006695035610890943,
+    0.04348199330744475
+   ],
+   "ex": 1.0499683618545532,
+   "ex_ci": [
+    0.3189850866328925,
+    1.9439034210517996
+   ],
+   "vs_spy": 0.7384897470474243,
+   "dates": 486
+  }
+ },
+ "findings": [
+  {
+   "id": "F-V3-01",
+   "severity": "High",
+   "owner": "developer",
+   "due": "before any non-US list leaves SHADOW",
+   "title": "V-S1(b) cannot measure survivorship inflation; the haircut is Not measurable",
+   "closure": "build and score V-S1(a) (MARKET=US -> data/mkt/dataset_us_dash.parquet) on the same folds; publish the gap as the haircut band and subtract it from every non-US headline"
+  },
+  {
+   "id": "F-V3-02",
+   "severity": "High",
+   "owner": "developer",
+   "due": "with the global report",
+   "title": "Four markets have no IC-usable dates; nine of eleven European markets cannot reach COVERED on breadth",
+   "closure": "report them as Not measurable (insufficient breadth) with the dates/names table in the report, the card and results/global/*"
+  },
+  {
+   "id": "F-V3-03",
+   "severity": "Medium",
+   "owner": "developer",
+   "due": "before any per-market vs-index number is published",
+   "title": "Mixed index conventions: XETR:DAX is total return against price-return stock bars (OSL:OBX likely too)",
+   "closure": "per-market index convention table; substitute price-index series or suppress the vs_index column"
+  },
+  {
+   "id": "F-V3-04",
+   "severity": "Medium",
+   "owner": "developer",
+   "due": "with the global report",
+   "title": "Pre-2020 carried-back FX moves eligibility for 11.2%/7.1% of pre-2020 non-US rows under +-20%",
+   "closure": "a real pre-2020 FX history, or gates re-reported excluding pre-2020 rows as a sensitivity"
+  },
+  {
+   "id": "F-V3-05",
+   "severity": "Medium",
+   "owner": "developer",
+   "due": "before the card is republished as v2",
+   "title": "No v2 update to CSCV/PBO or deflated Sharpe despite 7-9 new configurations x 5 rules",
+   "closure": "PBO and DSR recomputed over the combined v1+v2 ledger and carried into MODEL_CARD.json"
+  },
+  {
+   "id": "F-V3-06",
+   "severity": "Medium",
+   "owner": "developer",
+   "due": "next programme increment",
+   "title": "The ensemble challengers could not show value: the whole penalty is the score scale (-1.17pp from a monotone transform of the incumbent's own preds)",
+   "closure": "a scale-normalised risk adjustment pre-registered and run on the same folds; F2 wording tightened"
+  },
+  {
+   "id": "F-V3-05e",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "before Europe leaves SHADOW",
+   "title": "Europe bloc list is short on 5.6% of dates (sector de-dup before the country cap, no backfill)",
+   "closure": "a fill loop, plus the S1g-majority coverage condition written into the SPEC"
+  },
+  {
+   "id": "F-V3-07",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "next report",
+   "title": "'CI below zero' statements are seed-fragile at the margin (ens_5 delta-excess upper bound -0.08 at seed 7, +0.03 at seed 404)",
+   "closure": "more bootstrap draws or a seed-sensitivity column wherever a CI bound is the decision"
+  },
+  {
+   "id": "F-V3-08",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "next report",
+   "title": "S3h's 6/10 positive years includes a truncated 2016 and is carried by 2020",
+   "closure": "ex-2020 and 2021-2025 cuts shown beside the headline"
+  },
+  {
+   "id": "F-V3-09",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "next report",
+   "title": "'ATR varies ~10x across names' is loose (measured p99/p50 3.27x, p99/p01 6.81x)",
+   "closure": "number corrected"
+  },
+  {
+   "id": "F-V3-10",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "with the global report",
+   "title": "Session grid uses a CENTRED rolling median, so the formation-date grid is not strictly point-in-time",
+   "closure": "documented in the dataset meta, or the filter made trailing"
+  },
+  {
+   "id": "F-V3-11",
+   "severity": "Low",
+   "owner": "developer",
+   "due": "next report",
+   "title": "hl8 labelled a sensitivity in SPEC but a challenger in the report; block-A feature count inconsistent (89/96/94)",
+   "closure": "wording aligned"
+  }
+ ],
+ "ratings": {
+  "U1": {
+   "rating": "FIT WITH CONDITIONS",
+   "change_vs_v1": "unchanged"
+  },
+  "U2": {
+   "rating": "NOT FIT beyond SHADOW",
+   "per_bloc": "see docs/VAL_M-022_v2.md \u00a75; finalised in \u00a73.6"
+  }
+ }
+}

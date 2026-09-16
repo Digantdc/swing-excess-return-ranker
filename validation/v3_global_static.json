@@ -1,0 +1,759 @@
+{
+ "meta": {
+  "ts": "2026-09-17 06:54"
+ },
+ "V3_8_fx_sensitivity": {
+  "fx_up_20pct": {
+   "rows_pre2020": 721748,
+   "flips": 80609,
+   "share_of_pre2020_rows": 0.11169,
+   "share_of_all_nonus_rows": 0.01863,
+   "in_to_out": 80609,
+   "out_to_in": 0,
+   "eligible_before": 532945,
+   "eligible_after": 452336,
+   "by_market_flip_share_of_eligible": {
+    "Australia": 0.0827,
+    "Canada": 0.0958,
+    "China": 0.2075,
+    "Denmark": 0.0481,
+    "Finland": 0.0549,
+    "France": 0.0589,
+    "Germany": 0.0612,
+    "Hong Kong": 0.1692,
+    "India": 0.1232,
+    "Italy": 0.0637,
+    "Japan": 0.094,
+    "Korea": 0.1385,
+    "Netherlands": 0.0403,
+    "Norway": 0.1284,
+    "Poland": 0.1338,
+    "Singapore": 0.124,
+    "Spain": 0.0694,
+    "Sweden": 0.1016,
+    "Switzerland": 0.0717,
+    "Taiwan": 0.177,
+    "UK": 0.065
+   }
+  },
+  "fx_dn_20pct": {
+   "rows_pre2020": 721748,
+   "flips": 51159,
+   "share_of_pre2020_rows": 0.07088,
+   "share_of_all_nonus_rows": 0.01182,
+   "in_to_out": 0,
+   "out_to_in": 51159,
+   "eligible_before": 532945,
+   "eligible_after": 584104,
+   "by_market_flip_share_of_eligible": {
+    "Australia": 0.083,
+    "Canada": 0.1334,
+    "China": 0.0841,
+    "Denmark": 0.0417,
+    "Finland": 0.0458,
+    "France": 0.0598,
+    "Germany": 0.0864,
+    "Hong Kong": 0.0814,
+    "India": 0.1017,
+    "Italy": 0.089,
+    "Japan": 0.1134,
+    "Korea": 0.1681,
+    "Netherlands": 0.0362,
+    "Norway": 0.1339,
+    "Poland": 0.2414,
+    "Singapore": 0.0727,
+    "Spain": 0.0831,
+    "Sweden": 0.1383,
+    "Switzerland": 0.0926,
+    "Taiwan": 0.1541,
+    "UK": 0.0731
+   }
+  },
+  "note": "the carried-back rate affects only fdate < 2020-02-25; the OOS window starts 2019, so only the 2019 + 2016-2018 training rows can move",
+  "share_of_nonus_rows_pre_fx_pit": 0.16676,
+  "share_of_nonus_OOS_rows_pre_fx_pit": 0.12716
+ },
+ "V3_10_sample_sufficiency": {
+  "Australia": {
+   "oos_weekly_dates": 337,
+   "median_eligible_names": 101.0,
+   "p10_eligible_names": 87.0,
+   "min_eligible_names": 75,
+   "dates_with_gt30_names": 337,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 337,
+   "share_dates_ge60": 1.0,
+   "rows": 33626,
+   "distinct_symbols": 191,
+   "sectors": 11,
+   "first_fdate": "2019-01-03",
+   "last_fdate": "2025-08-25"
+  },
+  "Canada": {
+   "oos_weekly_dates": 334,
+   "median_eligible_names": 132.0,
+   "p10_eligible_names": 112.30000000000001,
+   "min_eligible_names": 101,
+   "dates_with_gt30_names": 334,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 334,
+   "share_dates_ge60": 1.0,
+   "rows": 44310,
+   "distinct_symbols": 231,
+   "sectors": 11,
+   "first_fdate": "2019-01-08",
+   "last_fdate": "2025-08-26"
+  },
+  "China": {
+   "oos_weekly_dates": 323,
+   "median_eligible_names": 2236.0,
+   "p10_eligible_names": 1395.8,
+   "min_eligible_names": 857,
+   "dates_with_gt30_names": 323,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 323,
+   "share_dates_ge60": 1.0,
+   "rows": 716996,
+   "distinct_symbols": 4570,
+   "sectors": 11,
+   "first_fdate": "2019-01-08",
+   "last_fdate": "2025-08-27"
+  },
+  "Denmark": {
+   "oos_weekly_dates": 333,
+   "median_eligible_names": 21.0,
+   "p10_eligible_names": 18.0,
+   "min_eligible_names": 16,
+   "dates_with_gt30_names": 0,
+   "share_dates_ic_usable": 0.0,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 7009,
+   "distinct_symbols": 30,
+   "sectors": 8,
+   "first_fdate": "2019-01-07",
+   "last_fdate": "2025-08-27"
+  },
+  "Finland": {
+   "oos_weekly_dates": 335,
+   "median_eligible_names": 15.0,
+   "p10_eligible_names": 12.399999999999999,
+   "min_eligible_names": 11,
+   "dates_with_gt30_names": 0,
+   "share_dates_ic_usable": 0.0,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 5190,
+   "distinct_symbols": 23,
+   "sectors": 9,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-25"
+  },
+  "France": {
+   "oos_weekly_dates": 342,
+   "median_eligible_names": 77.0,
+   "p10_eligible_names": 71.0,
+   "min_eligible_names": 66,
+   "dates_with_gt30_names": 342,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 342,
+   "share_dates_ge60": 1.0,
+   "rows": 26526,
+   "distinct_symbols": 106,
+   "sectors": 11,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-28"
+  },
+  "Germany": {
+   "oos_weekly_dates": 339,
+   "median_eligible_names": 78.0,
+   "p10_eligible_names": 69.0,
+   "min_eligible_names": 64,
+   "dates_with_gt30_names": 339,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 339,
+   "share_dates_ge60": 1.0,
+   "rows": 26370,
+   "distinct_symbols": 126,
+   "sectors": 11,
+   "first_fdate": "2019-01-07",
+   "last_fdate": "2025-08-28"
+  },
+  "Hong Kong": {
+   "oos_weekly_dates": 327,
+   "median_eligible_names": 156.0,
+   "p10_eligible_names": 121.6,
+   "min_eligible_names": 93,
+   "dates_with_gt30_names": 327,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 327,
+   "share_dates_ge60": 1.0,
+   "rows": 51603,
+   "distinct_symbols": 421,
+   "sectors": 11,
+   "first_fdate": "2019-01-08",
+   "last_fdate": "2025-08-25"
+  },
+  "India": {
+   "oos_weekly_dates": 330,
+   "median_eligible_names": 185.0,
+   "p10_eligible_names": 119.0,
+   "min_eligible_names": 109,
+   "dates_with_gt30_names": 330,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 330,
+   "share_dates_ge60": 1.0,
+   "rows": 65597,
+   "distinct_symbols": 595,
+   "sectors": 11,
+   "first_fdate": "2019-01-04",
+   "last_fdate": "2025-08-25"
+  },
+  "Italy": {
+   "oos_weekly_dates": 339,
+   "median_eligible_names": 40.0,
+   "p10_eligible_names": 36.0,
+   "min_eligible_names": 29,
+   "dates_with_gt30_names": 337,
+   "share_dates_ic_usable": 0.9941,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 13656,
+   "distinct_symbols": 63,
+   "sectors": 10,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-26"
+  },
+  "Japan": {
+   "oos_weekly_dates": 325,
+   "median_eligible_names": 503.0,
+   "p10_eligible_names": 454.2,
+   "min_eligible_names": 411,
+   "dates_with_gt30_names": 325,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 325,
+   "share_dates_ge60": 1.0,
+   "rows": 163874,
+   "distinct_symbols": 966,
+   "sectors": 11,
+   "first_fdate": "2019-01-04",
+   "last_fdate": "2025-08-26"
+  },
+  "Korea": {
+   "oos_weekly_dates": 327,
+   "median_eligible_names": 193.0,
+   "p10_eligible_names": 119.6,
+   "min_eligible_names": 69,
+   "dates_with_gt30_names": 327,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 327,
+   "share_dates_ge60": 1.0,
+   "rows": 61832,
+   "distinct_symbols": 490,
+   "sectors": 11,
+   "first_fdate": "2019-01-08",
+   "last_fdate": "2025-08-26"
+  },
+  "Netherlands": {
+   "oos_weekly_dates": 342,
+   "median_eligible_names": 30.0,
+   "p10_eligible_names": 27.0,
+   "min_eligible_names": 25,
+   "dates_with_gt30_names": 161,
+   "share_dates_ic_usable": 0.4708,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 10412,
+   "distinct_symbols": 46,
+   "sectors": 10,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-28"
+  },
+  "Norway": {
+   "oos_weekly_dates": 335,
+   "median_eligible_names": 19.0,
+   "p10_eligible_names": 16.0,
+   "min_eligible_names": 9,
+   "dates_with_gt30_names": 0,
+   "share_dates_ic_usable": 0.0,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 6428,
+   "distinct_symbols": 44,
+   "sectors": 9,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-27"
+  },
+  "Poland": {
+   "oos_weekly_dates": 334,
+   "median_eligible_names": 10.0,
+   "p10_eligible_names": 7.300000000000004,
+   "min_eligible_names": 6,
+   "dates_with_gt30_names": 0,
+   "share_dates_ic_usable": 0.0,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 3595,
+   "distinct_symbols": 27,
+   "sectors": 9,
+   "first_fdate": "2019-01-03",
+   "last_fdate": "2025-08-29"
+  },
+  "Singapore": {
+   "oos_weekly_dates": 334,
+   "median_eligible_names": 25.0,
+   "p10_eligible_names": 22.0,
+   "min_eligible_names": 18,
+   "dates_with_gt30_names": 10,
+   "share_dates_ic_usable": 0.0299,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 8383,
+   "distinct_symbols": 43,
+   "sectors": 8,
+   "first_fdate": "2019-01-04",
+   "last_fdate": "2025-08-25"
+  },
+  "Spain": {
+   "oos_weekly_dates": 341,
+   "median_eligible_names": 29.0,
+   "p10_eligible_names": 25.0,
+   "min_eligible_names": 23,
+   "dates_with_gt30_names": 91,
+   "share_dates_ic_usable": 0.2669,
+   "dates_with_ge60_names": 0,
+   "share_dates_ge60": 0.0,
+   "rows": 9830,
+   "distinct_symbols": 47,
+   "sectors": 11,
+   "first_fdate": "2019-01-02",
+   "last_fdate": "2025-08-25"
+  },
+  "Sweden": {
+   "oos_weekly_dates": 335,
+   "median_eligible_names": 42.0,
+   "p10_eligible_names": 32.4,
+   "min_eligible_names": 28,
+   "dates_with_gt30_names": 322,
+   "share_dates_ic_usable": 0.9612,
+   "dates_with_ge60_names": 6,
+   "share_dates_ge60": 0.0179,
+   "rows": 14598,
+   "distinct_symbols": 100,
+   "sectors": 10,
+   "first_fdate": "2019-01-08",
+   "last_fdate": "2025-08-29"
+  },
+  "Switzerland": {
+   "oos_weekly_dates": 335,
+   "median_eligible_names": 52.0,
+   "p10_eligible_names": 45.0,
+   "min_eligible_names": 42,
+   "dates_with_gt30_names": 335,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 55,
+   "share_dates_ge60": 0.1642,
+   "rows": 17737,
+   "distinct_symbols": 90,
+   "sectors": 10,
+   "first_fdate": "2019-01-04",
+   "last_fdate": "2025-08-26"
+  },
+  "Taiwan": {
+   "oos_weekly_dates": 323,
+   "median_eligible_names": 203.0,
+   "p10_eligible_names": 119.0,
+   "min_eligible_names": 86,
+   "dates_with_gt30_names": 323,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 323,
+   "share_dates_ge60": 1.0,
+   "rows": 62978,
+   "distinct_symbols": 581,
+   "sectors": 11,
+   "first_fdate": "2019-01-07",
+   "last_fdate": "2025-08-25"
+  },
+  "UK": {
+   "oos_weekly_dates": 336,
+   "median_eligible_names": 118.0,
+   "p10_eligible_names": 103.0,
+   "min_eligible_names": 98,
+   "dates_with_gt30_names": 336,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 336,
+   "share_dates_ge60": 1.0,
+   "rows": 39590,
+   "distinct_symbols": 218,
+   "sectors": 11,
+   "first_fdate": "2019-01-04",
+   "last_fdate": "2025-08-22"
+  },
+  "US": {
+   "oos_weekly_dates": 335,
+   "median_eligible_names": 1658.0,
+   "p10_eligible_names": 1361.8,
+   "min_eligible_names": 1313,
+   "dates_with_gt30_names": 335,
+   "share_dates_ic_usable": 1.0,
+   "dates_with_ge60_names": 335,
+   "share_dates_ge60": 1.0,
+   "rows": 549122,
+   "distinct_symbols": 2614,
+   "sectors": 12,
+   "first_fdate": "2019-01-07",
+   "last_fdate": "2025-08-28"
+  }
+ },
+ "V3_10_acceptance": {
+  "Australia": {
+   "dates": 243,
+   "median_names": 130.0
+  },
+  "Canada": {
+   "dates": 240,
+   "median_names": 189.0
+  },
+  "China": {
+   "dates": 231,
+   "median_names": 3704.0
+  },
+  "Denmark": {
+   "dates": 239,
+   "median_names": 23.0
+  },
+  "Finland": {
+   "dates": 240,
+   "median_names": 17.0
+  },
+  "France": {
+   "dates": 245,
+   "median_names": 81.0
+  },
+  "Germany": {
+   "dates": 243,
+   "median_names": 83.0
+  },
+  "Hong Kong": {
+   "dates": 234,
+   "median_names": 276.0
+  },
+  "India": {
+   "dates": 236,
+   "median_names": 276.0
+  },
+  "Italy": {
+   "dates": 243,
+   "median_names": 50.0
+  },
+  "Japan": {
+   "dates": 232,
+   "median_names": 617.0
+  },
+  "Korea": {
+   "dates": 232,
+   "median_names": 274.5
+  },
+  "Netherlands": {
+   "dates": 245,
+   "median_names": 34.0
+  },
+  "Norway": {
+   "dates": 240,
+   "median_names": 22.0
+  },
+  "Poland": {
+   "dates": 240,
+   "median_names": 21.0
+  },
+  "Singapore": {
+   "dates": 240,
+   "median_names": 33.0
+  },
+  "Spain": {
+   "dates": 245,
+   "median_names": 35.0
+  },
+  "Sweden": {
+   "dates": 240,
+   "median_names": 45.0
+  },
+  "Switzerland": {
+   "dates": 240,
+   "median_names": 63.0
+  },
+  "Taiwan": {
+   "dates": 231,
+   "median_names": 324.0
+  },
+  "UK": {
+   "dates": 243,
+   "median_names": 149.0
+  },
+  "US": {
+   "dates": 240,
+   "median_names": 2206.0
+  }
+ },
+ "V3_9_indices": {
+  "rows": [
+   {
+    "market": "Australia",
+    "symbol": "ASX:XJO",
+    "bars": 2800,
+    "first": "2015-08-26",
+    "last": "2026-09-16",
+    "last_close": 8696.5,
+    "cagr_pct": 4.81,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Canada",
+    "symbol": "TSX:TSX",
+    "bars": 2800,
+    "first": "2015-07-21",
+    "last": "2026-09-16",
+    "last_close": 35491.3,
+    "cagr_pct": 8.44,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "China",
+    "symbol": "SSE:000001",
+    "bars": 2800,
+    "first": "2015-03-17",
+    "last": "2026-09-16",
+    "last_close": 3891.6,
+    "cagr_pct": 0.92,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Denmark",
+    "symbol": "OMXCOP:OMXC25",
+    "bars": 2433,
+    "first": "2016-12-19",
+    "last": "2026-09-16",
+    "last_close": 1851.3,
+    "cagr_pct": 6.53,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": false
+   },
+   {
+    "market": "Finland",
+    "symbol": "OMXHEX:OMXH25",
+    "bars": 2800,
+    "first": "2015-07-29",
+    "last": "2026-09-16",
+    "last_close": 6499.3,
+    "cagr_pct": 6.11,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "France",
+    "symbol": "EURONEXT:PX1",
+    "bars": 2800,
+    "first": "2015-10-09",
+    "last": "2026-09-16",
+    "last_close": 8140.6,
+    "cagr_pct": 5.15,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Germany",
+    "symbol": "XETR:DAX",
+    "bars": 2800,
+    "first": "2015-09-04",
+    "last": "2026-09-16",
+    "last_close": 25537.8,
+    "cagr_pct": 8.83,
+    "convention": "total_return",
+    "note": "TOTAL RETURN (DAX Performance-Index: dividends reinvested)",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Hong Kong",
+    "symbol": "HSI:HSI",
+    "bars": 2800,
+    "first": "2015-05-04",
+    "last": "2026-09-16",
+    "last_close": 24713.8,
+    "cagr_pct": -1.13,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "India",
+    "symbol": "NSE:NIFTY",
+    "bars": 2800,
+    "first": "2015-05-29",
+    "last": "2026-09-16",
+    "last_close": 23217.6,
+    "cagr_pct": 9.37,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Italy",
+    "symbol": "INDEX:FTSEMIB",
+    "bars": 2800,
+    "first": "2015-09-07",
+    "last": "2026-09-15",
+    "last_close": 51555.2,
+    "cagr_pct": 8.2,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Japan",
+    "symbol": "TVC:NI225",
+    "bars": 2800,
+    "first": "2015-04-01",
+    "last": "2026-09-16",
+    "last_close": 63922.8,
+    "cagr_pct": 11.15,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Korea",
+    "symbol": "KRX:KOSPI",
+    "bars": 2800,
+    "first": "2015-04-20",
+    "last": "2026-09-16",
+    "last_close": 6718.0,
+    "cagr_pct": 10.52,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Netherlands",
+    "symbol": "EURONEXT:AEX",
+    "bars": 2800,
+    "first": "2015-10-09",
+    "last": "2026-09-16",
+    "last_close": 1096.1,
+    "cagr_pct": 8.67,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Norway",
+    "symbol": "OSL:OBX",
+    "bars": 2800,
+    "first": "2015-07-16",
+    "last": "2026-09-16",
+    "last_close": 2043.6,
+    "cagr_pct": 11.81,
+    "convention": "uncertain",
+    "note": "OBX \u2014 check: the OSL OBX feed is commonly the TOTAL RETURN variant",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Poland",
+    "symbol": "GPW:WIG20",
+    "bars": 2800,
+    "first": "2015-07-08",
+    "last": "2026-09-16",
+    "last_close": 4082.9,
+    "cagr_pct": 5.61,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Singapore",
+    "symbol": "TVC:STI",
+    "bars": 2800,
+    "first": "2015-07-16",
+    "last": "2026-09-16",
+    "last_close": 5635.4,
+    "cagr_pct": 4.76,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Spain",
+    "symbol": "BME:IBC",
+    "bars": 2800,
+    "first": "2015-10-06",
+    "last": "2026-09-16",
+    "last_close": 19635.8,
+    "cagr_pct": 6.26,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Sweden",
+    "symbol": "OMXSTO:OMXS30",
+    "bars": 2800,
+    "first": "2015-07-28",
+    "last": "2026-09-16",
+    "last_close": 3250.6,
+    "cagr_pct": 6.64,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Switzerland",
+    "symbol": "SIX:SMI",
+    "bars": 2800,
+    "first": "2015-07-29",
+    "last": "2026-09-16",
+    "last_close": 13868.7,
+    "cagr_pct": 3.57,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "Taiwan",
+    "symbol": "TWSE:TAIEX",
+    "bars": 2800,
+    "first": "2015-03-16",
+    "last": "2026-09-16",
+    "last_close": 45848.9,
+    "cagr_pct": 14.65,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   },
+   {
+    "market": "UK",
+    "symbol": "FTSE:UKX",
+    "bars": 2800,
+    "first": "2015-08-18",
+    "last": "2026-09-16",
+    "last_close": 10688.5,
+    "cagr_pct": 4.55,
+    "convention": "price",
+    "note": "price index",
+    "covers_first_formation_date_2016_07": true
+   }
+  ],
+  "bar_cap_note": "every series except Denmark has exactly 2800 bars \u2014 the feed's bar cap, not a data-quality signal; it starts all histories around 2015",
+  "panel_convention": "sp500-dashboard/data/ohlcv.parquet is SPLIT-adjusted only, so stock returns exclude dividends; a PRICE index is therefore like-for-like and a TOTAL-RETURN index is not",
+  "markets_without_index": [
+   "US"
+  ]
+ }
+}

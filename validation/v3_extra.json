@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "ts": "2026-09-17 06:47"
+ },
+ "atr_dispersion": {
+  "p99_over_p50_median": 3.2745404209466127,
+  "p99_over_p01_median": 6.810118490072178,
+  "p95_over_p05_median": 3.888536931511294,
+  "sd_log_atr_within_date_median": 0.422801673412323
+ },
+ "log_ra_decomposition": {
+  "xgb_A": {
+   "share_pred_positive": 0.46727999306171736,
+   "median_sd_log_pred": 1.177474021911621,
+   "median_sd_log_atr": 0.3941933512687683,
+   "ratio_sd_logpred_over_sd_logatr": 2.9602813720703125,
+   "median_corr_logpred_logatr": 0.3117864985293221
+  },
+  "ens_5": {
+   "share_pred_positive": 1.0,
+   "median_sd_log_pred": 0.6531306553744696,
+   "median_sd_log_atr": 0.422801673412323,
+   "ratio_sd_logpred_over_sd_logatr": 1.558487573500284,
+   "median_corr_logpred_logatr": 0.040823183330349275
+  }
+ },
+ "S3h_robustness": {
+  "all": {
+   "mean_pct": 0.5013992786407471,
+   "ci_pct": [
+    -0.4269234754610806,
+    1.5848007053136826
+   ],
+   "dates": 461
+  },
+  "ex2020": {
+   "mean_pct": 0.10645008832216263,
+   "ci_pct": [
+    -0.5102291004732251,
+    0.8150727557949714
+   ],
+   "dates": 410
+  },
+  "ex2016_ex2020": {
+   "mean_pct": 0.09135837852954865,
+   "ci_pct": [
+    -0.6917878391686827,
+    0.8507104893215
+   ],
+   "dates": 385
+  },
+  "last5y_2021_2025": {
+   "mean_pct": -0.16406548023223877,
+   "ci_pct": [
+    -1.0957563878037035,
+    0.7459976896643638
+   ],
+   "dates": 234
+  },
+  "dates_per_year": {
+   "2016": 25,
+   "2017": 51,
+   "2018": 50,
+   "2019": 50,
+   "2020": 51,
+   "2021": 50,
+   "2022": 50,
+   "2023": 50,
+   "2024": 51,
+   "2025": 33
+  }
+ },
+ "F6_rank_corr_ic_vs_excess": {
+  "eight_configs": 0.0,
+  "ten_with_seed_components": -0.2121212121212121,
+  "note": "8 points; reported as an observation, not a statistic"
+ },
+ "posthoc_ens5_return_scale": {
+  "label": "POST-HOC \u2014 not in SPEC \u00a74.1; reported as an exploration, never as a decision input",
+  "excess_mean_pct": 1.076207160949707,
+  "ci_pct": [
+   0.33530368586070836,
+   1.8096468830481165
+  ],
+  "median_atr_pct": 2.5297839641571045,
+  "vs_spy_pct": 0.8323796987533569,
+  "incumbent_excess_pct": 1.0499683618545532
+ }
+}

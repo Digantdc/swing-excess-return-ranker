@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "ts": "2026-09-17 06:44",
+  "emax": "2026-08-07"
+ },
+ "configs": {
+  "xgb_A": {
+   "median_atr_of_picks_pct": 2.7273221015930176,
+   "mean_atr_of_picks_pct": 4.042568683624268,
+   "prod_excess_pct": 1.0499683618545532,
+   "dispersion": {
+    "pred_p99_over_p50_median": -7.270981032860437,
+    "invatr_p99_over_p50_median": 2.045896522214939,
+    "pred_p99_minus_p50_over_sd_median": 2.4577216900524244,
+    "invatr_p99_minus_p50_over_sd_median": 2.6542528128524205,
+    "pred_min": -0.2324831187725067,
+    "pred_max": 0.1980554610490799,
+    "pred_share_negative": 0.5327200069382826
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": -0.13510479457637287,
+    "median_rho_ra_vs_negATR": -0.12141300480279985
+   }
+  },
+  "ens_5": {
+   "median_atr_of_picks_pct": 1.5280168056488037,
+   "mean_atr_of_picks_pct": 1.7461005449295044,
+   "prod_excess_pct": 0.06183282658457756,
+   "dispersion": {
+    "pred_p99_over_p50_median": 1.9782540895837022,
+    "invatr_p99_over_p50_median": 2.045896522214939,
+    "pred_p99_minus_p50_over_sd_median": 2.020588306928487,
+    "invatr_p99_minus_p50_over_sd_median": 2.6542528128524205,
+    "pred_min": 0.0003699593044765076,
+    "pred_max": 1.0,
+    "pred_share_negative": 0.0
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": 0.4314702879402415,
+    "median_rho_ra_vs_negATR": 0.4917580998911099
+   }
+  },
+  "ens_A_AEF": {
+   "median_atr_of_picks_pct": 1.4974881410598755,
+   "mean_atr_of_picks_pct": 1.7716039419174194,
+   "prod_excess_pct": -0.10202779620885849,
+   "dispersion": {
+    "pred_p99_over_p50_median": 2.012751971658636,
+    "invatr_p99_over_p50_median": 2.045896522214939,
+    "pred_p99_minus_p50_over_sd_median": 1.884479016190594,
+    "invatr_p99_minus_p50_over_sd_median": 2.6542528128524205,
+    "pred_min": 0.00036683785766691124,
+    "pred_max": 1.0,
+    "pred_share_negative": 0.0
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": 0.3986239219708972,
+    "median_rho_ra_vs_negATR": 0.46659143276756176
+   }
+  },
+  "xgb_A_mom": {
+   "median_atr_of_picks_pct": 1.4472272396087646,
+   "mean_atr_of_picks_pct": 1.5758461952209473,
+   "prod_excess_pct": -0.49129003286361694,
+   "dispersion": {
+    "pred_p99_over_p50_median": 1.8672588107290398,
+    "invatr_p99_over_p50_median": 2.038740050111815,
+    "pred_p99_minus_p50_over_sd_median": 2.0401917229998228,
+    "invatr_p99_minus_p50_over_sd_median": 2.652811246377903,
+    "pred_min": 0.00040495237320620615,
+    "pred_max": 0.9997837370242215,
+    "pred_share_negative": 0.0
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": 0.6587033865161019,
+    "median_rho_ra_vs_negATR": 0.689132976982358
+   }
+  },
+  "xgb_A_hl4": {
+   "median_atr_of_picks_pct": 2.678102493286133,
+   "mean_atr_of_picks_pct": 3.923835277557373,
+   "prod_excess_pct": 0.3524206876754761,
+   "dispersion": {
+    "pred_p99_over_p50_median": -7.014454177373468,
+    "invatr_p99_over_p50_median": 2.045896522214939,
+    "pred_p99_minus_p50_over_sd_median": 2.328103308365575,
+    "invatr_p99_minus_p50_over_sd_median": 2.6542528128524205,
+    "pred_min": -0.23113371431827545,
+    "pred_max": 0.20562417805194855,
+    "pred_share_negative": 0.5265903010814381
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": -0.09326885621112674,
+    "median_rho_ra_vs_negATR": -0.07881440090543848
+   }
+  },
+  "xgb_A_3seed": {
+   "median_atr_of_picks_pct": 2.683603525161743,
+   "mean_atr_of_picks_pct": 4.058440208435059,
+   "prod_excess_pct": 1.089024305343628,
+   "dispersion": {
+    "pred_p99_over_p50_median": -8.409636579608799,
+    "invatr_p99_over_p50_median": 2.045896522214939,
+    "pred_p99_minus_p50_over_sd_median": 2.396151211377555,
+    "invatr_p99_minus_p50_over_sd_median": 2.6542528128524205,
+    "pred_min": -0.22732768952846527,
+    "pred_max": 0.18323355913162231,
+    "pred_share_negative": 0.5333858152148533
+   },
+   "rho": {
+    "n_dates": 120,
+    "mean_rho_ra_vs_negATR": -0.14147761629320013,
+    "median_rho_ra_vs_negATR": -0.14686542115880002
+   }
+  }
+ },
+ "monotone_transform_test": {
+  "description": "xgb_A predictions replaced by their within-date percentile rank; Spearman IC is invariant by construction, the production rule is not",
+  "ic_raw": 0.024447541417322357,
+  "ic_rankscaled": 0.024447541417322357,
+  "ic_max_abs_date_diff": 0.0,
+  "prod_excess_raw_pct": 1.0499683618545532,
+  "prod_excess_rankscaled_pct": -0.11826250702142715,
+  "prod_excess_rankscaled_ci_pct": [
+   -0.6602357479277998,
+   0.4284433589782556
+  ],
+  "median_atr_raw_pct": 2.7273221015930176,
+  "median_atr_rankscaled_pct": 1.4941575527191162,
+  "paired_delta_excess_pct": -1.1682308912277222,
+  "paired_delta_ci_pct": [
+   -2.1586095448583364,
+   -0.2607628342229875
+  ],
+  "list_overlap_mean": 0.21934156378600828
+ },
+ "universe_median_atr_pct": 2.843747138977051
+}

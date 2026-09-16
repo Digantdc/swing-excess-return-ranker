@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "ts": "2026-09-17 06:51",
+  "panel_end": "2026-09-15",
+  "config": "xgb_A",
+  "pond": "pooled OOS 2016-2025, floored $10M/day"
+ },
+ "power": {
+  "pond_rows": 749465,
+  "pond_names": 2686,
+  "rows_from_names_gone_by_panel_end": 8490,
+  "share_rows_gone": 0.01133,
+  "names_gone": 107,
+  "share_names_gone": 0.0398,
+  "distinct_names_in_full_panel_2016plus": 3250,
+  "of_which_gone_by_panel_end": 211
+ },
+ "views": {
+  "all": {
+   "rows": 749465,
+   "dates": 486,
+   "ic_mean": 0.024447541417322357,
+   "ic_ci": [
+    0.006695035610890943,
+    0.04348199330744475
+   ],
+   "prod_excess_pct": 1.0499683618545532,
+   "prod_excess_ci_pct": [
+    0.3189850866328925,
+    1.9439034210517996
+   ],
+   "prod_raw_mean_pct": 2.1588737964630127,
+   "prod_median_atr_pct": 2.7273221015930176
+  },
+  "survivors_prereg": {
+   "rows": 740975,
+   "dates": 486,
+   "ic_mean": 0.02339052537530899,
+   "ic_ci": [
+    0.00519094412302989,
+    0.042806364777437
+   ],
+   "prod_excess_pct": 1.1302964687347412,
+   "prod_excess_ci_pct": [
+    0.4090864327736199,
+    1.927410024218261
+   ],
+   "prod_raw_mean_pct": 2.2392020225524902,
+   "prod_median_atr_pct": 2.745359420776367
+  },
+  "survivors_redemeaned": {
+   "rows": 740975,
+   "dates": 486,
+   "ic_mean": 0.02339052537530899,
+   "ic_ci": [
+    0.00519094412302989,
+    0.042806364777437
+   ],
+   "prod_excess_pct": 1.1514438390731812,
+   "prod_excess_ci_pct": [
+    0.41217164834961295,
+    1.9725292408838868
+   ],
+   "prod_raw_mean_pct": 2.2392020225524902,
+   "prod_median_atr_pct": 2.745359420776367
+  }
+ },
+ "inflation": {
+  "survivors_prereg": {
+   "d_ic": -0.0010570160420133614,
+   "d_ic_ci": [
+    -0.0017616106476897441,
+    -0.00038570484413005986
+   ],
+   "d_excess_pp": 0.08032809710130095,
+   "d_excess_ci_pp": [
+    -0.1350663320044987,
+    0.30073003377765384
+   ]
+  },
+  "survivors_redemeaned": {
+   "d_ic": -0.0010570160420133614,
+   "d_ic_ci": [
+    -0.0017616106476897441,
+    -0.00038570484413005986
+   ],
+   "d_excess_pp": 0.1014754525385797,
+   "d_excess_ci_pp": [
+    -0.13578958518337458,
+    0.3214500000467521
+   ]
+  }
+ },
+ "delisting_cohort": {
+  "dies_within_12m": {
+   "rows": 1408,
+   "share_of_pond": 0.00188,
+   "mean_y21_pct": -3.6788218021392822,
+   "mean_raw_pct": -3.1119351387023926,
+   "median_y21_pct": -1.958680510520935,
+   "p05_y21_pct": -38.9558470249176
+  },
+  "dies_within_6m": {
+   "rows": 632,
+   "share_of_pond": 0.00084,
+   "mean_y21_pct": -3.5566318035125732,
+   "mean_raw_pct": -3.4535512924194336,
+   "median_y21_pct": -1.6348682641983032,
+   "p05_y21_pct": -38.94797205924988
+  },
+  "production_top10_picks": {
+   "picks": 4860,
+   "picks_from_names_dying_within_12m": 91,
+   "share": 0.01872,
+   "mean_y21_of_those_picks_pct": -4.315280437469482,
+   "mean_y21_of_other_picks_pct": 1.1523457765579224
+  }
+ },
+ "haircut_sensitivity": {
+  "measured_gap_pp_dying_vs_pond": -3.6383907794952393,
+  "measured_pick_rate_of_dying_names": 0.01872,
+  "note": "if a survivor-only panel omits a dying cohort of share s that the rule would have picked at the measured rate, the mechanical inflation of the top-10 excess is approximately (pick-rate share of the list) x (gap). Rows below scale the panel's OWN measured pick rate to larger assumed delisting shares.",
+  "scenarios": {
+   "true_dying_share_2pct": -0.725,
+   "true_dying_share_5pct": -1.813,
+   "true_dying_share_10pct": -3.625
+  },
+  "panel_measured_dying_share": 0.00188
+ }
+}

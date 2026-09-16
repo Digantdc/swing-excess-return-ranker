@@ -27,4 +27,17 @@ FIT / FIT WITH CONDITIONS / NOT FIT, reliance and limitations, as-performed reco
 below. Commit with "M-022 v2 Lane V3:". Rules: memory <= 5 GB; never modify results/, data/, code/ (write only under docs/, validation/, state/);
 report negative results plainly; a metric you cannot compute is "Not measurable" with the reason, never Pass.
 ## Progress
-- 06:40 lane opened
+- 06:40 lane opened; brief + SPEC §4 + US_V2_REPORT read
+- 06:44 V3-1 PASS EXACT: own code reproduces all 10 configs (max |dIC| 7e-18, |dExcess| 0.0000pp vs the dev JSON);
+  paired CIs, turnover, S3h bit-identical; derived preds rebuilt from members, max diff 0.0; 5-seed bootstrap stable
+- 06:45 V3-2 CONFIRMED+: rank-transforming xgb_A's OWN preds (IC identical) drops production excess +1.05% -> -0.12%
+  (paired -1.17pp [-2.16,-0.26]) — BIGGER than ens_5's -0.99pp, so the scale is the whole effect; post-hoc re-scale = +1.08%
+- 06:47 V3-3 S3h FAIL replicated; robust to 5 seeds; ex-2020 +0.11%, 2021-25 -0.16% — the FAIL is understated
+- 06:49 V3-4 governance PASS: SPEC §4.1 committed 05:09 vs first retrain 05:51; §4.1/§4.2 untouched after; 9 pred files, 0 post-hoc
+- 06:52 V3-6 HIGH: V-S1(b) UNDERPOWERED (ref view 98.9% survivor rows; 1.13% of pond rows can move). Estimate +0.10pp
+  [-0.14,+0.32], dIC -0.0011. Panel's own dying cohort scales to a ~1-2.6pp haircut. V-S1(a) NOT built. Haircut = Not measurable
+- 06:59 V3-7 PASS: 42 rows x 7 markets re-derived from the raw panel, max rel diff 4e-05; y21 mean 2.7e-08 on 14,872 market-dates
+- 07:05 V3-8/9/10 done. HIGH: DK/FI/NO/PL have 0% IC-usable dates; 9 of 11 EU markets can never reach COVERED.
+  MED: XETR:DAX is a TOTAL-RETURN index vs price-only stock bars; FX carry-back flips 11.2%/7.1% of pre-2020 rows
+- 07:20 docs/VAL_M-022_v2.md + validation/v2_observations.json written (Part 1 complete, §3.6 pending); 11 findings; U1 FIT WITH
+  CONDITIONS unchanged, U2 NOT FIT beyond SHADOW. Waiting on state/GLOBAL_WF_DONE (job gated 08:00 SGT) for V3-5 + the placebo
