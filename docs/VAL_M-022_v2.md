@@ -269,10 +269,17 @@ production rule picks them at **1.87% of its list slots**, where they return **�
   to `x × 0.10pp`: **≈ 1.0pp at 2% exposure, ≈ 2.6pp at 5%** (the same computation, run at the
   measured over-selection ratio). Even the low end is of the order of the whole S2g bar (+0.8pp).
 
-**Therefore the haircut band required by SPEC §4.3 is *Not measurable* from V-S1(b).** It must come
-from V-S1(a) — the survivor-only US build (`MARKET=US` in `code/build_dataset_mkt.py`, which the code
-already labels `US_dash`) scored with the same walk-forward models. `data/mkt/` contains 21 markets
-and **no `dataset_us_dash.parquet`**, so V-S1(a) has not been run. See finding F-V3-01 (High).
+**And V-S1(a), the fallback, will not rescue it either [V3].** The dashboard's US universe
+(3,641 names ex-ETF, all with bars) and the deep panel's 2016+ universe (3,250 names) overlap on
+3,106 names: V-S1(a) would be missing **144** of the deep panel's names and would add 535 it does not
+have. On the floored OOS pond that is **0.75% of rows** — the *same* order as V-S1(b)'s 1.13%.
+Both pre-registered variants compare two views of the same near-survivor-only panel family, so
+neither can bound a bias whose whole magnitude lives in the delistings that panel family never
+recorded. (`data/mkt/` contains 21 markets and no `dataset_us_dash.parquet`, so V-S1(a) has not in
+fact been run — but running it would not close the finding.)
+
+**Therefore the haircut band required by SPEC §4.3 is *Not measurable* from either pre-registered
+variant.** See finding F-V3-01 (High) for what would close it.
 
 One directional nuance worth recording, because it cuts against the SPEC's framing: the IC moves the
 *other* way (survivors have a **lower** IC, −0.0011 with a CI below zero). Dying names are easy to
@@ -507,7 +514,7 @@ see before the finding is marked closed.
 
 | id | sev | finding | due | closure evidence |
 |---|---|---|---|---|
-| **F-V3-01** | **High** | V-S1(b), the *primary* pre-registered survivorship estimator, is structurally underpowered: its reference view is 98.87% survivor rows (107 of 2,686 pond names ever leave the panel; 1.13% of rows). It returns +0.10pp [−0.14, +0.32], which must **not** be published as a haircut. The panel's own dying-name cohort implies a haircut of order **1–2.6pp per entry** at a realistic delisting exposure — larger than the whole S2g bar. | before any non-US list leaves SHADOW | V-S1(a) built (`MARKET=US` → `data/mkt/dataset_us_dash.parquet`) and scored on the same folds; the US_dash-vs-deep-panel gap reported as the haircut band, and that band subtracted from every non-US headline in the deliverable |
+| **F-V3-01** | **High** | **Neither** pre-registered survivorship estimator can measure survivorship. V-S1(b)'s reference view is 98.87% survivor rows (107 of 2,686 pond names ever leave the panel; 1.13% of rows) and returns +0.10pp [−0.14, +0.32]; V-S1(a) would differ from the same panel by only **0.75% of rows** (144 names). The panel's own dying-name cohort implies a haircut of order **1–2.6pp per entry** at a realistic delisting exposure — larger than the whole S2g bar. The ≈ 0 figure must **not** be published as a haircut. | before any non-US list leaves SHADOW | one of: (a) a delisting-complete US reference universe (the deep panel records 211 disappearances in 3,250 names over ten years, far below the US base rate) scored on the same folds, with the gap published as the band; or (b) an explicit, documented, conservative haircut assumption carried on the model card, with the non-US per-entry excess figures marked **unhaircut** and barred from supporting a COVERED rating. Running V-S1(a) as written does **not** close this. |
 | **F-V3-02** | **High** | Four markets (Denmark, Finland, Norway, Poland) have **no IC-usable dates** at the production floor and two more (Singapore 3%, Spain 27%) are nearly as thin; nine of eleven continental-European markets can never satisfy the ≥ 60-names condition. Assigning them "NOT FIT" reads as a measured verdict when it is an absence of measurement. | with the global report | those markets reported as **Not measurable (insufficient breadth)** with the dates/names table, in the report, the model card and `results/global/*`; the Europe bloc explicitly described as a pooled list dominated by DE/FR/CH, not as coverage of eleven markets |
 | **F-V3-12** | **High** | The global status ladder never asks the model to beat a benchmark. S1g passes on `IC ≥ 0.02` with a CI above zero, but **[V3]** the free 1-month-reversal rule alone scores **+0.082** in China, and 12-1 momentum scores +0.053 in Germany and +0.045 in France — so a market can be labelled "SIGNAL-ONLY" on an IC that a one-line rule already exceeds. This is v1's finding V-04 repeating in the global design. | with the global report | every per-market IC and top-10 excess quoted **paired against the best of that market's own pre-registered benchmarks** (the ladder is already run by `code/wf_global.py`), and the status ladder amended so SIGNAL-ONLY requires a positive paired difference vs the best benchmark |
 | **F-V3-13** | Medium | Absolute-return statements from the non-US panels are not supportable: **[V3]** the survivor-only equal-weight eligible universe returns **+19.1%/yr vs the KOSPI's +9.0%** in Korea and **+8.7% vs +2.0%** in Hong Kong (2.05× and 4.22×). Survivorship, the equal-weight tilt and the index dividend convention are confounded, so the number is a disclosure, not an estimate. | with the global report | the universe-vs-index table published beside every non-US result, and every non-US claim restricted in writing to *relative ranking within the market* |

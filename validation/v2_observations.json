@@ -449,6 +449,14 @@
     "turnover_pct": 45.81196581196581
    },
    "daily_dates": 235
+  },
+  "acceptance_window_replicated": {
+   "xgb_A": {
+    "ic": 0.0265,
+    "excess_pct": 0.28,
+    "dates": 235
+   },
+   "note": "acceptance-window IC and excess replicate exactly for every configuration checked (xgb_A, xgb_A_hl4, ens_5, xgb_A_3seed, xgb_A_mom)"
   }
  },
  "V3_2_mechanism": {
@@ -875,7 +883,16 @@
    "panel_measured_dying_share": 0.00188
   },
   "v_s1a_built": false,
-  "v_s1a_expected_file": "data/mkt/dataset_us_dash.parquet"
+  "v_s1a_expected_file": "data/mkt/dataset_us_dash.parquet",
+  "v_s1a_feasibility": {
+   "deep_panel_us_names_2016plus": 3250,
+   "dashboard_us_names_ex_etf": 3641,
+   "in_both": 3106,
+   "deep_only_missing_from_vs1a": 144,
+   "dash_only_added_by_vs1a": 535,
+   "share_of_floored_oos_rows_vs1a_would_drop": 0.0075,
+   "conclusion": "V-S1(a) has the same power problem as V-S1(b) (0.75% vs 1.13% of rows); running it does not close F-V3-01"
+  }
  },
  "V3_7_point_in_time": {
   "result": "PASS on 42 rows x 7 markets",
@@ -1818,8 +1835,8 @@
    "severity": "High",
    "owner": "developer",
    "due": "before any non-US list leaves SHADOW",
-   "title": "V-S1(b) cannot measure survivorship inflation; the haircut is Not measurable",
-   "closure": "build and score V-S1(a) (MARKET=US -> data/mkt/dataset_us_dash.parquet) on the same folds; publish the gap as the haircut band and subtract it from every non-US headline"
+   "title": "Neither pre-registered survivorship estimator (V-S1a or V-S1b) can measure survivorship; the haircut is Not measurable",
+   "closure": "(a) a delisting-complete US reference universe scored on the same folds, with the gap published as the band; or (b) an explicit documented conservative haircut on the card, with non-US per-entry excess marked UNHAIRCUT and barred from supporting COVERED. Running V-S1(a) as written does NOT close this."
   },
   {
    "id": "F-V3-02",
