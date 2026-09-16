@@ -169,7 +169,9 @@ from another learner or another average — it will come from information the mo
 All numbers below are read from `results/walkforward_m022_v2.json`. Pooled = OOS 2016-01→2025-08, 486 formation dates,
 weekly cohorts only. `xgb_A_seed11` / `xgb_A_seed23` are components of `xgb_A_3seed`, not challengers in their own
 right, and are excluded from the swap decision. Hedged statistics use 461 of the 486 dates (`spy_ret_21` is missing on
-the first 25 formation dates of 2016); the drawdown columns drop those dates for both the book and SPY.
+the first 25 formation dates of 2016); the drawdown columns drop those dates for both the book and SPY. Turnover is
+measured on 235 daily-era dates for every configuration except `ens_5` (214 — its `xgb_AEF_y42` member needs a 42-session
+label, so the most recent dates drop out), whose turnover is therefore on a slightly shorter window.
 
 ### T1 — What was run
 
