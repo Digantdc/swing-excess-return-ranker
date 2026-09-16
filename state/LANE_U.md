@@ -1,0 +1,27 @@
+# LANE U — M-022 v2 US challengers (SPEC §4.1). Owner of this lane: the Lane U agent. Main session owns everything else.
+Scope: implement and run the pre-registered US challengers on the IDENTICAL v1 folds, evaluate every selection rule, the hedged
+expression and the daily-era turnover, apply the champion-swap rule EXACTLY as written in SPEC §4.1, and write the report.
+Read first: SPEC.md §0–§3 (v1) and §4.1; code/wf_m022.py (library — DO NOT EDIT); results/walkforward_m022.json (v1 numbers);
+validation/wf_preds/<config>.parquet (saved v1 OOS preds: fdate, symbol, pred; identical folds); data/dataset_m022.parquet (2.56M rows,
+162 cols — load ONLY the columns you need: fdate, symbol, sector, daily, y21, r_o1_c21, spy_ret_21, atr_pct14, beta_63, log_dv20, mae_21,
+r_12_1, matured_21 + the feature list from results/dataset_a_meta.json / dataset_meta.json for retrains).
+Deliverables (all inside this repo):
+1. code/wf_m022_v2.py — imports wf_m022 as W (reuse W.load/W.rank_transform/W.feats_A/W.feats_EF/W.boot/W.screening; write your own
+   fit with sample_weight for the decay configs; do not monkey-patch W). Configs: xgb_A_hl4, xgb_AEF_hl4, xgb_A_hl8 (weights 0.5^(age_years/HL),
+   age = fold cutoff − fdate), xgb_A_seed11, xgb_A_seed23 (retrains), xgb_A_3seed (mean of seeds 7/11/23 preds; seed 7 = saved v1 xgb_A),
+   ens_A_AEF, ens_5 (mean within-date pct-rank of saved preds; member lists fixed in SPEC), xgb_A_mom (0.5·rank(pred)+0.5·rank(r_12_1)).
+   Rules for EVERY config incl. the incumbent xgb_A: top10_ra_sector, top10_ra_margin, top10_rankblend, top10_ra_floor100, top5_ra_sector
+   (definitions in SPEC §4.1; floored rows log_dv20 >= ln(1e7) except floor100 = ln(1e8)). Hedged book per config×rule (SPEC §4.1 formula).
+   Paired month-block bootstrap CIs vs the incumbent for per-date IC and per-date production-rule excess (same dates only).
+   Turnover per config×rule on the daily era (daily==1, fdate >= 2025-09-01, accept-fold preds): mean overlap of consecutive daily lists.
+   Output results/walkforward_m022_v2.json (+ validation/wf_preds/<v2 config>.parquet for retrained/ensemble preds) and the swap decision.
+2. code/run_wf_v2.sh — one-shot launchd job (launchctl submit -l com.digant.m022.wfv2 -o state/wf_v2.log -e state/wf_v2.log -- /bin/zsh ...);
+   the script MUST end with `launchctl remove com.digant.m022.wfv2`; marker state/WF_V2_DONE. xgboost n_jobs=6. Peak memory <= 5 GB.
+3. results/US_V2_REPORT.md — tables: config × rule (IC, CI, yrs>0, excess/entry + CI, vs SPY, beta-adj, hedged book ann/Sharpe/DD vs SPY,
+   turnover); paired differences vs xgb_A with CIs; the champion-swap and rule-swap decisions by the SPEC rule (quote it); S3h verdict;
+   one paragraph "what this means" in plain English. Numbers only from results/walkforward_m022_v2.json.
+4. Append to experiments.log BEFORE each retrain; keep this file's "Progress" section <= 12 lines, updated at each milestone.
+Rules: never touch data/panel.parquet, data/dataset_m022.parquet, results/walkforward_m022.json, MODEL_CARD.json; no post-hoc configs
+(anything extra is labelled "post-hoc" in the ledger and excluded from the swap decision); report honestly, negative results included.
+## Progress
+- 05:30 lane opened

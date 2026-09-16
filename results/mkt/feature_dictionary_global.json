@@ -1,0 +1,437 @@
+{
+ "r_1d": {
+  "definition": "close/close[-1] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_2d": {
+  "definition": "close/close[-2] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_5d": {
+  "definition": "close/close[-5] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_10d": {
+  "definition": "close/close[-10] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_21d": {
+  "definition": "close/close[-21] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_63d": {
+  "definition": "close/close[-63] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_126d": {
+  "definition": "close/close[-126] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_252d": {
+  "definition": "close/close[-252] - 1",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "r_12_1": {
+  "definition": "12-month return excluding the last month",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma20": {
+  "definition": "close vs 20-day SMA",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma50": {
+  "definition": "close vs 50-day SMA",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_sma200": {
+  "definition": "close vs 200-day SMA",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "sma50_slope": {
+  "definition": "10-day slope of SMA50",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "sma200_slope": {
+  "definition": "21-day slope of SMA200",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_52wh": {
+  "definition": "close vs 52-week high",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_52wl": {
+  "definition": "close vs 52-week low",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "rng52w_pos": {
+  "definition": "position inside the 52-week range",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_ath": {
+  "definition": "close vs all-time high within the panel (10y panel: 'ATH' = panel high)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "px_20dh": {
+  "definition": "close vs 20-day high",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "days_since_52wh": {
+  "definition": "sessions since the 52-week high (capped 252)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "atr_pct14": {
+  "definition": "ATR(14, Wilder) / close",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_10": {
+  "definition": "annualised realised vol, 10 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_21": {
+  "definition": "annualised realised vol, 21 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_63": {
+  "definition": "annualised realised vol, 63 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol_252": {
+  "definition": "annualised realised vol, 252 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_ratio_10_63": {
+  "definition": "short/medium vol ratio",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_ratio_21_252": {
+  "definition": "medium/long vol ratio",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "bbw_pct": {
+  "definition": "Bollinger width percentile over 252 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "park_vol_21": {
+  "definition": "Parkinson vol, 21 sessions",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "gap_vol_21": {
+  "definition": "std of overnight gaps, 21 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "max_ret_21": {
+  "definition": "max daily return in 21 sessions",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "min_ret_21": {
+  "definition": "min daily return in 21 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "skew_63": {
+  "definition": "skew of daily returns, 63 sessions",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "kurt_63": {
+  "definition": "kurtosis, 63 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "volvol_63": {
+  "definition": "vol of vol",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "beta_63": {
+  "definition": "beta vs the market's equal-weight index, 63 sessions",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "idio_vol_63": {
+  "definition": "idiosyncratic vol vs the EW index",
+  "expected_sign": "+/-",
+  "availability_lag": "0 (bar close)"
+ },
+ "clv_1d": {
+  "definition": "close location value",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "gap_1d": {
+  "definition": "overnight gap on the formation bar",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "range_pct_1d": {
+  "definition": "formation-bar range / close",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "up_share_10": {
+  "definition": "share of up days, 10",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "up_share_21": {
+  "definition": "share of up days, 21",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "streak": {
+  "definition": "consecutive up/down sessions",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "log_dv20": {
+  "definition": "log 20-day median LOCAL-currency volume value (size/liquidity proxy; ranked within market)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "rvol5": {
+  "definition": "5/60-day volume ratio",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "dv_ratio_5_60": {
+  "definition": "5/60-day value ratio",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "updown_vol_20": {
+  "definition": "up/down volume, 20",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "obv_slope_20": {
+  "definition": "OBV slope 20",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "amihud_21": {
+  "definition": "Amihud illiquidity (local ccy; ranked within market)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "n_3sig_vol_21": {
+  "definition": "3-sigma volume days in 21",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "vol_z_1d": {
+  "definition": "volume z-score",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "days_since_maxvol_63": {
+  "definition": "sessions since the 63-day volume max",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "overnight_21": {
+  "definition": "overnight log returns, 21",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "intraday_21": {
+  "definition": "intraday log returns, 21",
+  "expected_sign": "-",
+  "availability_lag": "0 (bar close)"
+ },
+ "overnight_63": {
+  "definition": "overnight log returns, 63",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "resid_mom_6_1": {
+  "definition": "residual 6-1 momentum vs EW index",
+  "expected_sign": "+",
+  "availability_lag": "0 (bar close)"
+ },
+ "max_dd_63": {
+  "definition": "drawdown from the 63-day high",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "log_price": {
+  "definition": "log close (local currency; ranked within market)",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "hist_days": {
+  "definition": "sessions of history",
+  "expected_sign": "?",
+  "availability_lag": "0 (bar close)"
+ },
+ "dv20_med": {
+  "definition": "20-day median local value traded (eligibility)",
+  "expected_sign": "n/a",
+  "availability_lag": "0 (bar close)"
+ },
+ "rs_1w": {
+  "definition": "within-(market,date) rank feature rs_1w as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "rs_1m": {
+  "definition": "within-(market,date) rank feature rs_1m as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "rs_3m": {
+  "definition": "within-(market,date) rank feature rs_3m as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "rs_6m": {
+  "definition": "within-(market,date) rank feature rs_6m as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "accel": {
+  "definition": "within-(market,date) rank feature accel as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "mom_score": {
+  "definition": "within-(market,date) rank feature mom_score as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "cs_atr_rank": {
+  "definition": "within-(market,date) rank feature cs_atr_rank as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "cs_dv_rank": {
+  "definition": "within-(market,date) rank feature cs_dv_rank as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_r_5d": {
+  "definition": "sector feature sec_r_5d (GICS-11, current sector map) as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_r_21d": {
+  "definition": "sector feature sec_r_21d (GICS-11, current sector map) as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_rs_21d": {
+  "definition": "sector feature sec_rs_21d (GICS-11, current sector map) as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "sec_breadth_50": {
+  "definition": "sector feature sec_breadth_50 (GICS-11, current sector map) as in v1",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_5d": {
+  "definition": "date-level regime feature ew_r_5d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_21d": {
+  "definition": "date-level regime feature ew_r_21d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_r_63d": {
+  "definition": "date-level regime feature ew_r_63d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_vol_21": {
+  "definition": "date-level regime feature ew_vol_21 for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "ew_dd_252": {
+  "definition": "date-level regime feature ew_dd_252 for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "breadth_50": {
+  "definition": "date-level regime feature breadth_50 for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "breadth_200": {
+  "definition": "date-level regime feature breadth_200 for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "disp_21": {
+  "definition": "date-level regime feature disp_21 for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "share_up_1d": {
+  "definition": "date-level regime feature share_up_1d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "newhigh_share": {
+  "definition": "date-level regime feature newhigh_share for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "n_names": {
+  "definition": "date-level regime feature n_names for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "idx_r_5d": {
+  "definition": "date-level regime feature idx_r_5d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "idx_r_21d": {
+  "definition": "date-level regime feature idx_r_21d for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "dow": {
+  "definition": "date-level regime feature dow for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ },
+ "month": {
+  "definition": "date-level regime feature month for Japan (EW index / breadth / headline index)",
+  "expected_sign": "?",
+  "availability_lag": "0"
+ }
+}

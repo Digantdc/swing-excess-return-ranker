@@ -1,5 +1,5 @@
 # SWING-EXCESS-RANKER (M-022) PROJECT STATE — resume protocol
-Read SPEC.md (v0.2). Resume = first unchecked item. Long jobs = `launchctl submit` (see code/detach.sh note: nohup/setsid died twice).
+Read SPEC.md (v0.3: §4 = the v2 programme). Resume = first unchecked item. Long jobs = `launchctl submit` (see code/detach.sh note: nohup/setsid died twice).
 Data: data/panel.parquet -> symlink to swing-odds-model's panel; EDGAR/XBRL under growth-model/data.
 
 - [x] P0 refined brief + probe + audit (SPEC §0–§3; probe/ copied from swing-odds-model)
@@ -8,7 +8,14 @@ Data: data/panel.parquet -> symlink to swing-odds-model's panel; EDGAR/XBRL unde
 - [ ] P3 lanes: F2 feature audit, B2 book backtest (tranches, disaster stop, costs, scenarios, MC), C2 calibration + PBO
 - [ ] P4 champion + finalize (card M-022, scores, monitoring) → platform localhost
 - [ ] P5 independent validation (Lane V2) → docs/VAL_M-022_v1.md
-- [ ] P6 owner report; vendor-comparison protocol document (docs/BENCHMARK_PROTOCOL.md)
+- [x] P6 owner report; vendor-comparison protocol document (docs/BENCHMARK_PROTOCOL.md)
+## v2 (2026-09-17): US enhancement + global coverage — SPEC §4 pre-registered BEFORE any run
+- [x] P7 SPEC §4 (challengers, rules, global design, champion-swap rules) committed e1bdae3
+- [ ] P8 Lane U (agent): code/wf_m022_v2.py + run_wf_v2.sh -> results/walkforward_m022_v2.json, results/US_V2_REPORT.md; marker state/WF_V2_DONE; brief state/LANE_U.md
+- [x] P9 global data: code/build_dataset_mkt.py (21 markets, data/mkt/, results/mkt/*_meta.json), code/pull_indices.py (data/mkt/indices.parquet), job com.digant.m022.mktbuild (state/mktbuild.log) -> state/MKT_DATASET_DONE 05:35
+- [ ] P10 global harness: code/build_global.py -> data/dataset_global.parquet; code/wf_global.py (configs SPEC §4.2) -> results/walkforward_global.json; smoke job com.digant.m022.globalsmoke (state/global_smoke.log, marker GLOBAL_SMOKE_DONE); full job com.digant.m022.globalwf (code/run_global_wf.sh: gated on MKT_DATASET_DONE + clock >= 11:00 SGT + 6 GB free; state/global_wf.log; marker GLOBAL_WF_DONE)
+- [ ] P11 champion: code/pick_champion_global.py --write -> results/global/champion.json (rule SPEC §4.2); US swap decision from Lane U report (rule SPEC §4.1)
+- [ ] P12 productionise: code/score_global.py (per-bloc lists into results/global/), daily job extension, card v2 (regions/scope/versions), docs/CHG_M-022_2026-09-17.md, DEV v2, Lane V3 validation, monitor per bloc, owner report
 ## Job log
 - 2026-09-09 15:40 P1 build running (launchd com.digant.m022.build, one-shot; log state/build.log; marker state/DATASET_DONE). P2 walk-forward queued behind the marker (com.digant.m022.wf; state/wf.log; results/walkforward_m022.json; preds validation/wf_preds/; marker WF_DONE). LANE_F2 agent spawned (waits for DATASET_DONE). docs/BENCHMARK_PROTOCOL.md written. NEXT: when WF_DONE → spawn B2 (exact tranche book: overlapping weekly tranches, $8k slots, disaster stop from the panel, costs, sector cap, scenarios, MC, sensitivity over selection rules) and C2 (calibration of predicted excess by decile, lift table, CSCV PBO + deflated Sharpe across configs) → champion by the pre-registered rule (S1–S3 on top10_ra_sector) → finalize (card M-022, scorer, monitor, daily job) → Lane V2 → owner report.
 - launchd lesson: `launchctl submit` re-runs a finished job; every job script must end with `launchctl remove <label>`.
