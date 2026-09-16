@@ -1908,6 +1908,22 @@
    "due": "next report",
    "title": "hl8 labelled a sensitivity in SPEC but a challenger in the report; block-A feature count inconsistent (89/96/94)",
    "closure": "wording aligned"
+  },
+  {
+   "id": "F-V3-12",
+   "severity": "High",
+   "owner": "developer",
+   "due": "with the global report",
+   "title": "The global status ladder never asks the model to beat a benchmark; S1g's IC>=0.02 is below the free reversal benchmark in China (+0.082) and below 12-1 momentum in Germany (+0.053)",
+   "closure": "every per-market IC and top-10 excess quoted paired against the best of that market's own pre-registered benchmarks, and SIGNAL-ONLY amended to require a positive paired difference"
+  },
+  {
+   "id": "F-V3-13",
+   "severity": "Medium",
+   "owner": "developer",
+   "due": "with the global report",
+   "title": "Absolute-return statements from the non-US panels are not supportable (Korea universe 2.05x the KOSPI, Hong Kong 4.22x the HSI)",
+   "closure": "the universe-vs-index table published beside every non-US result; every non-US claim restricted in writing to relative ranking within the market"
   }
  ],
  "ratings": {
@@ -1917,7 +1933,1249 @@
   },
   "U2": {
    "rating": "NOT FIT beyond SHADOW",
-   "per_bloc": "see docs/VAL_M-022_v2.md \u00a75; finalised in \u00a73.6"
+   "per_bloc": "see docs/VAL_M-022_v2.md \u00a75; finalised in \u00a73.6",
+   "per_bloc_preliminary": {
+    "not_measurable": [
+     "Denmark",
+     "Finland",
+     "Norway",
+     "Poland"
+    ],
+    "not_measurable_thin": [
+     "Singapore",
+     "Spain",
+     "Netherlands"
+    ],
+    "ceiling_signal_only_on_breadth": [
+     "Italy",
+     "Sweden",
+     "Switzerland"
+    ],
+    "pending_walkforward": [
+     "China",
+     "Japan",
+     "India",
+     "Hong Kong",
+     "Taiwan",
+     "Korea",
+     "Canada",
+     "Australia",
+     "UK",
+     "Germany",
+     "France"
+    ],
+    "europe_bloc": "SHADOW only (composition defect F-V3-05e; dominated by DE/FR/CH)"
+   }
   }
+ },
+ "V3_A_benchmark_ladder": {
+  "note": "added by Lane V3: the free benchmark ladder per market, own code, OOS weekly 2019-01->2025-08, production floor",
+  "pooled": {
+   "rev1m": {
+    "nonus_ic": 0.013964610917529907,
+    "nonus_ic_ci": [
+     -0.002413414371627819,
+     0.030877653038345956
+    ],
+    "us_ic": 0.012160747287538007
+   },
+   "mom121": {
+    "nonus_ic": 0.025091695700542135,
+    "nonus_ic_ci": [
+     -0.00091495144242258,
+     0.052752775177993746
+    ],
+    "us_ic": 0.020296534930855804
+   },
+   "resid_mom": {
+    "nonus_ic": 0.010473701145146914,
+    "nonus_ic_ci": [
+     -0.011193414276847575,
+     0.030381072095631678
+    ],
+    "us_ic": 0.00864732509194683
+   },
+   "atr": {
+    "nonus_ic": -0.02133195021731089,
+    "nonus_ic_ci": [
+     -0.04811635928914461,
+     0.005318903956504769
+    ],
+    "us_ic": -0.023338872041562413
+   }
+  },
+  "per_market": {
+   "rev1m": {
+    "Australia": {
+     "ic_mean": 0.00491,
+     "ic_ci": [
+      -0.02509,
+      0.035
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.3294,
+     "top10_ra_excess_ci_pct": [
+      -0.697,
+      0.081
+     ]
+    },
+    "Canada": {
+     "ic_mean": 0.00124,
+     "ic_ci": [
+      -0.03055,
+      0.03109
+     ],
+     "dates": 334,
+     "top10_ra_excess_pct": -0.5297,
+     "top10_ra_excess_ci_pct": [
+      -1.147,
+      0.15
+     ]
+    },
+    "China": {
+     "ic_mean": 0.08217,
+     "ic_ci": [
+      0.05865,
+      0.10589
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.2757,
+     "top10_ra_excess_ci_pct": [
+      -0.964,
+      0.341
+     ]
+    },
+    "France": {
+     "ic_mean": 0.01975,
+     "ic_ci": [
+      -0.00628,
+      0.04904
+     ],
+     "dates": 342,
+     "top10_ra_excess_pct": -0.1141,
+     "top10_ra_excess_ci_pct": [
+      -0.655,
+      0.433
+     ]
+    },
+    "Germany": {
+     "ic_mean": 4e-05,
+     "ic_ci": [
+      -0.03075,
+      0.02843
+     ],
+     "dates": 339,
+     "top10_ra_excess_pct": -0.1759,
+     "top10_ra_excess_ci_pct": [
+      -0.637,
+      0.295
+     ]
+    },
+    "Hong Kong": {
+     "ic_mean": 0.00296,
+     "ic_ci": [
+      -0.0205,
+      0.02818
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.5915,
+     "top10_ra_excess_ci_pct": [
+      -1.323,
+      0.152
+     ]
+    },
+    "India": {
+     "ic_mean": 0.01323,
+     "ic_ci": [
+      -0.00887,
+      0.03516
+     ],
+     "dates": 330,
+     "top10_ra_excess_pct": -0.1095,
+     "top10_ra_excess_ci_pct": [
+      -0.54,
+      0.326
+     ]
+    },
+    "Italy": {
+     "ic_mean": 0.00447,
+     "ic_ci": [
+      -0.02851,
+      0.04358
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.177,
+     "top10_ra_excess_ci_pct": [
+      -0.485,
+      0.153
+     ]
+    },
+    "Japan": {
+     "ic_mean": 0.02885,
+     "ic_ci": [
+      0.00173,
+      0.05532
+     ],
+     "dates": 325,
+     "top10_ra_excess_pct": -0.4294,
+     "top10_ra_excess_ci_pct": [
+      -1.246,
+      0.355
+     ]
+    },
+    "Korea": {
+     "ic_mean": 0.02469,
+     "ic_ci": [
+      -0.0005,
+      0.05186
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.5744,
+     "top10_ra_excess_ci_pct": [
+      -1.232,
+      0.179
+     ]
+    },
+    "Netherlands": {
+     "ic_mean": -0.02604,
+     "ic_ci": [
+      -0.07097,
+      0.01291
+     ],
+     "dates": 161,
+     "top10_ra_excess_pct": -0.1982,
+     "top10_ra_excess_ci_pct": [
+      -0.548,
+      0.133
+     ]
+    },
+    "Singapore": {
+     "ic_mean": -0.06813,
+     "ic_ci": [
+      -0.27102,
+      0.24283
+     ],
+     "dates": 10,
+     "top10_ra_excess_pct": 0.3001,
+     "top10_ra_excess_ci_pct": [
+      0.034,
+      0.592
+     ]
+    },
+    "Spain": {
+     "ic_mean": -0.06708,
+     "ic_ci": [
+      -0.13159,
+      0.00451
+     ],
+     "dates": 91,
+     "top10_ra_excess_pct": -0.2491,
+     "top10_ra_excess_ci_pct": [
+      -0.584,
+      0.074
+     ]
+    },
+    "Sweden": {
+     "ic_mean": 0.00888,
+     "ic_ci": [
+      -0.02574,
+      0.04999
+     ],
+     "dates": 322,
+     "top10_ra_excess_pct": -0.2268,
+     "top10_ra_excess_ci_pct": [
+      -0.652,
+      0.329
+     ]
+    },
+    "Switzerland": {
+     "ic_mean": 0.01274,
+     "ic_ci": [
+      -0.01903,
+      0.04424
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": -0.0103,
+     "top10_ra_excess_ci_pct": [
+      -0.392,
+      0.384
+     ]
+    },
+    "Taiwan": {
+     "ic_mean": 0.02756,
+     "ic_ci": [
+      0.00193,
+      0.05201
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.5806,
+     "top10_ra_excess_ci_pct": [
+      -1.247,
+      0.049
+     ]
+    },
+    "UK": {
+     "ic_mean": 0.011,
+     "ic_ci": [
+      -0.01823,
+      0.03793
+     ],
+     "dates": 336,
+     "top10_ra_excess_pct": -0.2645,
+     "top10_ra_excess_ci_pct": [
+      -0.781,
+      0.272
+     ]
+    },
+    "US": {
+     "ic_mean": 0.01216,
+     "ic_ci": [
+      -0.0059,
+      0.03198
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": 0.5156,
+     "top10_ra_excess_ci_pct": [
+      -1.043,
+      1.902
+     ]
+    }
+   },
+   "mom121": {
+    "Australia": {
+     "ic_mean": 0.02213,
+     "ic_ci": [
+      -0.0157,
+      0.0574
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.2437,
+     "top10_ra_excess_ci_pct": [
+      -0.718,
+      0.268
+     ]
+    },
+    "Canada": {
+     "ic_mean": 0.01172,
+     "ic_ci": [
+      -0.03387,
+      0.05297
+     ],
+     "dates": 334,
+     "top10_ra_excess_pct": 0.1071,
+     "top10_ra_excess_ci_pct": [
+      -0.509,
+      0.756
+     ]
+    },
+    "China": {
+     "ic_mean": -0.00505,
+     "ic_ci": [
+      -0.02912,
+      0.01866
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.1893,
+     "top10_ra_excess_ci_pct": [
+      -1.233,
+      0.966
+     ]
+    },
+    "France": {
+     "ic_mean": 0.04518,
+     "ic_ci": [
+      0.00197,
+      0.08289
+     ],
+     "dates": 342,
+     "top10_ra_excess_pct": 0.2867,
+     "top10_ra_excess_ci_pct": [
+      -0.244,
+      0.767
+     ]
+    },
+    "Germany": {
+     "ic_mean": 0.0528,
+     "ic_ci": [
+      0.0087,
+      0.09274
+     ],
+     "dates": 339,
+     "top10_ra_excess_pct": 0.6544,
+     "top10_ra_excess_ci_pct": [
+      -0.055,
+      1.314
+     ]
+    },
+    "Hong Kong": {
+     "ic_mean": 0.03561,
+     "ic_ci": [
+      -0.0054,
+      0.07353
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": 1.2682,
+     "top10_ra_excess_ci_pct": [
+      0.293,
+      2.111
+     ]
+    },
+    "India": {
+     "ic_mean": 0.02388,
+     "ic_ci": [
+      -0.01451,
+      0.06092
+     ],
+     "dates": 330,
+     "top10_ra_excess_pct": 0.4405,
+     "top10_ra_excess_ci_pct": [
+      -0.235,
+      1.087
+     ]
+    },
+    "Italy": {
+     "ic_mean": 0.0364,
+     "ic_ci": [
+      -0.01359,
+      0.08178
+     ],
+     "dates": 336,
+     "top10_ra_excess_pct": -0.1379,
+     "top10_ra_excess_ci_pct": [
+      -0.538,
+      0.216
+     ]
+    },
+    "Japan": {
+     "ic_mean": -0.01037,
+     "ic_ci": [
+      -0.04492,
+      0.0229
+     ],
+     "dates": 325,
+     "top10_ra_excess_pct": 0.2001,
+     "top10_ra_excess_ci_pct": [
+      -0.714,
+      1.131
+     ]
+    },
+    "Korea": {
+     "ic_mean": 0.01587,
+     "ic_ci": [
+      -0.02072,
+      0.04776
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.1737,
+     "top10_ra_excess_ci_pct": [
+      -1.072,
+      0.686
+     ]
+    },
+    "Netherlands": {
+     "ic_mean": 0.12502,
+     "ic_ci": [
+      0.06154,
+      0.17745
+     ],
+     "dates": 137,
+     "top10_ra_excess_pct": -0.0343,
+     "top10_ra_excess_ci_pct": [
+      -0.612,
+      0.439
+     ]
+    },
+    "Singapore": {
+     "ic_mean": -0.0679,
+     "ic_ci": [
+      NaN,
+      NaN
+     ],
+     "dates": 6,
+     "top10_ra_excess_pct": 0.2641,
+     "top10_ra_excess_ci_pct": [
+      -0.213,
+      0.717
+     ]
+    },
+    "Spain": {
+     "ic_mean": 0.04073,
+     "ic_ci": [
+      -0.03677,
+      0.12462
+     ],
+     "dates": 87,
+     "top10_ra_excess_pct": 0.1444,
+     "top10_ra_excess_ci_pct": [
+      -0.157,
+      0.455
+     ]
+    },
+    "Sweden": {
+     "ic_mean": 0.03912,
+     "ic_ci": [
+      -0.00911,
+      0.08747
+     ],
+     "dates": 321,
+     "top10_ra_excess_pct": -0.1049,
+     "top10_ra_excess_ci_pct": [
+      -0.699,
+      0.405
+     ]
+    },
+    "Switzerland": {
+     "ic_mean": 0.02634,
+     "ic_ci": [
+      -0.01301,
+      0.06957
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": -0.2976,
+     "top10_ra_excess_ci_pct": [
+      -0.684,
+      0.083
+     ]
+    },
+    "Taiwan": {
+     "ic_mean": -0.0032,
+     "ic_ci": [
+      -0.03454,
+      0.02679
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.099,
+     "top10_ra_excess_ci_pct": [
+      -0.778,
+      0.717
+     ]
+    },
+    "UK": {
+     "ic_mean": 0.01426,
+     "ic_ci": [
+      -0.02663,
+      0.05315
+     ],
+     "dates": 336,
+     "top10_ra_excess_pct": -0.014,
+     "top10_ra_excess_ci_pct": [
+      -0.609,
+      0.571
+     ]
+    },
+    "US": {
+     "ic_mean": 0.0203,
+     "ic_ci": [
+      -0.01244,
+      0.05139
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": 1.9028,
+     "top10_ra_excess_ci_pct": [
+      0.621,
+      3.274
+     ]
+    }
+   },
+   "resid_mom": {
+    "Australia": {
+     "ic_mean": 0.00161,
+     "ic_ci": [
+      -0.03398,
+      0.04121
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.2534,
+     "top10_ra_excess_ci_pct": [
+      -0.742,
+      0.217
+     ]
+    },
+    "Canada": {
+     "ic_mean": -0.00283,
+     "ic_ci": [
+      -0.04082,
+      0.03426
+     ],
+     "dates": 334,
+     "top10_ra_excess_pct": -0.1486,
+     "top10_ra_excess_ci_pct": [
+      -0.664,
+      0.35
+     ]
+    },
+    "China": {
+     "ic_mean": -0.01457,
+     "ic_ci": [
+      -0.04046,
+      0.00951
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.8159,
+     "top10_ra_excess_ci_pct": [
+      -2.153,
+      0.576
+     ]
+    },
+    "France": {
+     "ic_mean": 0.02247,
+     "ic_ci": [
+      -0.01424,
+      0.05759
+     ],
+     "dates": 342,
+     "top10_ra_excess_pct": 0.0168,
+     "top10_ra_excess_ci_pct": [
+      -0.437,
+      0.467
+     ]
+    },
+    "Germany": {
+     "ic_mean": 0.0286,
+     "ic_ci": [
+      -0.00786,
+      0.06269
+     ],
+     "dates": 339,
+     "top10_ra_excess_pct": 0.3088,
+     "top10_ra_excess_ci_pct": [
+      -0.305,
+      0.885
+     ]
+    },
+    "Hong Kong": {
+     "ic_mean": 0.02149,
+     "ic_ci": [
+      -0.00817,
+      0.05108
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": 0.5874,
+     "top10_ra_excess_ci_pct": [
+      -0.27,
+      1.336
+     ]
+    },
+    "India": {
+     "ic_mean": 0.01826,
+     "ic_ci": [
+      -0.00731,
+      0.04525
+     ],
+     "dates": 330,
+     "top10_ra_excess_pct": 0.1428,
+     "top10_ra_excess_ci_pct": [
+      -0.368,
+      0.705
+     ]
+    },
+    "Italy": {
+     "ic_mean": -0.00309,
+     "ic_ci": [
+      -0.04802,
+      0.0407
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.075,
+     "top10_ra_excess_ci_pct": [
+      -0.45,
+      0.342
+     ]
+    },
+    "Japan": {
+     "ic_mean": -0.00612,
+     "ic_ci": [
+      -0.03977,
+      0.024
+     ],
+     "dates": 325,
+     "top10_ra_excess_pct": 0.0965,
+     "top10_ra_excess_ci_pct": [
+      -0.83,
+      0.952
+     ]
+    },
+    "Korea": {
+     "ic_mean": 0.00541,
+     "ic_ci": [
+      -0.02218,
+      0.03262
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.4008,
+     "top10_ra_excess_ci_pct": [
+      -1.316,
+      0.512
+     ]
+    },
+    "Netherlands": {
+     "ic_mean": 0.03256,
+     "ic_ci": [
+      -0.02618,
+      0.0889
+     ],
+     "dates": 161,
+     "top10_ra_excess_pct": -0.1643,
+     "top10_ra_excess_ci_pct": [
+      -0.689,
+      0.327
+     ]
+    },
+    "Singapore": {
+     "ic_mean": 0.06319,
+     "ic_ci": [
+      -0.02841,
+      0.12984
+     ],
+     "dates": 10,
+     "top10_ra_excess_pct": 0.1855,
+     "top10_ra_excess_ci_pct": [
+      -0.269,
+      0.647
+     ]
+    },
+    "Spain": {
+     "ic_mean": 0.05118,
+     "ic_ci": [
+      0.0033,
+      0.10465
+     ],
+     "dates": 90,
+     "top10_ra_excess_pct": 0.0631,
+     "top10_ra_excess_ci_pct": [
+      -0.27,
+      0.391
+     ]
+    },
+    "Sweden": {
+     "ic_mean": 0.01508,
+     "ic_ci": [
+      -0.0274,
+      0.05768
+     ],
+     "dates": 322,
+     "top10_ra_excess_pct": -0.0859,
+     "top10_ra_excess_ci_pct": [
+      -0.6,
+      0.377
+     ]
+    },
+    "Switzerland": {
+     "ic_mean": 0.01736,
+     "ic_ci": [
+      -0.01548,
+      0.05549
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": -0.0899,
+     "top10_ra_excess_ci_pct": [
+      -0.477,
+      0.302
+     ]
+    },
+    "Taiwan": {
+     "ic_mean": -0.00598,
+     "ic_ci": [
+      -0.02959,
+      0.01701
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": 0.3009,
+     "top10_ra_excess_ci_pct": [
+      -0.54,
+      1.212
+     ]
+    },
+    "UK": {
+     "ic_mean": 0.02387,
+     "ic_ci": [
+      -0.01369,
+      0.06054
+     ],
+     "dates": 336,
+     "top10_ra_excess_pct": 0.1036,
+     "top10_ra_excess_ci_pct": [
+      -0.5,
+      0.627
+     ]
+    },
+    "US": {
+     "ic_mean": 0.00865,
+     "ic_ci": [
+      -0.02078,
+      0.03615
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": 0.5124,
+     "top10_ra_excess_ci_pct": [
+      -0.637,
+      1.856
+     ]
+    }
+   },
+   "atr": {
+    "Australia": {
+     "ic_mean": -0.00198,
+     "ic_ci": [
+      -0.03767,
+      0.03695
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": 0.0762,
+     "top10_ra_excess_ci_pct": [
+      -0.311,
+      0.375
+     ]
+    },
+    "Canada": {
+     "ic_mean": -0.00597,
+     "ic_ci": [
+      -0.04716,
+      0.03817
+     ],
+     "dates": 334,
+     "top10_ra_excess_pct": -0.2579,
+     "top10_ra_excess_ci_pct": [
+      -0.763,
+      0.284
+     ]
+    },
+    "China": {
+     "ic_mean": -0.08054,
+     "ic_ci": [
+      -0.11687,
+      -0.03831
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -1.1513,
+     "top10_ra_excess_ci_pct": [
+      -2.006,
+      -0.37
+     ]
+    },
+    "France": {
+     "ic_mean": -0.02616,
+     "ic_ci": [
+      -0.06749,
+      0.01872
+     ],
+     "dates": 342,
+     "top10_ra_excess_pct": -0.3477,
+     "top10_ra_excess_ci_pct": [
+      -0.757,
+      0.067
+     ]
+    },
+    "Germany": {
+     "ic_mean": -0.01146,
+     "ic_ci": [
+      -0.05342,
+      0.02744
+     ],
+     "dates": 339,
+     "top10_ra_excess_pct": -0.2039,
+     "top10_ra_excess_ci_pct": [
+      -0.604,
+      0.257
+     ]
+    },
+    "Hong Kong": {
+     "ic_mean": -0.0237,
+     "ic_ci": [
+      -0.07337,
+      0.02423
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.1121,
+     "top10_ra_excess_ci_pct": [
+      -0.785,
+      0.451
+     ]
+    },
+    "India": {
+     "ic_mean": -0.00957,
+     "ic_ci": [
+      -0.04305,
+      0.02416
+     ],
+     "dates": 330,
+     "top10_ra_excess_pct": 0.0473,
+     "top10_ra_excess_ci_pct": [
+      -0.563,
+      0.687
+     ]
+    },
+    "Italy": {
+     "ic_mean": 0.01507,
+     "ic_ci": [
+      -0.02883,
+      0.06481
+     ],
+     "dates": 337,
+     "top10_ra_excess_pct": -0.2092,
+     "top10_ra_excess_ci_pct": [
+      -0.584,
+      0.143
+     ]
+    },
+    "Japan": {
+     "ic_mean": -0.0106,
+     "ic_ci": [
+      -0.04399,
+      0.02231
+     ],
+     "dates": 325,
+     "top10_ra_excess_pct": -0.0169,
+     "top10_ra_excess_ci_pct": [
+      -0.59,
+      0.514
+     ]
+    },
+    "Korea": {
+     "ic_mean": -0.05604,
+     "ic_ci": [
+      -0.08929,
+      -0.02325
+     ],
+     "dates": 327,
+     "top10_ra_excess_pct": -0.13,
+     "top10_ra_excess_ci_pct": [
+      -0.844,
+      0.556
+     ]
+    },
+    "Netherlands": {
+     "ic_mean": -0.00616,
+     "ic_ci": [
+      -0.05945,
+      0.04836
+     ],
+     "dates": 161,
+     "top10_ra_excess_pct": -0.0837,
+     "top10_ra_excess_ci_pct": [
+      -0.442,
+      0.251
+     ]
+    },
+    "Singapore": {
+     "ic_mean": -0.13439,
+     "ic_ci": [
+      -0.2503,
+      -0.0303
+     ],
+     "dates": 10,
+     "top10_ra_excess_pct": 0.1953,
+     "top10_ra_excess_ci_pct": [
+      -0.219,
+      0.584
+     ]
+    },
+    "Spain": {
+     "ic_mean": -0.0638,
+     "ic_ci": [
+      -0.17036,
+      0.05628
+     ],
+     "dates": 91,
+     "top10_ra_excess_pct": -0.2777,
+     "top10_ra_excess_ci_pct": [
+      -0.64,
+      0.114
+     ]
+    },
+    "Sweden": {
+     "ic_mean": -0.03642,
+     "ic_ci": [
+      -0.08585,
+      0.01513
+     ],
+     "dates": 322,
+     "top10_ra_excess_pct": -0.0157,
+     "top10_ra_excess_ci_pct": [
+      -0.563,
+      0.533
+     ]
+    },
+    "Switzerland": {
+     "ic_mean": -0.01192,
+     "ic_ci": [
+      -0.06358,
+      0.03925
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": -0.1968,
+     "top10_ra_excess_ci_pct": [
+      -0.64,
+      0.17
+     ]
+    },
+    "Taiwan": {
+     "ic_mean": -0.0068,
+     "ic_ci": [
+      -0.05165,
+      0.03663
+     ],
+     "dates": 323,
+     "top10_ra_excess_pct": -0.5242,
+     "top10_ra_excess_ci_pct": [
+      -1.381,
+      0.248
+     ]
+    },
+    "UK": {
+     "ic_mean": -0.02779,
+     "ic_ci": [
+      -0.06759,
+      0.01716
+     ],
+     "dates": 336,
+     "top10_ra_excess_pct": 0.1789,
+     "top10_ra_excess_ci_pct": [
+      -0.309,
+      0.64
+     ]
+    },
+    "US": {
+     "ic_mean": -0.02334,
+     "ic_ci": [
+      -0.06563,
+      0.01738
+     ],
+     "dates": 335,
+     "top10_ra_excess_pct": -0.2093,
+     "top10_ra_excess_ci_pct": [
+      -0.889,
+      0.521
+     ]
+    }
+   }
+  },
+  "headline": "China 1-month reversal IC +0.0822 (6.7x the same rule in the US); benchmark top-10 economics are negative in almost every non-US market while the same benchmarks earn +0.52% to +1.90% per entry in the US"
+ },
+ "V3_B_universe_vs_index": {
+  "note": "survivor-only floored EW universe vs the market's headline index, same OOS dates",
+  "rows": [
+   {
+    "market": "Australia",
+    "dates": 337,
+    "univ_21d_pct": 0.676,
+    "idx_21d_pct": 0.61,
+    "gap_21d_pp": 0.066,
+    "univ_ann_pct": 8.4,
+    "idx_ann_pct": 7.6,
+    "ratio": 1.11
+   },
+   {
+    "market": "Canada",
+    "dates": 334,
+    "univ_21d_pct": 1.151,
+    "idx_21d_pct": 0.91,
+    "gap_21d_pp": 0.241,
+    "univ_ann_pct": 14.7,
+    "idx_ann_pct": 11.5,
+    "ratio": 1.27
+   },
+   {
+    "market": "China",
+    "dates": 323,
+    "univ_21d_pct": 0.952,
+    "idx_21d_pct": 0.607,
+    "gap_21d_pp": 0.345,
+    "univ_ann_pct": 12.0,
+    "idx_ann_pct": 7.5,
+    "ratio": 1.57
+   },
+   {
+    "market": "Denmark",
+    "dates": 333,
+    "univ_21d_pct": 0.822,
+    "idx_21d_pct": 0.698,
+    "gap_21d_pp": 0.123,
+    "univ_ann_pct": 10.3,
+    "idx_ann_pct": 8.7,
+    "ratio": 1.18
+   },
+   {
+    "market": "Finland",
+    "dates": 335,
+    "univ_21d_pct": 0.508,
+    "idx_21d_pct": 0.456,
+    "gap_21d_pp": 0.052,
+    "univ_ann_pct": 6.3,
+    "idx_ann_pct": 5.6,
+    "ratio": 1.11
+   },
+   {
+    "market": "France",
+    "dates": 342,
+    "univ_21d_pct": 0.395,
+    "idx_21d_pct": 0.736,
+    "gap_21d_pp": -0.34,
+    "univ_ann_pct": 4.9,
+    "idx_ann_pct": 9.2,
+    "ratio": 0.54
+   },
+   {
+    "market": "Germany",
+    "dates": 339,
+    "univ_21d_pct": 0.52,
+    "idx_21d_pct": 1.058,
+    "gap_21d_pp": -0.538,
+    "univ_ann_pct": 6.4,
+    "idx_ann_pct": 13.5,
+    "ratio": 0.49
+   },
+   {
+    "market": "Hong Kong",
+    "dates": 327,
+    "univ_21d_pct": 0.697,
+    "idx_21d_pct": 0.165,
+    "gap_21d_pp": 0.532,
+    "univ_ann_pct": 8.7,
+    "idx_ann_pct": 2.0,
+    "ratio": 4.22
+   },
+   {
+    "market": "India",
+    "dates": 330,
+    "univ_21d_pct": 1.51,
+    "idx_21d_pct": 1.16,
+    "gap_21d_pp": 0.35,
+    "univ_ann_pct": 19.7,
+    "idx_ann_pct": 14.8,
+    "ratio": 1.3
+   },
+   {
+    "market": "Italy",
+    "dates": 339,
+    "univ_21d_pct": 1.085,
+    "idx_21d_pct": 1.123,
+    "gap_21d_pp": -0.038,
+    "univ_ann_pct": 13.8,
+    "idx_ann_pct": 14.3,
+    "ratio": 0.97
+   },
+   {
+    "market": "Japan",
+    "dates": 325,
+    "univ_21d_pct": 0.941,
+    "idx_21d_pct": 1.107,
+    "gap_21d_pp": -0.166,
+    "univ_ann_pct": 11.9,
+    "idx_ann_pct": 14.1,
+    "ratio": 0.85
+   },
+   {
+    "market": "Korea",
+    "dates": 327,
+    "univ_21d_pct": 1.47,
+    "idx_21d_pct": 0.718,
+    "gap_21d_pp": 0.752,
+    "univ_ann_pct": 19.1,
+    "idx_ann_pct": 9.0,
+    "ratio": 2.05
+   },
+   {
+    "market": "Netherlands",
+    "dates": 342,
+    "univ_21d_pct": 0.608,
+    "idx_21d_pct": 0.856,
+    "gap_21d_pp": -0.248,
+    "univ_ann_pct": 7.5,
+    "idx_ann_pct": 10.8,
+    "ratio": 0.71
+   },
+   {
+    "market": "Norway",
+    "dates": 335,
+    "univ_21d_pct": 0.61,
+    "idx_21d_pct": 0.967,
+    "gap_21d_pp": -0.357,
+    "univ_ann_pct": 7.6,
+    "idx_ann_pct": 12.2,
+    "ratio": 0.63
+   },
+   {
+    "market": "Poland",
+    "dates": 334,
+    "univ_21d_pct": 0.789,
+    "idx_21d_pct": 0.487,
+    "gap_21d_pp": 0.303,
+    "univ_ann_pct": 9.9,
+    "idx_ann_pct": 6.0,
+    "ratio": 1.62
+   },
+   {
+    "market": "Singapore",
+    "dates": 334,
+    "univ_21d_pct": 0.305,
+    "idx_21d_pct": 0.456,
+    "gap_21d_pp": -0.151,
+    "univ_ann_pct": 3.7,
+    "idx_ann_pct": 5.6,
+    "ratio": 0.67
+   },
+   {
+    "market": "Spain",
+    "dates": 341,
+    "univ_21d_pct": 0.667,
+    "idx_21d_pct": 0.789,
+    "gap_21d_pp": -0.122,
+    "univ_ann_pct": 8.3,
+    "idx_ann_pct": 9.9,
+    "ratio": 0.85
+   },
+   {
+    "market": "Sweden",
+    "dates": 335,
+    "univ_21d_pct": 0.831,
+    "idx_21d_pct": 0.83,
+    "gap_21d_pp": 0.001,
+    "univ_ann_pct": 10.4,
+    "idx_ann_pct": 10.4,
+    "ratio": 1.0
+   },
+   {
+    "market": "Switzerland",
+    "dates": 335,
+    "univ_21d_pct": 0.584,
+    "idx_21d_pct": 0.469,
+    "gap_21d_pp": 0.115,
+    "univ_ann_pct": 7.2,
+    "idx_ann_pct": 5.8,
+    "ratio": 1.25
+   },
+   {
+    "market": "Taiwan",
+    "dates": 323,
+    "univ_21d_pct": 1.475,
+    "idx_21d_pct": 1.323,
+    "gap_21d_pp": 0.152,
+    "univ_ann_pct": 19.2,
+    "idx_ann_pct": 17.1,
+    "ratio": 1.12
+   },
+   {
+    "market": "UK",
+    "dates": 336,
+    "univ_21d_pct": 0.309,
+    "idx_21d_pct": 0.452,
+    "gap_21d_pp": -0.142,
+    "univ_ann_pct": 3.8,
+    "idx_ann_pct": 5.6,
+    "ratio": 0.69
+   },
+   {
+    "market": "US",
+    "dates": 335,
+    "univ_21d_pct": 1.011,
+    "idx_21d_pct": 1.365,
+    "gap_21d_pp": -0.354,
+    "univ_ann_pct": 12.8,
+    "idx_ann_pct": 17.7,
+    "ratio": 0.74
+   }
+  ],
+  "headline": "Korea universe +19.1%/yr vs KOSPI +9.0% (2.05x); Hong Kong +8.7% vs +2.0% (4.22x). Germany (-0.54pp) and Norway (-0.36pp) sit at the bottom, corroborating the total-return index classification"
  }
 }

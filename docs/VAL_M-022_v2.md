@@ -23,7 +23,8 @@ lists for the non-US markets.
 | Do the v2 decisions (no champion swap, no rule swap, S3h FAIL) hold under independent re-computation? | **Yes**, and S3h's failure is *understated*: ex-2020 the hedged overlay is +0.11%, 2021-2025 it is −0.16%. |
 | Is Lane U's "rank-scale ÷ ATR degenerates into a low-volatility sort" mechanism real? | **Yes, and it is the whole effect** — a monotone transform of the incumbent's own predictions reproduces it. |
 | Does the pre-registered survivorship test (V-S1b) give a usable haircut for the non-US blocs? | **No.** See F-V3-01 (High). The test is structurally underpowered; the haircut is **Not measurable** from it. |
-| Is the global dataset point-in-time? | **Yes** on the 42 rows re-derived from the raw panel (V3-7); the label-shuffle placebo is pending the walk-forward. |
+| Is the global dataset point-in-time? | **Yes** on the 42 rows re-derived from the raw panel (V3-7); the within-date label-shuffle placebo returns IC −0.002 on the smoke predictions and is re-run on the champion in §3.7. |
+| Do the global gates ask the right question? | **No.** S1g's IC ≥ 0.02 bar is *below* the free 1-month-reversal benchmark in China (+0.082) and below 12-1 momentum in Germany (+0.053), and no gate requires the model to beat a benchmark — see F-V3-12 (High). |
 
 ---
 
@@ -40,7 +41,9 @@ lists for the non-US markets.
 | V3-8 | FX floor sensitivity (±20% on the carried-back rate) | `data/dataset_global.parquet` | DONE |
 | V3-9 | Index-benchmark sanity + the Europe-bloc composition rule | `data/mkt/indices.parquet`, `code/score_global.py` | DONE |
 | V3-10 | Per-market sample sufficiency and the S1g/S2g gate logic | `data/dataset_global.parquet`, `code/wf_global.py` | DONE |
-| V3-5 | Replicate the global champion's per-market IC and production excess (China, Japan, Germany, UK, India) | `results/walkforward_global.json`, `validation/global_preds/*` | PENDING — the developer's walk-forward is gated to 08:00 SGT |
+| V3-A | Independent per-market benchmark ladder (reversal / 12-1 / residual / ATR), IC and production-rule economics | `data/dataset_global.parquet` | DONE (added by this lane; §3.6a) |
+| V3-B | Survivor-only universe return vs each market's headline index | `data/dataset_global.parquet` | DONE (added by this lane; §3.6b) |
+| V3-5 | Replicate the global champion's per-market IC and production excess (China, Japan, Germany, UK, India) + the label-shuffle placebo | `results/walkforward_global.json`, `validation/global_preds/*` | PENDING — the developer's walk-forward is gated to 08:00 SGT; harness written and smoke-tested |
 
 Environment: Python 3.13, pandas 2.2.3, numpy; ≤ 4 threads; peak RSS of the V3 scripts ≈ 2.4 GB
 (the eval load is 12 columns of `dataset_m022.parquet`, and the global checks read 10–12 columns of
@@ -419,12 +422,81 @@ Consequences, before a single walk-forward number exists:
    negative the code's S5g can never be true. S5g does not enter the status ladder, so nothing turns
    on it — but the wording should be aligned.
 
-### 3.6 V3-5 Global replication — PENDING
+### 3.6 Anchors measured before any walk-forward number exists
+
+Two independent measurements that decide how a per-market model number should be *read*. Both were
+computed by this lane from `data/dataset_global.parquet` with its own code, on the same OOS weekly
+window (2019-01 → 2025-08) and the same production floor.
+
+**(a) The free benchmark ladder, per market [V3]** — pooled per-`(market, date)` IC, and the
+production rule (top-10 by score/ATR, one per sector) run on the benchmark score itself.
+`IC / top-10 excess per entry`:
+
+| market | 1-month reversal | 12-1 momentum | residual 6-1 mom | ATR% |
+|---|---|---|---|---|
+| **China** | **+0.0822** / −0.28% | −0.0050 / −0.19% | −0.0146 / −0.82% | −0.0805 / −1.15% |
+| Japan | +0.0289 / −0.43% | −0.0104 / +0.20% | −0.0061 / +0.10% | −0.0106 / −0.02% |
+| Taiwan | +0.0276 / −0.58% | −0.0032 / −0.10% | −0.0060 / +0.30% | −0.0068 / −0.52% |
+| Korea | +0.0247 / −0.57% | +0.0159 / −0.17% | +0.0054 / −0.40% | −0.0560 / −0.13% |
+| Germany | +0.0000 / −0.18% | **+0.0528** / +0.65% | +0.0286 / +0.31% | −0.0115 / −0.20% |
+| France | +0.0198 / −0.11% | +0.0452 / +0.29% | +0.0225 / +0.02% | −0.0262 / −0.35% |
+| Hong Kong | +0.0030 / −0.59% | +0.0356 / +1.27% | +0.0215 / +0.59% | −0.0237 / −0.11% |
+| India | +0.0132 / −0.11% | +0.0239 / +0.44% | +0.0183 / +0.14% | −0.0096 / +0.05% |
+| UK | +0.0110 / −0.26% | +0.0143 / −0.01% | +0.0239 / +0.10% | −0.0278 / +0.18% |
+| **US (reference)** | +0.0122 / **+0.52%** | +0.0203 / **+1.90%** | +0.0086 / **+0.51%** | −0.0233 / −0.21% |
+| pooled non-US | +0.0140 [−0.0024, +0.0309] | +0.0251 [−0.0009, +0.0528] | +0.0105 | −0.0213 |
+
+(Netherlands, Spain, Sweden, Italy, Singapore and Switzerland are omitted here: their per-date
+cross-sections are 25–52 names, so their benchmark ICs — e.g. Netherlands 12-1 momentum +0.125 —
+are dominated by estimation noise. Denmark, Finland, Norway and Poland produce no cells at all.)
+
+Two consequences for reading §3.7:
+
+1. **A high per-market IC is often a property of the market.** China's one-line 1-month reversal
+   rule already scores **+0.082** — nearly 7× the same rule in the US. Any model IC in China must be
+   quoted *against that benchmark*, not against zero, or the SPEC's S1g threshold (IC ≥ 0.02) is a
+   bar the market clears without a model.
+2. **Outside the US, IC does not convert into list value.** The same benchmarks that earn
+   **+0.52% to +1.90%** per entry under the production rule in the US earn **negative** per-entry
+   excess in almost every non-US market — including the markets with the *highest* benchmark IC. The
+   IC↔economics decoupling that US_V2_REPORT §F6 found on eight US configurations is, on this
+   evidence, stronger abroad.
+
+**(b) The survivor-only panels' absolute return level is not trustworthy [V3].** Mean 21-session
+return of the floored eligible universe against the market's own headline index, same dates
+(annualised at 252/21):
+
+| market | universe | index | gap / tranche | market | universe | index | gap / tranche |
+|---|---|---|---|---|---|---|---|
+| Korea | **+19.1%/yr** | +9.0%/yr | **+0.75pp** | Japan | +11.9% | +14.1% | −0.17pp |
+| Hong Kong | **+8.7%** | +2.0% | **+0.53pp** | Netherlands | +7.5% | +10.8% | −0.25pp |
+| India | +19.7% | +14.8% | +0.35pp | France | +4.9% | +9.2% | −0.34pp |
+| China | +12.0% | +7.5% | +0.35pp | US (deep panel) | +12.8% | +17.7% | −0.35pp |
+| Poland | +9.9% | +6.0% | +0.30pp | **Norway** | +7.6% | +12.2% | **−0.36pp** |
+| Canada | +14.7% | +11.5% | +0.24pp | **Germany** | +6.4% | +13.5% | **−0.54pp** |
+
+The gap bundles three things — survivorship, the equal-weight/small-cap tilt, and the index's
+dividend convention — so it is a **disclosure, not a survivorship estimate**. But it does two useful
+jobs. First, it shows that in Korea and Hong Kong the survivor-only equal-weight universe more than
+doubles (Korea 2.05×) or quadruples (Hong Kong 4.22×) the local index: no absolute-return or
+"beats the local index" statement from these panels can be trusted. Second, the two markets sitting
+at the bottom of the table are exactly the two whose index this lane classified as **total return**
+(Germany −0.54pp, Norway −0.36pp), which corroborates F-V3-03 — though France is also negative on a
+genuine price index, so the corroboration is supporting evidence, not proof.
+
+Neither anchor touches S1g or S2g, which are computed on the within-market EW-demeaned label. They
+govern how the resulting numbers may be *described*.
+
+### 3.7 V3-5 Global replication — PENDING
 
 The developer's global walk-forward is gated to start at 08:00 SGT (job `com.digant.m022.globalwf`).
 This section will carry the independent replication of the champion's per-market IC and
 production-rule excess for China, Japan, Germany, UK and India, plus the label-shuffle placebo, when
-`state/GLOBAL_WF_DONE` appears.
+`state/GLOBAL_WF_DONE` appears. The replication harness (`validation/v3_code/v3_global_repl.py`) is
+written and was smoke-tested end to end against the developer's 2-fold smoke predictions; on that
+smoke run the within-`(market, date)` **label-shuffle placebo returns IC −0.0021 against a real
++0.0534**, and Denmark, Finland, Norway, Poland and Singapore return **0 IC cells**, confirming
+F-V3-02 empirically.
 
 ---
 
@@ -437,6 +509,8 @@ see before the finding is marked closed.
 |---|---|---|---|---|
 | **F-V3-01** | **High** | V-S1(b), the *primary* pre-registered survivorship estimator, is structurally underpowered: its reference view is 98.87% survivor rows (107 of 2,686 pond names ever leave the panel; 1.13% of rows). It returns +0.10pp [−0.14, +0.32], which must **not** be published as a haircut. The panel's own dying-name cohort implies a haircut of order **1–2.6pp per entry** at a realistic delisting exposure — larger than the whole S2g bar. | before any non-US list leaves SHADOW | V-S1(a) built (`MARKET=US` → `data/mkt/dataset_us_dash.parquet`) and scored on the same folds; the US_dash-vs-deep-panel gap reported as the haircut band, and that band subtracted from every non-US headline in the deliverable |
 | **F-V3-02** | **High** | Four markets (Denmark, Finland, Norway, Poland) have **no IC-usable dates** at the production floor and two more (Singapore 3%, Spain 27%) are nearly as thin; nine of eleven continental-European markets can never satisfy the ≥ 60-names condition. Assigning them "NOT FIT" reads as a measured verdict when it is an absence of measurement. | with the global report | those markets reported as **Not measurable (insufficient breadth)** with the dates/names table, in the report, the model card and `results/global/*`; the Europe bloc explicitly described as a pooled list dominated by DE/FR/CH, not as coverage of eleven markets |
+| **F-V3-12** | **High** | The global status ladder never asks the model to beat a benchmark. S1g passes on `IC ≥ 0.02` with a CI above zero, but **[V3]** the free 1-month-reversal rule alone scores **+0.082** in China, and 12-1 momentum scores +0.053 in Germany and +0.045 in France — so a market can be labelled "SIGNAL-ONLY" on an IC that a one-line rule already exceeds. This is v1's finding V-04 repeating in the global design. | with the global report | every per-market IC and top-10 excess quoted **paired against the best of that market's own pre-registered benchmarks** (the ladder is already run by `code/wf_global.py`), and the status ladder amended so SIGNAL-ONLY requires a positive paired difference vs the best benchmark |
+| **F-V3-13** | Medium | Absolute-return statements from the non-US panels are not supportable: **[V3]** the survivor-only equal-weight eligible universe returns **+19.1%/yr vs the KOSPI's +9.0%** in Korea and **+8.7% vs +2.0%** in Hong Kong (2.05× and 4.22×). Survivorship, the equal-weight tilt and the index dividend convention are confounded, so the number is a disclosure, not an estimate. | with the global report | the universe-vs-index table published beside every non-US result, and every non-US claim restricted in writing to *relative ranking within the market* |
 | **F-V3-03** | Medium | Index-benchmark conventions are mixed and undocumented: XETR:DAX is a **total-return** index while the panel's stock returns are price-only (OSL:OBX is probably the same). Any per-market `vs_index` figure is not like-for-like for those markets (≈ 0.2–0.25pp per tranche for Germany). Gates S1g/S2g are unaffected. | before any per-market "vs index" number is published | a table of index symbol → price/total-return per market, with price-index series substituted where a TR series is in use, or the `vs_index` column suppressed for the affected markets |
 | **F-V3-04** | Medium | 12.7% of non-US OOS rows use the FX rate carried back before 2020-02-25. A ±20% shock flips **11.2% / 7.1%** of those rows' eligibility, concentrated in China (20.8%), Poland (24.1%), Taiwan (17.7%), Hong Kong (16.9%), Korea. Eligibility only — never a feature or label. | with the global report | either a pre-2020 FX history, or the per-market gates re-reported with pre-2020 rows excluded as a disclosed sensitivity |
 | **F-V3-05** | Medium | SPEC §1 requires CSCV/PBO and deflated Sharpe "across every configuration in the ledger". v2 adds 7–9 configurations × 5 selection rules and recomputes **neither**. No v2 decision depends on it (nothing swapped), but the card's S4 numbers are now stale. | before the card is republished as v2 | PBO and deflated Sharpe recomputed over the combined v1 + v2 ledger and carried into `MODEL_CARD.json` |
@@ -492,17 +566,20 @@ what can already be fixed without it:
 | Singapore, Spain, Netherlands | **NOT FIT — Not measurable (thin)** | 3% / 27% / 47% of dates IC-usable; median eligible names 25 / 29 / 30 |
 | Italy, Sweden, Switzerland | **at best SIGNAL-ONLY** | IC computable, but median eligible names 40 / 42 / 52 — the ≥ 60 condition for COVERED can never be met |
 | Europe (pooled bloc) | **SHADOW only** | the pooled list is dominated by Germany / France / Switzerland; composition defect F-V3-05e; short lists on 5.6% of dates |
-| China, Japan, India, Hong Kong, Taiwan, Korea, Canada, Australia, UK, Germany, France | **pending §3.6**, ceiling **SIGNAL-ONLY** until F-V3-01 closes | breadth is sufficient (V3-10) and the data is point-in-time (V3-7), but no non-US excess figure can be rated COVERED while the survivorship haircut is unmeasured and plausibly ≥ the S2g bar |
+| China | **pending §3.7**, and any IC there must be read against a **+0.082** free benchmark | 1-month reversal alone clears S1g four-fold (F-V3-12) |
+| Japan, India, Hong Kong, Taiwan, Korea, Canada, Australia, UK, Germany, France | **pending §3.7**, ceiling **SIGNAL-ONLY** until F-V3-01 and F-V3-12 close | breadth is sufficient (V3-10) and the data is point-in-time (V3-7), but no non-US excess figure can be rated COVERED while the survivorship haircut is unmeasured and plausibly ≥ the S2g bar, and no IC can be read as model value until it is paired against that market's own benchmark |
 
 **May be relied on for (all blocs):** nothing outside SHADOW research use today.
 
-**Must not be used for:** any absolute-return or "beats the local index" claim (survivor-only panels
-plus, for Germany and probably Norway, a total-return benchmark against price-return stocks); any
-COVERED designation while F-V3-01 is open; and any per-market verdict for the markets listed as
-Not measurable.
+**Must not be used for:** any absolute-return or "beats the local index" claim — the survivor-only
+equal-weight universe returns 2.05× the KOSPI and 4.22× the Hang Seng on this panel (F-V3-13), and
+Germany's and probably Norway's index is total return against price-return stock bars (F-V3-03); any
+COVERED designation while F-V3-01 is open; any reading of a per-market IC as model value before it is
+paired against that market's own benchmark ladder (F-V3-12); and any per-market verdict for the
+markets listed as Not measurable.
 
 ---
 
-*This report is updated in place when §3.6 lands. Raw outputs: `validation/v3_us_raw.json`,
+*This report is updated in place when §3.7 lands. Raw outputs: `validation/v3_us_raw.json`,
 `v3_mech.json`, `v3_extra.json`, `v3_surv.json`, `v3_surv2.json`, `v3_mom121.json`, `v3_pit.json`,
-`v3_global_static.json`, `v2_observations.json`. Code: `validation/v3_code/`.*
+`v3_global_static.json`, `v3_global_bench.json`, `v3_universe_vs_index.json`, `v2_observations.json`. Code: `validation/v3_code/`.*
