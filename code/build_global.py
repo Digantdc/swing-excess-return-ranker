@@ -42,6 +42,7 @@ us["market"] = "US"; us["idx_r_5d"] = us.pop("spy_r_5d"); us["idx_r_21d"] = us.p
 log(f"US rows {len(us):,}"); parts.append(transform(us)); meta["markets"]["US"] = {"rows": int(len(us)), "symbols": int(us.symbol.nunique()), "first": str(us.fdate.min().date())}; del us
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "mkt", "dataset_*.parquet"))):
     d = pd.read_parquet(f); mk = d.market.iloc[0]
+    if mk == "US_dash": log("skip US_dash (validation-only view)"); del d; continue
     if "idx_ret_21" not in d.columns: d["idx_ret_21"] = np.float32(np.nan)
     parts.append(transform(d)); meta["markets"][mk] = {"rows": int(len(d)), "symbols": int(d.symbol.nunique()), "first": str(d.fdate.min().date()), "names_per_date_usd5m_median": float(d[d.dv20_usd >= 5e6].groupby("fdate").size().median())}
     log(f"{mk}: {len(d):,} rows"); del d

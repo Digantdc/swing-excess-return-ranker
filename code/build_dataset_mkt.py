@@ -20,7 +20,8 @@ CCY = {"US": "USD", "China": "CNY", "Japan": "JPY", "India": "INR", "Hong Kong":
 MINOR_UNIT = {"UK": 100.0}
 assert MARKET in CCY, f"unknown market {MARKET}"
 ccy = CCY[MARKET]; unit = MINOR_UNIT.get(MARKET, 1.0)
-SLUG = MARKET.lower().replace(" ", "_"); OUT = os.path.join(ROOT, "data", "mkt", f"dataset_{SLUG}.parquet")
+LABEL = "US_dash" if MARKET == "US" else MARKET   # the survivor-only US view (V-S1a) never masquerades as the deep-panel US rows
+SLUG = LABEL.lower().replace(" ", "_"); OUT = os.path.join(ROOT, "data", "mkt", f"dataset_{SLUG}.parquet")
 
 # ---------------------------------------------------------------- universe + panel
 uni = pd.read_csv(os.path.join(DASH, "universe.csv")); u = uni[uni.region == MARKET]
@@ -164,13 +165,13 @@ for k, M in S.items(): out[k] = M.values[fi, sj]
 for c in regf.columns: out[c] = regf[c].values[fi]
 for k, A in LB.items(): out[k] = A[fi, sj]
 out["entry_open"] = E[fi, sj]; out["entry_gap"] = (E / C.reindex(fdates).values - 1)[fi, sj]; out["close_usd"] = close_usd[fi, sj].astype("float32"); out["dv20_usd"] = dv_usd[fi, sj].astype("float32")
-ds = pd.DataFrame(out); ds["fdate"] = pd.to_datetime(ds.fdate); ds["market"] = MARKET; ds["ccy"] = ccy; ds["daily"] = (ds.fdate >= pd.Timestamp(DAILY_FROM)).astype("int8")
+ds = pd.DataFrame(out); ds["fdate"] = pd.to_datetime(ds.fdate); ds["market"] = LABEL; ds["ccy"] = ccy; ds["daily"] = (ds.fdate >= pd.Timestamp(DAILY_FROM)).astype("int8")
 for n in HORIZONS:
     ds[f"y{n}"] = (ds[f"r_o1_c{n}"] - ds.groupby("fdate")[f"r_o1_c{n}"].transform("mean")).astype("float32")
     ds[f"y{n}_c0"] = (ds[f"r_c0_c{n}"] - ds.groupby("fdate")[f"r_c0_c{n}"].transform("mean")).astype("float32")
 ds.to_parquet(OUT, index=False)
 m = ds[ds.matured_21 == 1]; per_date = ds[ds.dv20_usd >= 5e6].groupby("fdate").size()
-meta = {"market": MARKET, "ccy": ccy, "minor_unit": unit, "built": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ds)), "matured21_rows": int(len(m)), "symbols": int(ds.symbol.nunique()), "cohorts": int(ds.fdate.nunique()),
+meta = {"market": LABEL, "ccy": ccy, "minor_unit": unit, "built": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ds)), "matured21_rows": int(len(m)), "symbols": int(ds.symbol.nunique()), "cohorts": int(ds.fdate.nunique()),
         "first_fdate": str(ds.fdate.min().date()), "last_fdate": str(ds.fdate.max().date()), "features": [k for k in S if k != "dv20_med"] + list(regf.columns), "n_features": len(S) - 1 + len(regf.columns),
         "labels": list(LB.keys()) + [f"y{n}" for n in HORIZONS] + [f"y{n}_c0" for n in HORIZONS], "rows_by_year": {str(k): int(v) for k, v in ds.groupby(ds.fdate.dt.year).size().items()},
         "eligible_names_per_date_usd5m": {"median": float(per_date.median()) if len(per_date) else 0, "p10": float(per_date.quantile(0.1)) if len(per_date) else 0, "last": int(per_date.iloc[-1]) if len(per_date) else 0},

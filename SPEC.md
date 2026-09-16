@@ -151,4 +151,6 @@ and survivorship tests) before any non-US list leaves SHADOW; monitoring extende
 outcomes). Tier stays 2. Pre-registered validation stress for the survivor-only panels (V-S1): build a survivor-only US dataset from the dashboard panel (MARKET=US in
 `build_dataset_mkt.py`, 2016→) and score it with the same walk-forward models as the deep-panel US rows (which include recovered delistings
 2016→); the IC and top-10 excess gap between the two US views is the survivorship inflation estimate and is subtracted from every non-US
-headline as a haircut band. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.
+headline as a haircut band. V-S1(b), cheaper and on the champion's OWN predictions: restrict the deep-panel US test rows to the names in
+today's dashboard universe (= survivors as of 2026-09-17) and recompute the pooled IC and the production-rule excess; (survivors − all) is the
+inflation estimate. Both variants are pre-registered; (b) is the primary. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.
