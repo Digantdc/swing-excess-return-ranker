@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.digant.m022.global</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string><project root>/swing-excess-ranker/code/run_global_daily.sh</string></array>
+  <key>WorkingDirectory</key><string><project root>/swing-excess-ranker</string>
+  <key>StandardOutPath</key><string><project root>/swing-excess-ranker/state/global_daily.log</string>
+  <key>StandardErrorPath</key><string><project root>/swing-excess-ranker/state/global_daily.log</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>5</integer></dict>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>$HOME</string></dict>
+</dict>
+</plist>

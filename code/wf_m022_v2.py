@@ -82,21 +82,25 @@ def feature_list(which):
     EF = [f for f in ef if f in cols and f != "mcap_pit"]
     return A + EF
 
-def rank_chunked(d, feats, chunk=16):
-    """W.rank_transform is column-wise independent; chunk it to keep the float64 rank intermediate small."""
-    parts = [W.rank_transform(d, feats[i:i + chunk]) for i in range(0, len(feats), chunk)]
-    X = pd.concat(parts, axis=1)
-    del parts; gc.collect()
-    return X[feats]
+def rank_chunked(d, feats, chunk=8):
+    """W.rank_transform is column-wise independent; chunk it (float64 rank intermediate) into a preallocated float32
+    array so peak memory stays well under the 5 GB budget. Numerically identical to one W.rank_transform call."""
+    Xa = np.empty((len(d), len(feats)), dtype="float32")
+    for i in range(0, len(feats), chunk):
+        part = W.rank_transform(d, feats[i:i + chunk])
+        Xa[:, i:i + len(part.columns)] = part.values
+        del part; gc.collect()
+    return Xa
 
 # ----------------------------------------------------------------------------- training (retrains)
 def run_train(name, cfg):
     feats = feature_list(cfg["feats"])
-    d = load_cols(EVAL_COLS + feats + ["matured_21"])
+    d = load_cols(["fdate", "symbol", LAB, "daily", "matured_21"] + feats)   # training needs nothing else
     log(f"{name}: {len(d):,} rows, {len(feats)} feats, ranking ...")
     X = rank_chunked(d, feats)
     keep = d[["fdate", "symbol", LAB, "daily", "matured_21", "fyear"]].copy()
     _CACHE.clear(); del d; gc.collect()
+    log(f"{name}: ranked, X {X.nbytes / 2**30:.2f} GB")
     from xgboost import XGBRegressor
     mat = (keep.matured_21 == 1) & keep[LAB].notna()
     preds = pd.Series(np.nan, index=keep.index, dtype="float64")
@@ -115,8 +119,8 @@ def run_train(name, cfg):
         m = XGBRegressor(n_estimators=500, max_depth=4, learning_rate=0.03, subsample=0.8, colsample_bytree=0.6,
                          min_child_weight=200, reg_lambda=5.0, tree_method="hist", n_jobs=6, random_state=seed,
                          objective="reg:pseudohubererror")
-        m.fit(X.iloc[itr], ytr, sample_weight=sw)
-        preds.iloc[ite] = m.predict(X.iloc[ite])
+        m.fit(X[itr], ytr, sample_weight=sw)
+        preds.iloc[ite] = m.predict(X[ite])
         folds[tag] = {"n_train": int(len(itr)), "n_test": int(len(ite)), "cutoff": str(pd.Timestamp(cutoff).date()),
                       "secs": round(time.time() - t1, 1), "w_mean": float(sw.mean()) if sw is not None else 1.0}
         log(f"  {name} {tag}: train {len(itr):,} test {len(ite):,} w_mean {folds[tag]['w_mean']:.3f} ({folds[tag]['secs']}s)")
