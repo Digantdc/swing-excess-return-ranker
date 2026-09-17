@@ -1,0 +1,31 @@
+[09:26:02] champion = G_pooled; overrides = {}; focus = ['China', 'Japan', 'Germany', 'UK', 'India', 'Hong Kong', 'Korea']
+[09:26:03] floored rows with a label: 5,025,607; 22 markets
+[09:26:05] predictions joined onto 3,972,782 of 5,025,607 floored rows (5,121,926 rows in G_pooled.parquet)
+[09:26:05] pooled OOS rows 1,939,262 across 22 markets
+[09:26:06] IC cells (n > 30) 5,234
+[09:26:07] Australia    IC +0.0245 [+0.0023,+0.0516] | top10 +0.07% [-0.35,+0.45] | names/date 101
+[09:26:09] Canada       IC +0.0510 [+0.0237,+0.0793] | top10 +0.65% [+0.19,+1.10] | names/date 132
+[09:26:17] China        IC +0.0941 [+0.0675,+0.1146] | top10 +0.21% [-0.77,+1.08] | names/date 2236
+[09:26:17] Denmark      NOT MEASURABLE — 0 usable IC cells, 21 names/date
+[09:26:17] Finland      NOT MEASURABLE — 0 usable IC cells, 15 names/date
+[09:26:18] France       IC +0.0769 [+0.0507,+0.1043] | top10 +0.65% [+0.27,+1.09] | names/date 77
+[09:26:19] Germany      IC +0.0417 [+0.0136,+0.0711] | top10 +0.58% [+0.07,+1.11] | names/date 78
+[09:26:20] Hong Kong    IC +0.0315 [+0.0032,+0.0581] | top10 +0.82% [+0.14,+1.53] | names/date 156
+[09:26:22] India        IC +0.0374 [+0.0136,+0.0607] | top10 +1.10% [+0.54,+1.68] | names/date 185
+[09:26:22] Italy        IC +0.0599 [+0.0232,+0.0979] | top10 +0.14% [-0.26,+0.49] | names/date 40
+[09:26:25] Japan        IC +0.0431 [+0.0196,+0.0711] | top10 +0.63% [+0.09,+1.15] | names/date 503
+[09:26:26] Korea        IC +0.0675 [+0.0468,+0.0908] | top10 +1.05% [+0.27,+1.76] | names/date 193
+[09:26:26] Netherlands  IC +0.0355 [-0.0256,+0.0910] | top10 -0.26% [-0.70,+0.19] | names/date 30
+[09:26:26] Norway       NOT MEASURABLE — 0 usable IC cells, 19 names/date
+[09:26:26] Poland       NOT MEASURABLE — 0 usable IC cells, 10 names/date
+[09:26:27] Singapore    IC +0.0061 [-0.1062,+0.1080] | top10 +0.04% [-0.29,+0.34] | names/date 25
+[09:26:27] Spain        IC +0.0133 [-0.0668,+0.0949] | top10 -0.04% [-0.29,+0.26] | names/date 29
+[09:26:28] Sweden       IC +0.0208 [-0.0164,+0.0525] | top10 +0.06% [-0.39,+0.57] | names/date 42
+[09:26:29] Switzerland  IC +0.0643 [+0.0354,+0.0960] | top10 +0.18% [-0.18,+0.54] | names/date 52
+[09:26:30] Taiwan       IC +0.0281 [+0.0042,+0.0529] | top10 -0.34% [-1.08,+0.41] | names/date 203
+[09:26:32] UK           IC +0.0354 [+0.0071,+0.0648] | top10 +0.48% [-0.04,+0.99] | names/date 118
+[09:26:38] US           IC +0.0295 [+0.0070,+0.0546] | top10 +0.54% [-0.33,+1.37] | names/date 1658
+[09:26:38] pooled non-US IC +0.0472 [0.0303 0.0628] | lists mean +0.35%
+[09:26:40] placebo IC all +0.00054 vs real +0.04607
+[09:26:43] acceptance: Aust:-0.36 Cana:-0.27 Chin:+0.64 Denm:+nan Finl:+nan Fran:+0.83 Germ:+0.43 Hong:+0.69 Indi:+1.75 Ital:+1.53 Japa:+0.54 Kore:-0.83 Neth:+1.07 Norw:-1.02 Pola:+nan Sing:-0.14 Spai:-0.08 Swed:+0.70 Swit:+0.14 Taiw:-2.41 UK:+0.52 US:-1.02
+[09:26:43] wrote <project root>/swing-excess-ranker/validation/v3_global_part2.json

@@ -4,3 +4,4 @@ models/*.joblib
 state/*.log
 __pycache__/
 models/*.ubj
+validation/global_preds/

@@ -1,0 +1,11 @@
+[09:27:29] y21 within-(market,date) mean: max |mean| 2.740e-08
+[09:27:30] Korea: 14 rows checked, ranks verified
+[09:27:31] Hong Kong: 14 rows checked, ranks verified
+[09:27:33] Taiwan: 14 rows checked, ranks verified
+[09:27:33] wrote <project root>/swing-excess-ranker/validation/v3b_pit_nonus.json
+[09:27:33]   r_21d        n=42 max|d|=6.047536338371629e-08 max rel=1.9046343880596355e-05
+[09:27:33]   atr_pct14    n=42 max|d|=2.111039942159776e-08 max rel=8.568782569506469e-07
+[09:27:33]   log_dv20     n=42 max|d|=9.15561237491147e-07 max rel=4.769987068501377e-08
+[09:27:33]   r_o1_c21     n=42 max|d|=8.235806914225208e-08 max rel=5.659028301031898e-06
+[09:27:33]   entry_open   n=42 max|d|=0.0033073270024033263 max rel=5.0271827910164546e-08
+[09:27:33]   mae_21       n=42 max|d|=9.334834161212058e-08 max rel=6.198844634280364e-06
