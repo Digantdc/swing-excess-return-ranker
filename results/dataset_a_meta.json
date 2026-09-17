@@ -1,11 +1,11 @@
 {
- "built": "2026-09-10 09:42",
- "rows": 2549807,
- "matured21_rows": 2487394,
+ "built": "2026-09-17 09:42",
+ "rows": 2564361,
+ "matured21_rows": 2501989,
  "symbols": 3268,
- "cohorts": 1398,
+ "cohorts": 1403,
  "first_fdate": "2003-01-02",
- "last_fdate": "2026-09-09",
+ "last_fdate": "2026-09-16",
  "features": [
   "r_1d",
   "r_2d",
@@ -158,7 +158,7 @@
   "2023": 117432,
   "2024": 127130,
   "2025": 325448,
-  "2026": 503286
+  "2026": 517840
  },
  "r21_mean_by_year": {
   "2003": 0.03366784006357193,
@@ -184,13 +184,13 @@
   "2023": 0.008264446631073952,
   "2024": 0.01282788347452879,
   "2025": 0.020293358713388443,
-  "2026": 0.01921994425356388
+  "2026": 0.017253998667001724
  },
  "step_days": 5,
  "daily_from": "2025-09-01",
  "entry": "next open (O1); close-entry variants r_c0_*",
  "source_panel": "<project root>/swing-excess-ranker/data/panel.parquet",
  "smoke": false,
- "code_hash": "e3d7616",
+ "code_hash": "4cda415",
  "builder_md5": "b658d73ac9"
 }

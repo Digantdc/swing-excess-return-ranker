@@ -1,0 +1,142 @@
+{
+ "as_of": "2026-09-17 10:19",
+ "verdict": "GREEN",
+ "alerts": [],
+ "blocs": {
+  "Australia": {
+   "as_of": "2026-09-15",
+   "status": "SIGNAL-ONLY",
+   "validation": "NOT FIT",
+   "n_eligible": 138,
+   "panel_lag_days": 1,
+   "coverage_vs_wf": 1.3663366336633664,
+   "overlap_prev": null,
+   "seed_rho": 0.97443009571156,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "Canada": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
+   "n_eligible": 198,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.5,
+   "overlap_prev": null,
+   "seed_rho": 0.9576343172201844,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "China": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "NOT FIT",
+   "n_eligible": 3457,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.5460644007155635,
+   "overlap_prev": null,
+   "seed_rho": 0.9718974378097002,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "Hong Kong": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "NOT FIT",
+   "n_eligible": 258,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.6538461538461537,
+   "overlap_prev": null,
+   "seed_rho": 0.9504166482907456,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "India": {
+   "as_of": "2026-09-16",
+   "status": "LIST",
+   "validation": "FIT WITH CONDITIONS",
+   "n_eligible": 298,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.6108108108108108,
+   "overlap_prev": 0.8,
+   "seed_rho": 0.9728562879137392,
+   "n_picks": 10,
+   "n_challenger": 10
+  },
+  "Japan": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
+   "n_eligible": 645,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.2823061630218688,
+   "overlap_prev": null,
+   "seed_rho": 0.9692129731426844,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "Korea": {
+   "as_of": "2026-09-16",
+   "status": "LIST",
+   "validation": "FIT WITH CONDITIONS",
+   "n_eligible": 240,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.2435233160621761,
+   "overlap_prev": 0.6,
+   "seed_rho": 0.9667968453136134,
+   "n_picks": 10,
+   "n_challenger": 10
+  },
+  "Singapore": {
+   "as_of": "2026-09-16",
+   "status": "NOT FIT",
+   "validation": "NOT FIT",
+   "n_eligible": 29,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.16,
+   "overlap_prev": null,
+   "seed_rho": 0.945748987854251,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "Taiwan": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "NOT FIT",
+   "n_eligible": 315,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.5517241379310345,
+   "overlap_prev": null,
+   "seed_rho": 0.9717833875153165,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "UK": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
+   "n_eligible": 150,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": 1.271186440677966,
+   "overlap_prev": null,
+   "seed_rho": 0.9554167083578848,
+   "n_picks": 0,
+   "n_challenger": 0
+  },
+  "Europe": {
+   "as_of": "2026-09-16",
+   "status": "SIGNAL-ONLY",
+   "validation": "NOT FIT",
+   "n_eligible": 362,
+   "panel_lag_days": 0,
+   "coverage_vs_wf": null,
+   "overlap_prev": null,
+   "seed_rho": 0.9723424149284312,
+   "n_picks": 0,
+   "n_challenger": 0
+  }
+ },
+ "outcomes": {},
+ "champion": "G_pooled",
+ "ts": "2026-09-17 10:22"
+}

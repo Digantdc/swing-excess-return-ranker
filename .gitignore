@@ -3,3 +3,4 @@ validation/wf_preds/
 models/*.joblib
 state/*.log
 __pycache__/
+models/*.ubj

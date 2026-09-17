@@ -1,139 +1,139 @@
 {
  "markets": {
   "US": {
-   "rows": 2561451,
+   "rows": 2564361,
    "symbols": 3268,
    "first": "2003-01-02"
   },
   "Australia": {
-   "rows": 109804,
-   "symbols": 266,
+   "rows": 110130,
+   "symbols": 268,
    "first": "2016-09-02",
    "names_per_date_usd5m_median": 106.0
   },
   "Canada": {
-   "rows": 147778,
-   "symbols": 352,
+   "rows": 148045,
+   "symbols": 353,
    "first": "2016-09-07",
    "names_per_date_usd5m_median": 143.0
   },
   "China": {
-   "rows": 2077545,
-   "symbols": 4861,
+   "rows": 2081761,
+   "symbols": 4862,
    "first": "2016-07-01",
-   "names_per_date_usd5m_median": 2509.0
+   "names_per_date_usd5m_median": 2513.0
   },
   "Denmark": {
-   "rows": 19532,
+   "rows": 19564,
    "symbols": 38,
    "first": "2016-10-07",
    "names_per_date_usd5m_median": 22.0
   },
   "Finland": {
-   "rows": 14470,
+   "rows": 14492,
    "symbols": 35,
    "first": "2016-10-21",
    "names_per_date_usd5m_median": 16.0
   },
   "France": {
-   "rows": 70219,
+   "rows": 70312,
    "symbols": 139,
    "first": "2016-12-16",
    "names_per_date_usd5m_median": 79.0
   },
   "Germany": {
-   "rows": 72516,
+   "rows": 72618,
    "symbols": 168,
    "first": "2016-11-28",
    "names_per_date_usd5m_median": 79.0
   },
   "Hong Kong": {
-   "rows": 162338,
-   "symbols": 598,
+   "rows": 162662,
+   "symbols": 599,
    "first": "2016-07-04",
    "names_per_date_usd5m_median": 170.0
   },
   "India": {
-   "rows": 238695,
-   "symbols": 900,
+   "rows": 239204,
+   "symbols": 901,
    "first": "2016-07-25",
    "names_per_date_usd5m_median": 229.0
   },
   "Italy": {
-   "rows": 41363,
+   "rows": 41424,
    "symbols": 102,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 42.0
   },
   "Japan": {
-   "rows": 577996,
+   "rows": 578991,
    "symbols": 1351,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 536.0
   },
   "Korea": {
-   "rows": 215588,
+   "rows": 215943,
    "symbols": 545,
    "first": "2016-07-01",
-   "names_per_date_usd5m_median": 212.0
+   "names_per_date_usd5m_median": 212.5
   },
   "Netherlands": {
-   "rows": 27941,
+   "rows": 27984,
    "symbols": 55,
    "first": "2016-12-23",
    "names_per_date_usd5m_median": 32.0
   },
   "Norway": {
-   "rows": 24006,
-   "symbols": 74,
+   "rows": 24053,
+   "symbols": 75,
    "first": "2016-09-30",
    "names_per_date_usd5m_median": 19.0
   },
   "Poland": {
-   "rows": 15795,
+   "rows": 15825,
    "symbols": 43,
    "first": "2016-10-03",
    "names_per_date_usd5m_median": 12.0
   },
   "Singapore": {
-   "rows": 24123,
+   "rows": 24162,
    "symbols": 69,
    "first": "2016-10-05",
    "names_per_date_usd5m_median": 26.0
   },
   "Spain": {
-   "rows": 28397,
+   "rows": 28438,
    "symbols": 69,
    "first": "2016-12-23",
    "names_per_date_usd5m_median": 31.0
   },
   "Sweden": {
-   "rows": 52952,
+   "rows": 53039,
    "symbols": 154,
    "first": "2016-10-21",
    "names_per_date_usd5m_median": 42.0
   },
   "Switzerland": {
-   "rows": 56758,
+   "rows": 56852,
    "symbols": 124,
    "first": "2016-10-24",
    "names_per_date_usd5m_median": 57.0
   },
   "Taiwan": {
-   "rows": 217234,
+   "rows": 217658,
    "symbols": 679,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 224.0
   },
   "UK": {
-   "rows": 132927,
+   "rows": 133148,
    "symbols": 305,
    "first": "2016-11-14",
    "names_per_date_usd5m_median": 127.0
   }
  },
- "built": "2026-09-17 05:24",
- "rows": 6889428,
+ "built": "2026-09-17 10:19",
+ "rows": 6900666,
  "features": [
   "f_r_1d",
   "f_r_2d",
@@ -264,13 +264,13 @@
   "2016": 156234,
   "2017": 302429,
   "2018": 295029,
-  "2019": 298600,
-  "2020": 341762,
-  "2021": 394886,
-  "2022": 401086,
-  "2023": 415281,
-  "2024": 439686,
-  "2025": 1174131,
-  "2026": 1888995
+  "2019": 298636,
+  "2020": 341806,
+  "2021": 394933,
+  "2022": 401106,
+  "2023": 415324,
+  "2024": 439722,
+  "2025": 1174245,
+  "2026": 1899893
  }
 }

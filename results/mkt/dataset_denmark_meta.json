@@ -2,13 +2,13 @@
  "market": "Denmark",
  "ccy": "DKK",
  "minor_unit": 1.0,
- "built": "2026-09-17 05:16",
- "rows": 19532,
- "matured21_rows": 18880,
+ "built": "2026-09-17 10:16",
+ "rows": 19564,
+ "matured21_rows": 18909,
  "symbols": 38,
- "cohorts": 705,
+ "cohorts": 706,
  "first_fdate": "2016-10-07",
- "last_fdate": "2026-09-15",
+ "last_fdate": "2026-09-16",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 1391,
   "2024": 1463,
   "2025": 3387,
-  "2026": 5331
+  "2026": 5363
  },
  "eligible_names_per_date_usd5m": {
   "median": 22.0,
@@ -156,7 +156,7 @@
   "2023": 0.008098999038338661,
   "2024": -1.833948954299558e-05,
   "2025": 0.018377436324954033,
-  "2026": 0.006880137138068676
+  "2026": 0.006875664461404085
  },
  "index": "OMXCOP:OMXC25",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2020-02-25",
- "code_hash": "e1bdae3",
- "builder_md5": "d1816f5a35",
+ "code_hash": "83edd05",
+ "builder_md5": "1fffc93214",
  "secs": 1
 }

@@ -1,27 +1,27 @@
 {
- "as_of": "2026-09-09",
- "scored": 2915,
- "eligible": 2240,
+ "as_of": "2026-09-16",
+ "scored": 2910,
+ "eligible": 2250,
  "picks": [
-  "NAVN",
+  "EPD",
   "ROST",
-  "FLS",
-  "PUMP",
+  "INTC",
+  "DAL",
+  "CGAU",
+  "LION",
+  "CBL",
   "ENLT",
   "BFLY",
-  "IRDM",
-  "CHEF",
-  "AAMI",
-  "COMP"
+  "AAMI"
  ],
  "bench_mom121_picks": [
   "SNDK",
-  "NUAI",
-  "PRAX",
   "GSAT",
-  "NESR",
+  "PRAX",
+  "NUAI",
   "VSTS",
-  "ATI",
+  "ACA",
+  "NESR",
   "ENLT",
   "SAFT",
   "LXP"
@@ -29,19 +29,19 @@
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1946219,
- "train_through": "2026-08-10",
+ "train_rows": 1949136,
+ "train_through": "2026-08-17",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.866167879604515,
+ "seed_rank_rho": 0.8975629664248427,
  "regime": {
-  "ew_r_63d": 0.06006443500518799,
-  "breadth_200": 0.5581616759300232,
-  "vix": 16.459999084472656
+  "ew_r_63d": 0.01680910587310791,
+  "breadth_200": 0.49207356572151184,
+  "vix": 17.709999084472656
  },
- "ts": "2026-09-10 09:50",
+ "ts": "2026-09-17 09:50",
  "quick": false
 }
