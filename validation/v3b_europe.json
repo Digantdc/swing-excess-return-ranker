@@ -1,0 +1,160 @@
+{
+ "meta": {
+  "ts": "2026-09-17 09:33",
+  "champion": "G_pooled",
+  "reference_grid": "France",
+  "window_days": 7,
+  "note": "each market contributes its latest formation date within 7 days of the reference date, mirroring code/score_global.py's per-market as-of scoring"
+ },
+ "S1g_markets": [
+  "France",
+  "Germany",
+  "Italy",
+  "Switzerland"
+ ],
+ "markets_with_no_measured_IC": [
+  "Denmark",
+  "Norway",
+  "Poland",
+  "Finland"
+ ],
+ "NOT_FIT_markets": [
+  "Netherlands",
+  "Spain",
+  "Sweden"
+ ],
+ "variants": {
+  "as_published": {
+   "tag": "as published (score_global.py)",
+   "dates": 340,
+   "median_pool": 408.0,
+   "mean_markets_present": 10.826470588235294,
+   "mean_sectors_present": 11.0,
+   "mean_names_in_list": 9.847058823529412,
+   "share_dates_short_of_10": 0.12941176470588237,
+   "list_length_counts": {
+    "8": 8,
+    "9": 36,
+    "10": 296
+   },
+   "excess_mean_pct": 0.25934550166130066,
+   "excess_ci_pct": [
+    -0.3632627689512446,
+    0.8724273485131557
+   ],
+   "excess_median_pct": 0.28041210770606995,
+   "S2g_on_the_bloc_list": false,
+   "excess_by_year_pct": {
+    "2019": 1.063,
+    "2020": 1.684,
+    "2021": -0.537,
+    "2022": -0.739,
+    "2023": -0.363,
+    "2024": 0.669,
+    "2025": -0.066
+   },
+   "years_positive": 3,
+   "n_years": 7,
+   "share_of_list_from_markets_with_no_measured_IC": 0.1633811230585424,
+   "share_of_list_from_NOT_FIT_markets": 0.26463560334528075,
+   "country_frequency": {
+    "France": 297,
+    "Switzerland": 287,
+    "Germany": 271,
+    "Spain": 248,
+    "Italy": 208,
+    "Netherlands": 203,
+    "Norway": 195,
+    "Sweden": 158,
+    "Finland": 120,
+    "Denmark": 91,
+    "Poland": 58
+   }
+  },
+  "sector_backfill_fix": {
+   "tag": "one per sector but keep filling to 10",
+   "dates": 340,
+   "median_pool": 408.0,
+   "mean_markets_present": 10.826470588235294,
+   "mean_sectors_present": 11.0,
+   "mean_names_in_list": 10.0,
+   "share_dates_short_of_10": 0.0,
+   "list_length_counts": {
+    "10": 340
+   },
+   "excess_mean_pct": 0.3130873441696167,
+   "excess_ci_pct": [
+    -0.2841845992952585,
+    0.9231418441049754
+   ],
+   "excess_median_pct": 0.2546731233596802,
+   "S2g_on_the_bloc_list": false,
+   "excess_by_year_pct": {
+    "2019": 1.271,
+    "2020": 1.835,
+    "2021": -0.461,
+    "2022": -0.657,
+    "2023": -0.306,
+    "2024": 0.528,
+    "2025": -0.178
+   },
+   "years_positive": 3,
+   "n_years": 7,
+   "share_of_list_from_markets_with_no_measured_IC": 0.16,
+   "share_of_list_from_NOT_FIT_markets": 0.2641176470588235,
+   "country_frequency": {
+    "France": 297,
+    "Switzerland": 290,
+    "Germany": 275,
+    "Spain": 249,
+    "Italy": 207,
+    "Netherlands": 204,
+    "Norway": 182,
+    "Sweden": 164,
+    "Finland": 121,
+    "Denmark": 101,
+    "Poland": 56
+   }
+  },
+  "S1g_markets_only": {
+   "tag": "bloc restricted to the S1g markets",
+   "dates": 342,
+   "median_pool": 245.0,
+   "mean_markets_present": 3.9590643274853803,
+   "mean_sectors_present": 11.0,
+   "mean_names_in_list": 9.947368421052632,
+   "share_dates_short_of_10": 0.03508771929824561,
+   "list_length_counts": {
+    "6": 2,
+    "9": 10,
+    "10": 330
+   },
+   "excess_mean_pct": 0.7247859239578247,
+   "excess_ci_pct": [
+    0.2056398056447506,
+    1.2464360846206546
+   ],
+   "excess_median_pct": 0.6642101407051086,
+   "S2g_on_the_bloc_list": false,
+   "excess_by_year_pct": {
+    "2019": 1.286,
+    "2020": 1.753,
+    "2021": -0.318,
+    "2022": 0.152,
+    "2023": 0.38,
+    "2024": 0.837,
+    "2025": 1.099
+   },
+   "years_positive": 6,
+   "n_years": 7,
+   "share_of_list_from_markets_with_no_measured_IC": 0.0,
+   "share_of_list_from_NOT_FIT_markets": 0.0,
+   "country_frequency": {
+    "France": 342,
+    "Italy": 339,
+    "Germany": 339,
+    "Switzerland": 334
+   }
+  }
+ }
+}

@@ -1,0 +1,611 @@
+{
+ "meta": {
+  "ts": "2026-09-17 09:28",
+  "source": "gates re-derived from validation/v3_global_part2.json (Lane V3b's own numbers); code/wf_global.py and code/score_global.py read, never imported"
+ },
+ "gates": {
+  "Australia": {
+   "ic_mean": 0.024529292046614533,
+   "ic_ci": [
+    0.0022941774152225084,
+    0.05160786064219891
+   ],
+   "ic_years_pos": 5,
+   "n_years": 7,
+   "excess_pct": 0.0745556652545929,
+   "excess_ci_pct": [
+    -0.35344134201295674,
+    0.4538841056637465
+   ],
+   "accept_excess_pct": -0.36020970344543457,
+   "names_per_date_median": 101.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": false,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Canada": {
+   "ic_mean": 0.050989263966460835,
+   "ic_ci": [
+    0.023696089207127406,
+    0.07927326367253063
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 0.6480846405029297,
+   "excess_ci_pct": [
+    0.18586541962577033,
+    1.103529657702893
+   ],
+   "accept_excess_pct": -0.26819702982902527,
+   "names_per_date_median": 132.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": false,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "China": {
+   "ic_mean": 0.09411559151378722,
+   "ic_ci": [
+    0.06753893034196921,
+    0.11457819377818618
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 0.21113437414169312,
+   "excess_ci_pct": [
+    -0.7679978024680167,
+    1.0770187317393718
+   ],
+   "accept_excess_pct": 0.6392938494682312,
+   "names_per_date_median": 2236.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "France": {
+   "ic_mean": 0.07693382441902899,
+   "ic_ci": [
+    0.05066692215521083,
+    0.10427883044600979
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 0.6525406241416931,
+   "excess_ci_pct": [
+    0.2653651457512751,
+    1.088643129914999
+   ],
+   "accept_excess_pct": 0.8332942724227905,
+   "names_per_date_median": 77.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Germany": {
+   "ic_mean": 0.04165727745756564,
+   "ic_ci": [
+    0.013595964686924804,
+    0.07105848776372237
+   ],
+   "ic_years_pos": 5,
+   "n_years": 7,
+   "excess_pct": 0.5826634764671326,
+   "excess_ci_pct": [
+    0.06971281196456403,
+    1.1145208822563286
+   ],
+   "accept_excess_pct": 0.4349173903465271,
+   "names_per_date_median": 78.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Hong Kong": {
+   "ic_mean": 0.031455348203403954,
+   "ic_ci": [
+    0.0032121060123010007,
+    0.05814866009976132
+   ],
+   "ic_years_pos": 6,
+   "n_years": 7,
+   "excess_pct": 0.8247436881065369,
+   "excess_ci_pct": [
+    0.13919373392127454,
+    1.528072021901607
+   ],
+   "accept_excess_pct": 0.694387674331665,
+   "names_per_date_median": 156.0,
+   "S1g_code": true,
+   "S2g_code": true,
+   "S5g_code": true,
+   "status_code": "COVERED",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "COVERED",
+   "developer_status": "COVERED",
+   "matches_developer": true
+  },
+  "India": {
+   "ic_mean": 0.03740984479470436,
+   "ic_ci": [
+    0.013561606742468882,
+    0.06065396273210228
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 1.0950409173965454,
+   "excess_ci_pct": [
+    0.5405701114796103,
+    1.6829196922481058
+   ],
+   "accept_excess_pct": 1.7535206079483032,
+   "names_per_date_median": 185.0,
+   "S1g_code": true,
+   "S2g_code": true,
+   "S5g_code": true,
+   "status_code": "COVERED",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "COVERED",
+   "developer_status": "COVERED",
+   "matches_developer": true
+  },
+  "Italy": {
+   "ic_mean": 0.05988520534185782,
+   "ic_ci": [
+    0.023182382745568823,
+    0.09792679194457125
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 0.13770760595798492,
+   "excess_ci_pct": [
+    -0.2622681262437254,
+    0.4889691702555861
+   ],
+   "accept_excess_pct": 1.5277553796768188,
+   "names_per_date_median": 40.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Japan": {
+   "ic_mean": 0.043148664209283864,
+   "ic_ci": [
+    0.019634573244252357,
+    0.07105351173645683
+   ],
+   "ic_years_pos": 6,
+   "n_years": 7,
+   "excess_pct": 0.6289136409759521,
+   "excess_ci_pct": [
+    0.09344524296466264,
+    1.1478332243859768
+   ],
+   "accept_excess_pct": 0.5423583388328552,
+   "names_per_date_median": 503.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Korea": {
+   "ic_mean": 0.06750306436420375,
+   "ic_ci": [
+    0.04677028703572931,
+    0.09084890135280574
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 1.0493053197860718,
+   "excess_ci_pct": [
+    0.26587973290588707,
+    1.7560534365475173
+   ],
+   "accept_excess_pct": -0.8283963203430176,
+   "names_per_date_median": 193.0,
+   "S1g_code": true,
+   "S2g_code": true,
+   "S5g_code": false,
+   "status_code": "COVERED",
+   "S1g_spec": true,
+   "S5g_spec": false,
+   "status_spec": "COVERED",
+   "developer_status": "COVERED",
+   "matches_developer": true
+  },
+  "Netherlands": {
+   "ic_mean": 0.03550667707561882,
+   "ic_ci": [
+    -0.025576321736047306,
+    0.09095651333051862
+   ],
+   "ic_years_pos": 5,
+   "n_years": 7,
+   "excess_pct": -0.26270756125450134,
+   "excess_ci_pct": [
+    -0.6955779565032572,
+    0.19302036846056567
+   ],
+   "accept_excess_pct": 1.066198468208313,
+   "names_per_date_median": 30.0,
+   "S1g_code": false,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "NOT FIT",
+   "S1g_spec": false,
+   "S5g_spec": false,
+   "status_spec": "NOT FIT",
+   "developer_status": "NOT FIT",
+   "matches_developer": true
+  },
+  "Singapore": {
+   "ic_mean": 0.006077051025268279,
+   "ic_ci": [
+    -0.10619312661852284,
+    0.10797155993720936
+   ],
+   "ic_years_pos": 1,
+   "n_years": 3,
+   "excess_pct": 0.04068386182188988,
+   "excess_ci_pct": [
+    -0.2871760487323627,
+    0.3359691589139401
+   ],
+   "accept_excess_pct": -0.13950277864933014,
+   "names_per_date_median": 25.0,
+   "S1g_code": false,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "NOT FIT",
+   "S1g_spec": false,
+   "S5g_spec": false,
+   "status_spec": "NOT FIT",
+   "developer_status": "NOT FIT",
+   "matches_developer": true
+  },
+  "Spain": {
+   "ic_mean": 0.013286223383481134,
+   "ic_ci": [
+    -0.06682923955049808,
+    0.09488866650389406
+   ],
+   "ic_years_pos": 3,
+   "n_years": 6,
+   "excess_pct": -0.04460539668798447,
+   "excess_ci_pct": [
+    -0.29156398319173604,
+    0.26465039816685015
+   ],
+   "accept_excess_pct": -0.08467146754264832,
+   "names_per_date_median": 29.0,
+   "S1g_code": false,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "NOT FIT",
+   "S1g_spec": false,
+   "S5g_spec": true,
+   "status_spec": "NOT FIT",
+   "developer_status": "NOT FIT",
+   "matches_developer": true
+  },
+  "Sweden": {
+   "ic_mean": 0.020806187454725514,
+   "ic_ci": [
+    -0.01642934752983873,
+    0.052516656427436866
+   ],
+   "ic_years_pos": 5,
+   "n_years": 7,
+   "excess_pct": 0.06076830253005028,
+   "excess_ci_pct": [
+    -0.39139536558650434,
+    0.5690914392471311
+   ],
+   "accept_excess_pct": 0.7031940221786499,
+   "names_per_date_median": 42.0,
+   "S1g_code": false,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "NOT FIT",
+   "S1g_spec": false,
+   "S5g_spec": true,
+   "status_spec": "NOT FIT",
+   "developer_status": "NOT FIT",
+   "matches_developer": true
+  },
+  "Switzerland": {
+   "ic_mean": 0.06425118443257467,
+   "ic_ci": [
+    0.035409821467900324,
+    0.0959663498097378
+   ],
+   "ic_years_pos": 7,
+   "n_years": 7,
+   "excess_pct": 0.17852184176445007,
+   "excess_ci_pct": [
+    -0.1803678282885812,
+    0.5373412091284989
+   ],
+   "accept_excess_pct": 0.13633489608764648,
+   "names_per_date_median": 52.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "Taiwan": {
+   "ic_mean": 0.028079601114743825,
+   "ic_ci": [
+    0.004197667203440585,
+    0.05287291312589046
+   ],
+   "ic_years_pos": 6,
+   "n_years": 7,
+   "excess_pct": -0.3353773057460785,
+   "excess_ci_pct": [
+    -1.080325790680945,
+    0.40832716855220463
+   ],
+   "accept_excess_pct": -2.410954713821411,
+   "names_per_date_median": 203.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "UK": {
+   "ic_mean": 0.03542799934795639,
+   "ic_ci": [
+    0.007089513412369901,
+    0.06479484513312904
+   ],
+   "ic_years_pos": 6,
+   "n_years": 7,
+   "excess_pct": 0.4796063005924225,
+   "excess_ci_pct": [
+    -0.03768419483094475,
+    0.9852819191291927
+   ],
+   "accept_excess_pct": 0.5159875154495239,
+   "names_per_date_median": 118.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": true,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": true,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  },
+  "US": {
+   "ic_mean": 0.02952314784390632,
+   "ic_ci": [
+    0.006955735374637999,
+    0.05458389549039438
+   ],
+   "ic_years_pos": 6,
+   "n_years": 7,
+   "excess_pct": 0.5365622639656067,
+   "excess_ci_pct": [
+    -0.3265074611408636,
+    1.3714137603528793
+   ],
+   "accept_excess_pct": -1.0164779424667358,
+   "names_per_date_median": 1658.0,
+   "S1g_code": true,
+   "S2g_code": false,
+   "S5g_code": false,
+   "status_code": "SIGNAL-ONLY",
+   "S1g_spec": true,
+   "S5g_spec": false,
+   "status_spec": "SIGNAL-ONLY",
+   "developer_status": "SIGNAL-ONLY",
+   "matches_developer": true
+  }
+ },
+ "gate_logic_deviations": [
+  {
+   "market": "Netherlands",
+   "S1g_code": false,
+   "S1g_spec": false,
+   "S5g_code": true,
+   "S5g_spec": false,
+   "status_code": "NOT FIT",
+   "status_spec": "NOT FIT",
+   "why": "S5g: wf_global tests acceptance excess > 0; SPEC \u00a74.2 says 'acceptance same sign' as the OOS estimate. "
+  },
+  {
+   "market": "Spain",
+   "S1g_code": false,
+   "S1g_spec": false,
+   "S5g_code": false,
+   "S5g_spec": true,
+   "status_code": "NOT FIT",
+   "status_spec": "NOT FIT",
+   "why": "S5g: wf_global tests acceptance excess > 0; SPEC \u00a74.2 says 'acceptance same sign' as the OOS estimate. "
+  },
+  {
+   "market": "Taiwan",
+   "S1g_code": true,
+   "S1g_spec": true,
+   "S5g_code": false,
+   "S5g_spec": true,
+   "status_code": "SIGNAL-ONLY",
+   "status_spec": "SIGNAL-ONLY",
+   "why": "S5g: wf_global tests acceptance excess > 0; SPEC \u00a74.2 says 'acceptance same sign' as the OOS estimate. "
+  }
+ ],
+ "no_status": [
+  {
+   "market": "Denmark",
+   "reason": "only 0 (market, date) cells reach the > 30 eligible-name floor that the IC estimator requires; median eligible names/date = 21",
+   "names_per_date_median": 21.0,
+   "in_developer_champion_json": false,
+   "in_developer_report_section3": false,
+   "still_feeds_the_Europe_bloc": true
+  },
+  {
+   "market": "Finland",
+   "reason": "only 0 (market, date) cells reach the > 30 eligible-name floor that the IC estimator requires; median eligible names/date = 15",
+   "names_per_date_median": 15.0,
+   "in_developer_champion_json": false,
+   "in_developer_report_section3": false,
+   "still_feeds_the_Europe_bloc": true
+  },
+  {
+   "market": "Norway",
+   "reason": "only 0 (market, date) cells reach the > 30 eligible-name floor that the IC estimator requires; median eligible names/date = 19",
+   "names_per_date_median": 19.0,
+   "in_developer_champion_json": false,
+   "in_developer_report_section3": false,
+   "still_feeds_the_Europe_bloc": true
+  },
+  {
+   "market": "Poland",
+   "reason": "only 0 (market, date) cells reach the > 30 eligible-name floor that the IC estimator requires; median eligible names/date = 10",
+   "names_per_date_median": 10.0,
+   "in_developer_champion_json": false,
+   "in_developer_report_section3": false,
+   "still_feeds_the_Europe_bloc": true
+  }
+ ],
+ "europe_bloc": {
+  "markets": [
+   "Germany",
+   "France",
+   "Switzerland",
+   "Netherlands",
+   "Italy",
+   "Spain",
+   "Sweden",
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "S1g_markets": [
+   "France",
+   "Germany",
+   "Italy",
+   "Switzerland"
+  ],
+  "markets_with_no_measured_IC": [
+   "Denmark",
+   "Norway",
+   "Poland",
+   "Finland"
+  ],
+  "dates": 1605,
+  "median_eligible_names": 72.0,
+  "median_share_from_S1g_markets": 0.5633802816901409,
+  "median_share_from_unmeasured_markets": 0.14035087719298245,
+  "share_of_dates_publishing_a_list": 0.470404984423676,
+  "publish_rule_source": "code/score_global.py (>= 60 eligible AND S1g markets hold > half the eligible names) \u2014 NOT the SPEC \u00a74.2 per-market rule S1g AND S2g AND >= 60 names",
+  "n_markets_in_bloc_passing_S2g": 0,
+  "backtest": {
+   "dates": 755,
+   "mean_names_in_list": 6.709933774834437,
+   "share_dates_fewer_than_10_names": 0.9086092715231788,
+   "excess_mean_pct": 0.5693576335906982,
+   "excess_ci_pct": [
+    0.20081307040527466,
+    1.0665787570178509
+   ],
+   "excess_median_pct": 0.26684466004371643,
+   "S2g_on_the_bloc_list": false,
+   "excess_by_year_pct": {
+    "2019": 1.099,
+    "2020": 0.683,
+    "2021": 0.009,
+    "2022": 0.971,
+    "2023": -0.066,
+    "2024": 0.686,
+    "2025": 0.671
+   },
+   "years_positive": 6,
+   "n_years": 7,
+   "mean_names_from_unmeasured_markets": 1.0728476821192052,
+   "share_of_list_from_unmeasured_markets": 0.15988945913936045,
+   "mean_names_from_NOT_FIT_markets": 1.4211920529801325,
+   "share_of_list_from_NOT_FIT_markets": 0.2118041847611528,
+   "mean_countries_per_list": 2.7880794701986753,
+   "country_frequency": {
+    "Germany": 335,
+    "France": 297,
+    "Switzerland": 266,
+    "Netherlands": 257,
+    "Italy": 252,
+    "Spain": 175,
+    "Finland": 123,
+    "Norway": 121,
+    "Denmark": 117,
+    "Poland": 90,
+    "Sweden": 72
+   },
+   "median_list_atr_pct": 2.160912036895752
+  },
+  "backtest_S1g_markets_only": {
+   "dates": 684,
+   "mean_names_in_list": 4.656432748538012,
+   "excess_mean_pct": 0.8157046437263489,
+   "excess_ci_pct": [
+    0.2783499914221466,
+    1.446331152692437
+   ],
+   "S2g_on_the_bloc_list": true
+  }
+ },
+ "gates_match_developer": true
+}

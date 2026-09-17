@@ -27,19 +27,15 @@ FIT / FIT WITH CONDITIONS / NOT FIT, reliance and limitations, as-performed reco
 below. Commit with "M-022 v2 Lane V3:". Rules: memory <= 5 GB; never modify results/, data/, code/ (write only under docs/, validation/, state/);
 report negative results plainly; a metric you cannot compute is "Not measurable" with the reason, never Pass.
 ## Progress
-- 06:44 V3-1 PASS EXACT: own code reproduces all 10 configs (max |dIC| 7e-18, |dExcess| 0.0000pp); paired CIs, turnover,
-  S3h bit-identical; derived preds rebuilt from members, max diff 0.0; decisions stable across 5 bootstrap seeds
-- 06:45 V3-2 CONFIRMED+: rank-transforming xgb_A's OWN preds (IC identical) costs -1.17pp [-2.16,-0.26] — BIGGER than
-  ens_5's -0.99pp, so the score scale is the whole effect; post-hoc re-scale of ens_5 = +1.08% [+0.34,+1.81]
-- 06:47 V3-3 S3h FAIL replicated and UNDERSTATED: ex-2020 +0.11%, 2021-25 -0.16%; robust to 5 seeds
-- 06:49 V3-4 governance PASS: SPEC §4.1 committed 05:09 vs first retrain 05:51; §4.1/§4.2 untouched; 9 pred files, 0 post-hoc
-- 06:52 V3-6 HIGH: V-S1(b) UNDERPOWERED (ref view 98.9% survivor rows; only 1.13% of pond rows can move). Estimate
-  +0.10pp [-0.14,+0.32]; panel's own dying cohort scales to ~1-2.6pp. V-S1(a) NOT built -> haircut = Not measurable
-- 06:59 V3-7 PASS: 42 rows x 7 markets re-derived from the raw panel (max rel diff 4e-05); y21 mean 2.7e-08 on 14,872 cells
-- 07:05 V3-8/9/10: HIGH DK/FI/NO/PL have 0% IC-usable dates, 9 of 11 EU markets can never reach COVERED;
-  MED XETR:DAX is TOTAL-RETURN vs price-only bars; FX carry-back flips 11.2%/7.1% of pre-2020 rows
-- 07:10 added anchors: benchmark ladder (China reversal IC +0.082 = 7x the US; benchmark list economics NEGATIVE outside
-  the US) -> F-V3-12 HIGH gates never require beating a benchmark; universe vs index (Korea 2.05x, HK 4.22x) -> F-V3-13
-- 07:30 committed b33f888 + 6853851: docs/VAL_M-022_v2.md (Part 1 complete, §3.7 pending), validation/v2_observations.json,
-  14 findings (4 High). U1 FIT WITH CONDITIONS unchanged; U2 NOT FIT beyond SHADOW
-- WAITING on state/GLOBAL_WF_DONE (job gated 08:00 SGT, ~5h). v3_global_repl.py written + smoke-tested (placebo -0.002 vs +0.053)
+- Part 1 (V3, 06:44-07:30) DONE: V3-1 replication EXACT (|dIC| 7e-18); V3-2 rank-scale mechanism is the WHOLE effect;
+  V3-3 S3h FAIL understated; V3-4 governance PASS; V3-6 V-S1(b) UNDERPOWERED (High); V3-7 PIT PASS; V3-8/9/10 High:
+  DK/FI/NO/PL have 0% IC-usable dates, F-V3-12 gates never require beating a benchmark. Commits b33f888, 6853851.
+- Part 2 (V3b, after GLOBAL_WF_DONE 09:13) DONE. V3-5 EXACT on all 18 markets: max |dIC| 0.0, |dExcess| 0.00pp, |dCI| 5.7e-07pp, |drows| 0. Champion G_pooled and the
+  empty override set re-derived from the SPEC rule; China's override fails the paired CI at 5/5 seeds.
+- V3-5b S2g: rule-bound in 8 markets (raw-score top-10 passes S2g in 8 vs 3) -> F-V3-15 High; GENUINE in China
+  (top-side capture 0.23, D10 +0.67 of a +2.93pp spread; low-vol sort = 86% of its IC) -> F-V3-17 Med.
+- V3-9b Europe bloc F-V3-14 High: published list +0.26% CI [-0.36,+0.87], 0/11 markets pass S2g, 43% of names from
+  NOT FIT or unrated markets, positive 3/7 years; LIVE list published 09:21 (5/10 names NOT FIT/unrated). V3-7b PIT PASS KR/HK/TW; placebo +0.0005 vs +0.0461. Gates match
+  the developer exactly; S5g + S1g year leg deviate from SPEC wording (F-V3-16 Med). Haircut still Not measurable.
+- Ratings: U1 FIT WITH CONDITIONS (unchanged); U2 NOT FIT as a bloc system — India/Korea + 6 ranking-only markets
+  FIT WITH CONDITIONS, Hong Kong + Germany NOT FIT (free momentum wins), Europe NOT FIT. Report + 18 findings (5 High).

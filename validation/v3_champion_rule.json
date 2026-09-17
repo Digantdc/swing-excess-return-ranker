@@ -1,0 +1,357 @@
+{
+ "meta": {
+  "ts": "2026-09-17 09:23",
+  "rule": "SPEC \u00a74.2 champion rule, re-applied by Lane V3b from the saved walk-forward JSON and the saved prediction files; code/pick_champion_global.py read, not imported"
+ },
+ "ladder": [
+  {
+   "config": "G_ridge_pooled",
+   "ic_nonus": 0.022851902484269698,
+   "ci": [
+    0.011025877280583667,
+    0.03359105670661927
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.01809791086570305
+  },
+  {
+   "config": "G_transfer_US",
+   "ic_nonus": 0.02392254911087625,
+   "ci": [
+    0.008905354854718505,
+    0.04024629012527833
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.11508048240862348
+  },
+  {
+   "config": "G_pooled",
+   "ic_nonus": 0.047197843712308694,
+   "ci": [
+    0.030276373010949594,
+    0.06278288684555022
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.35421058798537536
+  },
+  {
+   "config": "G_pooled_exUS",
+   "ic_nonus": 0.03947316551859738,
+   "ci": [
+    0.019859642559650333,
+    0.05920936383911545
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.19481266804916017
+  },
+  {
+   "config": "G_pooled_hl4",
+   "ic_nonus": 0.04510973065774968,
+   "ci": [
+    0.02850584255246878,
+    0.06049457994010737
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.2517040479818688
+  },
+  {
+   "config": "G_pooled_mkcat",
+   "ic_nonus": 0.047116027885171656,
+   "ci": [
+    0.030508669478851978,
+    0.06354667648205183
+   ],
+   "ci_above_zero": true,
+   "lists_excess_nonus_mean_pct": 0.3172714293331784
+  }
+ ],
+ "champion": "G_pooled",
+ "ties": [
+  "G_pooled",
+  "G_pooled_hl4",
+  "G_pooled_mkcat"
+ ],
+ "override_test": {
+  "Canada": {
+   "challenger": "G_pm_Canada",
+   "cells_paired": 334,
+   "ic_champion": 0.050989263966460835,
+   "ic_challenger": 0.01646320922748739,
+   "ic_diff_mean": -0.03452605473897343,
+   "ic_diff_ci": [
+    -0.06455386941901249,
+    -0.003967720323548478
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.06455386941901249,
+     -0.003967720323548478
+    ],
+    "101": [
+     -0.06524445681616782,
+     -0.006183492716429544
+    ],
+    "202": [
+     -0.06738188773304091,
+     -0.0025010789879597677
+    ],
+    "303": [
+     -0.06553882758690616,
+     -0.002844820155218601
+    ],
+    "404": [
+     -0.06462527190481497,
+     -0.004409105036494326
+    ]
+   },
+   "share_dates_challenger_better": 0.41317365269461076,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 44310
+  },
+  "China": {
+   "challenger": "G_pm_China",
+   "cells_paired": 323,
+   "ic_champion": 0.09411559151378722,
+   "ic_challenger": 0.10454745638027113,
+   "ic_diff_mean": 0.010431864866483904,
+   "ic_diff_ci": [
+    -0.003180741762445284,
+    0.025327163044080968
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.003180741762445284,
+     0.025327163044080968
+    ],
+    "101": [
+     -0.006562722929487748,
+     0.024310739788556718
+    ],
+    "202": [
+     -0.006382668535586712,
+     0.02462190113010974
+    ],
+    "303": [
+     -0.004636859808926373,
+     0.02530263098393471
+    ],
+    "404": [
+     -0.0066902236762818425,
+     0.02549638513456084
+    ]
+   },
+   "share_dates_challenger_better": 0.5541795665634675,
+   "test_magnitude_ge_0.01": true,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 716996
+  },
+  "Hong Kong": {
+   "challenger": "G_pm_Hong_Kong",
+   "cells_paired": 327,
+   "ic_champion": 0.031455348203403954,
+   "ic_challenger": 0.0354276753398502,
+   "ic_diff_mean": 0.003972327136446243,
+   "ic_diff_ci": [
+    -0.023532181580537968,
+    0.02941688954281076
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.023532181580537968,
+     0.02941688954281076
+    ],
+    "101": [
+     -0.02325314199414182,
+     0.03248916094961704
+    ],
+    "202": [
+     -0.024474550618988816,
+     0.03135720493694978
+    ],
+    "303": [
+     -0.026200852721962282,
+     0.034796276587551356
+    ],
+    "404": [
+     -0.025179811066299667,
+     0.0323628115250884
+    ]
+   },
+   "share_dates_challenger_better": 0.5198776758409785,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 51603
+  },
+  "India": {
+   "challenger": "G_pm_India",
+   "cells_paired": 330,
+   "ic_champion": 0.03740984479470436,
+   "ic_challenger": 0.03577688515740297,
+   "ic_diff_mean": -0.0016329596373013916,
+   "ic_diff_ci": [
+    -0.02743718237640804,
+    0.01984318474567343
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.02743718237640804,
+     0.01984318474567343
+    ],
+    "101": [
+     -0.02814439716499993,
+     0.021041312420307757
+    ],
+    "202": [
+     -0.02497195035220751,
+     0.023916788029359204
+    ],
+    "303": [
+     -0.025559351877790057,
+     0.022753373370785035
+    ],
+    "404": [
+     -0.024216752870263904,
+     0.021524834408725973
+    ]
+   },
+   "share_dates_challenger_better": 0.5060606060606061,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 65597
+  },
+  "Japan": {
+   "challenger": "G_pm_Japan",
+   "cells_paired": 325,
+   "ic_champion": 0.043148664209283864,
+   "ic_challenger": 0.019263747514226916,
+   "ic_diff_mean": -0.023884916695056952,
+   "ic_diff_ci": [
+    -0.04682462136938645,
+    -0.002494630210980093
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.04682462136938645,
+     -0.002494630210980093
+    ],
+    "101": [
+     -0.044706977213456796,
+     -0.001685269348615667
+    ],
+    "202": [
+     -0.042690545441362936,
+     -0.0006780735072534746
+    ],
+    "303": [
+     -0.04603791972596664,
+     -4.754623964277177e-05
+    ],
+    "404": [
+     -0.04492194763815761,
+     -0.0018596621480970264
+    ]
+   },
+   "share_dates_challenger_better": 0.4307692307692308,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 163874
+  },
+  "Korea": {
+   "challenger": "G_pm_Korea",
+   "cells_paired": 327,
+   "ic_champion": 0.06750306436420375,
+   "ic_challenger": 0.02697863915813851,
+   "ic_diff_mean": -0.040524425206065244,
+   "ic_diff_ci": [
+    -0.06072471147934817,
+    -0.018290889980621672
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.06072471147934817,
+     -0.018290889980621672
+    ],
+    "101": [
+     -0.061535950836612584,
+     -0.019079640801995607
+    ],
+    "202": [
+     -0.05945844172957699,
+     -0.01849570550621606
+    ],
+    "303": [
+     -0.06493243893986567,
+     -0.016790986565002036
+    ],
+    "404": [
+     -0.06350274134174735,
+     -0.01782054272003527
+    ]
+   },
+   "share_dates_challenger_better": 0.37003058103975534,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 61832
+  },
+  "Taiwan": {
+   "challenger": "G_pm_Taiwan",
+   "cells_paired": 323,
+   "ic_champion": 0.028079601114743825,
+   "ic_challenger": 0.03281010875374925,
+   "ic_diff_mean": 0.0047305076390054155,
+   "ic_diff_ci": [
+    -0.01688635828254392,
+    0.02495635833020835
+   ],
+   "ic_diff_ci_seeds": {
+    "7": [
+     -0.01688635828254392,
+     0.02495635833020835
+    ],
+    "101": [
+     -0.016609578032615546,
+     0.025170738919983598
+    ],
+    "202": [
+     -0.015437733569812036,
+     0.02332901818470574
+    ],
+    "303": [
+     -0.017083505194084192,
+     0.02521191356782703
+    ],
+    "404": [
+     -0.017087672505609466,
+     0.0235576223457533
+    ]
+   },
+   "share_dates_challenger_better": 0.5077399380804953,
+   "test_magnitude_ge_0.01": false,
+   "test_ci_above_zero": false,
+   "replaces_champion": false,
+   "rows_merged": 62978
+  }
+ },
+ "eligible": [
+  "G_ridge_pooled",
+  "G_transfer_US",
+  "G_pooled",
+  "G_pooled_exUS",
+  "G_pooled_hl4",
+  "G_pooled_mkcat"
+ ],
+ "per_market_override": {},
+ "agrees_with_developer": {
+  "champion": true,
+  "overrides": true,
+  "developer_champion": "G_pooled",
+  "developer_overrides": {}
+ }
+}
