@@ -31,7 +31,8 @@ def fit_or_load(cfg_name):
     if not REFIT and all(os.path.exists(os.path.join(MOD, f"global_{cfg_name}_s{s}.ubj")) for s in SEEDS):
         for s in SEEDS: m = XGBRegressor(); m.load_model(os.path.join(MOD, f"global_{cfg_name}_s{s}.ubj")); boosters.append(m)
         return boosters, feats, json.load(open(meta_p))
-    tr = (d.matured_21 == 1) & d.y21.notna() & (d.daily == 0) & (d.market.isin(trm) if trm else True); itr = np.where(tr)[0]; cutoff = d.fdate.iloc[itr].max()
+    dd = np.sort(d.loc[d.daily == 1, "fdate"].unique()); keep_daily = set(dd[::5])        # daily era thinned to every 5th session (as the US scorer does)
+    tr = (d.matured_21 == 1) & d.y21.notna() & ((d.daily == 0) | d.fdate.isin(keep_daily)) & (d.market.isin(trm) if trm else True); itr = np.where(tr)[0]; cutoff = d.fdate.iloc[itr].max()
     w = np.power(0.5, ((cutoff - d.fdate.iloc[itr]).dt.days.values / 365.25) / cfg["half_life"]).astype("float32") if cfg.get("half_life") else None
     log(f"refit {cfg_name}: {len(itr):,} rows through {cutoff.date()} (markets {'all' if not trm else trm})")
     for s in SEEDS:
