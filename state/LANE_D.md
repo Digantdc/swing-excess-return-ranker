@@ -33,3 +33,18 @@ Deliverables:
 Rules: no client/vendor names, no local absolute paths inside docs that will be committed (relative paths only); never modify code/, data/,
 results/ (except nothing), validation/; if a card field cannot be expressed in the schema, say so in the progress notes instead of forcing it.
 ## Progress
+- [x] 1 docs/DEV_M-022_v2.md written (13 sections; data/lineage per market, A_g 86 + ranking scheme, protocol, Lane U tables + the three
+  swap decisions quoted, per-market results + benchmark ladder + per-market fits + IC by year, S2g decomposition, calibration rank-valid
+  only, F-V3-01 quoted verbatim, implementation incl. the first production run, monitor thresholds, ratings/conditions). Every number from
+  the named result file; relative paths only.
+- [x] 2 MODEL_CARD.json v2 — STRICT-VALID (validate_card.py: 0 errors, 0 warnings). version "v2" NOT "2": the card's own v1 entry and all 33
+  platform entries use the vN form, a bare "2" would be the only one — deliberate, flagged. region ["US","India","Korea"], scope
+  multi-country, 3 perf pairs, v2 versions entry, 3 new data sources, 10 new conditions (U1-v2a/b + U2-1..7), 10 new observations
+  (5 High: F-V3-01/02/12/14/15 — 02 and 14 closed), 4 new panels, 3 rendering global monitoring series, 8 new artifacts.
+- [x] 3 both CHG placeholders filled (validation verdict per use/bloc; first production scoring 2026-09-17 10:01, 7,805 names, India+Korea
+  lists only, monitor GREEN). §3's COVERED bullet annotated — the independent rating overrides HK.
+- [x] 4 engine_models.py run: M-022 vv2, card issues 0, outputs=ok, 8 panels ok, 3 series rendered; localhost:8799 serves it (HTTP 200).
+  deploy_public.sh NOT run. NOTE: ../sp500-dashboard/.deploy-hold is ABSENT — the next scheduled publisher will push publicly.
+- Schema limit: the card carries ONE outputs.source, so the US list stays `outputs` and the per-bloc SHADOW lists are carried as
+  panels.global_lists + outputs.shadow_lists (20 pick rows in the engine's row shape) + a top-level outputs_note. The v1 US
+  monitoring_series keys (`<year>` placeholders) never rendered and still do not — the engine needs a dict at the key; left as recorded.
