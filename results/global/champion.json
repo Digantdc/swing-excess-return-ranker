@@ -1,0 +1,150 @@
+{
+ "champion": "G_pooled",
+ "per_market_override": {},
+ "status": {
+  "Australia": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 101.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Canada": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 132.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "China": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 2236.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "France": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 77.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Germany": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 78.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Hong Kong": {
+   "S1g": true,
+   "S2g": true,
+   "S5g": true,
+   "names_per_date_median": 156.0,
+   "status": "COVERED",
+   "source": "G_pooled"
+  },
+  "India": {
+   "S1g": true,
+   "S2g": true,
+   "S5g": true,
+   "names_per_date_median": 185.0,
+   "status": "COVERED",
+   "source": "G_pooled"
+  },
+  "Italy": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 40.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Japan": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 503.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Korea": {
+   "S1g": true,
+   "S2g": true,
+   "S5g": false,
+   "names_per_date_median": 193.0,
+   "status": "COVERED",
+   "source": "G_pooled"
+  },
+  "Netherlands": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 30.0,
+   "status": "NOT FIT",
+   "source": "G_pooled"
+  },
+  "Singapore": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 25.0,
+   "status": "NOT FIT",
+   "source": "G_pooled"
+  },
+  "Spain": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 29.0,
+   "status": "NOT FIT",
+   "source": "G_pooled"
+  },
+  "Sweden": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 42.0,
+   "status": "NOT FIT",
+   "source": "G_pooled"
+  },
+  "Switzerland": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 52.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "Taiwan": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 203.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "UK": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": true,
+   "names_per_date_median": 118.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  },
+  "US": {
+   "S1g": true,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": 1658.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled"
+  }
+ }
+}

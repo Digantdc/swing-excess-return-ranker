@@ -1,0 +1,276 @@
+{
+ "markets": {
+  "US": {
+   "rows": 2561451,
+   "symbols": 3268,
+   "first": "2003-01-02"
+  },
+  "Australia": {
+   "rows": 109804,
+   "symbols": 266,
+   "first": "2016-09-02",
+   "names_per_date_usd5m_median": 106.0
+  },
+  "Canada": {
+   "rows": 147778,
+   "symbols": 352,
+   "first": "2016-09-07",
+   "names_per_date_usd5m_median": 143.0
+  },
+  "China": {
+   "rows": 2077545,
+   "symbols": 4861,
+   "first": "2016-07-01",
+   "names_per_date_usd5m_median": 2509.0
+  },
+  "Denmark": {
+   "rows": 19532,
+   "symbols": 38,
+   "first": "2016-10-07",
+   "names_per_date_usd5m_median": 22.0
+  },
+  "Finland": {
+   "rows": 14470,
+   "symbols": 35,
+   "first": "2016-10-21",
+   "names_per_date_usd5m_median": 16.0
+  },
+  "France": {
+   "rows": 70219,
+   "symbols": 139,
+   "first": "2016-12-16",
+   "names_per_date_usd5m_median": 79.0
+  },
+  "Germany": {
+   "rows": 72516,
+   "symbols": 168,
+   "first": "2016-11-28",
+   "names_per_date_usd5m_median": 79.0
+  },
+  "Hong Kong": {
+   "rows": 162338,
+   "symbols": 598,
+   "first": "2016-07-04",
+   "names_per_date_usd5m_median": 170.0
+  },
+  "India": {
+   "rows": 238695,
+   "symbols": 900,
+   "first": "2016-07-25",
+   "names_per_date_usd5m_median": 229.0
+  },
+  "Italy": {
+   "rows": 41363,
+   "symbols": 102,
+   "first": "2016-07-01",
+   "names_per_date_usd5m_median": 42.0
+  },
+  "Japan": {
+   "rows": 577996,
+   "symbols": 1351,
+   "first": "2016-07-01",
+   "names_per_date_usd5m_median": 536.0
+  },
+  "Korea": {
+   "rows": 215588,
+   "symbols": 545,
+   "first": "2016-07-01",
+   "names_per_date_usd5m_median": 212.0
+  },
+  "Netherlands": {
+   "rows": 27941,
+   "symbols": 55,
+   "first": "2016-12-23",
+   "names_per_date_usd5m_median": 32.0
+  },
+  "Norway": {
+   "rows": 24006,
+   "symbols": 74,
+   "first": "2016-09-30",
+   "names_per_date_usd5m_median": 19.0
+  },
+  "Poland": {
+   "rows": 15795,
+   "symbols": 43,
+   "first": "2016-10-03",
+   "names_per_date_usd5m_median": 12.0
+  },
+  "Singapore": {
+   "rows": 24123,
+   "symbols": 69,
+   "first": "2016-10-05",
+   "names_per_date_usd5m_median": 26.0
+  },
+  "Spain": {
+   "rows": 28397,
+   "symbols": 69,
+   "first": "2016-12-23",
+   "names_per_date_usd5m_median": 31.0
+  },
+  "Sweden": {
+   "rows": 52952,
+   "symbols": 154,
+   "first": "2016-10-21",
+   "names_per_date_usd5m_median": 42.0
+  },
+  "Switzerland": {
+   "rows": 56758,
+   "symbols": 124,
+   "first": "2016-10-24",
+   "names_per_date_usd5m_median": 57.0
+  },
+  "Taiwan": {
+   "rows": 217234,
+   "symbols": 679,
+   "first": "2016-07-01",
+   "names_per_date_usd5m_median": 224.0
+  },
+  "UK": {
+   "rows": 132927,
+   "symbols": 305,
+   "first": "2016-11-14",
+   "names_per_date_usd5m_median": 127.0
+  }
+ },
+ "built": "2026-09-17 05:24",
+ "rows": 6889428,
+ "features": [
+  "f_r_1d",
+  "f_r_2d",
+  "f_r_5d",
+  "f_r_10d",
+  "f_r_21d",
+  "f_r_63d",
+  "f_r_126d",
+  "f_r_252d",
+  "f_r_12_1",
+  "f_px_sma20",
+  "f_px_sma50",
+  "f_px_sma200",
+  "f_sma50_slope",
+  "f_sma200_slope",
+  "f_px_52wh",
+  "f_px_52wl",
+  "f_rng52w_pos",
+  "f_px_ath",
+  "f_px_20dh",
+  "f_days_since_52wh",
+  "f_atr_pct14",
+  "f_rvol_10",
+  "f_rvol_21",
+  "f_rvol_63",
+  "f_rvol_252",
+  "f_vol_ratio_10_63",
+  "f_vol_ratio_21_252",
+  "f_bbw_pct",
+  "f_park_vol_21",
+  "f_gap_vol_21",
+  "f_max_ret_21",
+  "f_min_ret_21",
+  "f_skew_63",
+  "f_kurt_63",
+  "f_volvol_63",
+  "f_beta_63",
+  "f_idio_vol_63",
+  "f_clv_1d",
+  "f_gap_1d",
+  "f_range_pct_1d",
+  "f_up_share_10",
+  "f_up_share_21",
+  "f_streak",
+  "f_log_dv20",
+  "f_rvol5",
+  "f_dv_ratio_5_60",
+  "f_updown_vol_20",
+  "f_obv_slope_20",
+  "f_amihud_21",
+  "f_n_3sig_vol_21",
+  "f_vol_z_1d",
+  "f_days_since_maxvol_63",
+  "f_overnight_21",
+  "f_intraday_21",
+  "f_overnight_63",
+  "f_resid_mom_6_1",
+  "f_max_dd_63",
+  "f_log_price",
+  "f_hist_days",
+  "f_rs_1w",
+  "f_rs_1m",
+  "f_rs_3m",
+  "f_rs_6m",
+  "f_accel",
+  "f_mom_score",
+  "f_cs_atr_rank",
+  "f_cs_dv_rank",
+  "f_sec_r_5d",
+  "f_sec_r_21d",
+  "f_sec_rs_21d",
+  "f_sec_breadth_50",
+  "f_ew_r_5d",
+  "f_ew_r_21d",
+  "f_ew_r_63d",
+  "f_ew_vol_21",
+  "f_ew_dd_252",
+  "f_breadth_50",
+  "f_breadth_200",
+  "f_disp_21",
+  "f_share_up_1d",
+  "f_newhigh_share",
+  "f_n_names",
+  "f_dow",
+  "f_month",
+  "f_idx_r_5d",
+  "f_idx_r_21d"
+ ],
+ "n_features": 86,
+ "market_codes": {
+  "Australia": 0,
+  "Canada": 1,
+  "China": 2,
+  "Denmark": 3,
+  "Finland": 4,
+  "France": 5,
+  "Germany": 6,
+  "Hong Kong": 7,
+  "India": 8,
+  "Italy": 9,
+  "Japan": 10,
+  "Korea": 11,
+  "Netherlands": 12,
+  "Norway": 13,
+  "Poland": 14,
+  "Singapore": 15,
+  "Spain": 16,
+  "Sweden": 17,
+  "Switzerland": 18,
+  "Taiwan": 19,
+  "UK": 20,
+  "US": 21
+ },
+ "rows_by_year": {
+  "2003": 38196,
+  "2004": 43938,
+  "2005": 49562,
+  "2006": 54063,
+  "2007": 59926,
+  "2008": 61381,
+  "2009": 56910,
+  "2010": 60523,
+  "2011": 65596,
+  "2012": 64462,
+  "2013": 69367,
+  "2014": 77460,
+  "2015": 79925,
+  "2016": 156234,
+  "2017": 302429,
+  "2018": 295029,
+  "2019": 298600,
+  "2020": 341762,
+  "2021": 394886,
+  "2022": 401086,
+  "2023": 415281,
+  "2024": 439686,
+  "2025": 1174131,
+  "2026": 1888995
+ }
+}
