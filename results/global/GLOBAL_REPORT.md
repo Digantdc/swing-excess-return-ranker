@@ -136,7 +136,7 @@ Source `results/walkforward_global.json`; dataset `data/dataset_global.parquet` 
 | Spain | n/a | -0.108 | +0.215 | -0.128 | -0.073 | +0.044 | +0.148 | +0.028 |
 | Singapore | n/a | +0.138 | -0.031 | -0.058 | n/a | n/a | n/a | -0.071 |
 
-## 5. Coverage verdict
+## 5. Coverage verdict (developer gates) and the independent validation rating
 
 COVERED (S1g ∧ S2g ∧ ≥ 60 names/date): Hong Kong, India, Korea
 
@@ -144,7 +144,36 @@ SIGNAL-ONLY (S1g only): Australia, Canada, China, France, Germany, Italy, Japan,
 
 NOT FIT: Netherlands, Singapore, Spain, Sweden
 
-Europe bloc list (11 continental markets pooled, ≤ 3 per country) is published when ≥ 60 names pass the floor and the S1g-passing markets hold the majority of eligible names.
+NOT MEASURABLE (no (market, date) cell with more than 30 floored names — IC undefined): Denmark, Finland, Norway, Poland
+
+Independent validation (docs/VAL_M-022_v2.md (Lane V3 / V3b, 2026-09-17)) — what each market's scores may be used for:
+
+| market | rating | use |
+|---|---|---|
+| India | FIT WITH CONDITIONS | list |
+| Korea | FIT WITH CONDITIONS | list |
+| Japan | FIT WITH CONDITIONS — ranking only | ranking-only |
+| Canada | FIT WITH CONDITIONS — ranking only | ranking-only |
+| France | FIT WITH CONDITIONS — ranking only | ranking-only |
+| Switzerland | FIT WITH CONDITIONS — ranking only | ranking-only |
+| Italy | FIT WITH CONDITIONS — ranking only | ranking-only |
+| UK | FIT WITH CONDITIONS — ranking only | ranking-only |
+| Hong Kong | NOT FIT | none — a free 12-1 momentum rule beats it on both legs (IC +0.036 vs +0.031; list +1.27% vs +0.82%) — F-V3-12 / U2-3 |
+| Germany | NOT FIT | none — beaten by 12-1 momentum on both legs — U2-3 |
+| China | NOT FIT | none — avoidance signal: 77% of the decile spread is the bottom decile; a low-vol sort reproduces 86% of the IC — F-V3-17 |
+| Taiwan | NOT FIT | none |
+| Australia | NOT FIT | none |
+| Netherlands | NOT FIT | none |
+| Spain | NOT FIT | none |
+| Sweden | NOT FIT | none |
+| Singapore | NOT FIT | none |
+| Denmark | NOT MEASURABLE | none |
+| Finland | NOT MEASURABLE | none |
+| Norway | NOT MEASURABLE | none |
+| Poland | NOT MEASURABLE | none |
+| Europe bloc | NOT FIT | none — bloc back-test +0.26% [-0.36, +0.87] per entry, 0/11 markets pass S2g; demoted to SIGNAL-ONLY, no picks (F-V3-14 / U2-1); NOT MEASURABLE markets excluded from its pool |
+
+Europe bloc: SIGNAL-ONLY — scores only, no picks (F-V3-14 / U2-1); NOT MEASURABLE markets are excluded from its pool.
 
 ## 6. Limitations
 

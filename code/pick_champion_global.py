@@ -35,5 +35,5 @@ if champ:
         if win: out["per_market_override"][mk] = n
     for mk, g in wf[champ]["gates"].items():
         src = out["per_market_override"].get(mk, champ); out["status"][mk] = dict(wf[src]["gates"].get(mk, g), source=src)
-    print("\nstatus by market:"); [print(f"  {mk:12s} {v['status']:12s} S1g {int(v['S1g'])} S2g {int(v['S2g'])} S5g {int(v['S5g'])} names/date {v['names_per_date_median']:.0f} ({v['source']})") for mk, v in sorted(out["status"].items())]
+    print("\nstatus by market:"); [print(f"  {mk:12s} {v['status']:14s} S1g {int(v['S1g'])} S2g {int(v['S2g'])} S5g {int(v['S5g'])} names/date {v['names_per_date_median'] if v['names_per_date_median'] is None else round(v['names_per_date_median'])} ({v['source']})") for mk, v in sorted(out["status"].items())]
 if "--write" in sys.argv: json.dump(out, open(os.path.join(ROOT, "results", "global", "champion.json"), "w"), indent=1); print("written results/global/champion.json")

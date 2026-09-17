@@ -154,3 +154,17 @@ outcomes). Tier stays 2. Pre-registered validation stress for the survivor-only 
 headline as a haircut band. V-S1(b), cheaper and on the champion's OWN predictions: restrict the deep-panel US test rows to the names in
 today's dashboard universe (= survivors as of 2026-09-17) and recompute the pooled IC and the production-rule excess; (survivors − all) is the
 inflation estimate. Both variants are pre-registered; (b) is the primary. Anything not listed in §4.1–4.2 that gets run is a post-hoc exploration and is labelled so in the ledger.
+
+## 4.4 Post-validation errata and the next increment (2026-09-17, after Lane V3/V3b — nothing here changes a v2 decision)
+- F-V3-16: S1g's year leg is ≥ 5 years ABSOLUTE (the code used min(5, n) — weaker for short-history markets; no status changed); S5g is
+  implemented as "acceptance-window excess positive" (the v1 S5 reading) because the literal "same sign" would pass a negative–negative pair.
+- F-V3-02 / U2-5: Denmark, Finland, Norway and Poland are carried explicitly as NOT MEASURABLE (no (market, date) cell with > 30 floored names).
+- F-V3-14 / U2-1: the Europe bloc rule in `score_global.py` (majority-of-eligible-names) was not in this SPEC and skipped S2g — withdrawn.
+  The Europe bloc is SIGNAL-ONLY (scores, no picks) until a bloc-level back-test passes S1g ∧ S2g under a pre-registered rule.
+- U2-3: publication requires the independent rating (`results/global/validation_status.json`); markets a free benchmark beats on both
+  legs (Hong Kong, Germany) publish no list regardless of the developer gates.
+- **Pre-registered for the next increment (U2-6 / F-V3-15), not run on v2:** rule challenger R-raw = top-10 by RAW score, one per sector
+  (and R-raw-u = unconstrained), against the production rule R-ra = score/ATR one per sector. Evidence = (i) the identical walk-forward folds
+  (already stored under `sel.top10` in results/walkforward_global.json — NOT used for a v2 decision) and (ii) settled shadow outcomes of both
+  lists published side by side from 2026-09-17 (`challenger_picks` in results/global/picks_log.jsonl) over ≥ 2 quarters. Swap rule = §4.1's:
+  paired per-date excess CI > 0 AND turnover not worse by > 10 points, per market; decided at the next validation cycle, never in between.

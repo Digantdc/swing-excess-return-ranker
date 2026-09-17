@@ -23,6 +23,8 @@ def last_complete(market, dates):
     if (dates == today).any() and (now.hour * 60 + now.minute) >= hh * 60 + mm + 30: ok = dates[dates <= today]
     return ok.max() if len(ok) else None
 ch = json.load(open(os.path.join(OUTD, "champion.json"))); champ = ch["champion"]; override = ch.get("per_market_override", {}); status = ch.get("status", {})
+VAL = json.load(open(os.path.join(OUTD, "validation_status.json"))) if os.path.exists(os.path.join(OUTD, "validation_status.json")) else {"markets": {}, "blocs": {}}
+def val_of(mk, bloc=False): return (VAL["blocs"] if bloc else VAL["markets"]).get(mk, {"rating": "not rated", "use": "none"})
 if not champ: raise SystemExit("no global champion — nothing to score")
 d = G.load(); C = G.configs(); needed = sorted(set([champ] + list(override.values())))
 def fit_or_load(cfg_name):
@@ -51,29 +53,30 @@ for mk in [m for m in d.market.unique() if m != "US"]:
     o = x[["symbol", "sector", "market", "fdate", "atr_pct14", "dv20_usd", "close_usd", "beta_63", "r_12_1"]].copy(); o["score"] = pred.astype("float32"); o["score_ra"] = o.score / o.atr_pct14.clip(lower=0.01)
     o["eligible"] = (o.dv20_usd >= 5e6) & (o.close_usd >= 1); o["rank_raw"] = o.score.rank(ascending=False, method="first").astype(int); o["rank_pct"] = o.rank_raw / len(o)
     el = o[o.eligible].sort_values("score_ra", ascending=False); o["rank_ra"] = o.symbol.map(dict(zip(el.symbol, np.arange(1, len(el) + 1)))); o["seed_rho"] = rho; o["source_cfg"] = src
-    st = status.get(mk, {}).get("status", "NOT FIT"); o["status"] = st; o["n_eligible"] = int(o.eligible.sum())
-    if mk in EUROPE: o["bloc"] = "Europe"
+    st = status.get(mk, {}).get("status", "NOT MEASURABLE"); v = val_of(mk); o["status"] = st; o["validation"] = v["rating"]; o["n_eligible"] = int(o.eligible.sum())
+    list_ok = (st == "COVERED") and (v["use"] == "list") and (o.eligible.sum() >= 60)          # gates AND the independent validation rating (U2-3/U2-7)
+    if mk in EUROPE: o["bloc"] = "Europe"; o["pick"] = False; o["challenger_pick"] = False
     else:
-        o["bloc"] = mk; picks = el.drop_duplicates("sector").head(10).symbol.tolist() if (st == "COVERED" and o.eligible.sum() >= 60) else []
-        o["pick"] = o.symbol.isin(picks); blocs[mk] = {"as_of": asof[mk], "status": st if o.eligible.sum() >= 60 else ("SIGNAL-ONLY" if st == "COVERED" else st), "n_eligible": int(o.eligible.sum()), "picks": picks, "source_cfg": src, "seed_rho": rho}
+        o["bloc"] = mk; picks = el.drop_duplicates("sector").head(10).symbol.tolist() if list_ok else []
+        # shadow CHALLENGER list (U2-6 / F-V3-15): top-10 by RAW score, one per sector — pre-registered in SPEC §4.4 for the next increment; never a swap
+        elr = o[o.eligible].sort_values("score", ascending=False); chal = elr.drop_duplicates("sector").head(10).symbol.tolist() if list_ok else []
+        o["pick"] = o.symbol.isin(picks); o["challenger_pick"] = o.symbol.isin(chal)
+        blocs[mk] = {"as_of": asof[mk], "status": ("LIST" if list_ok else ("SIGNAL-ONLY" if st in ("COVERED", "SIGNAL-ONLY") else st)), "gate_status": st, "validation": v["rating"], "use": v["use"], "n_eligible": int(o.eligible.sum()), "picks": picks, "challenger_picks": chal, "source_cfg": src, "seed_rho": rho}
     rows.append(o)
 S = pd.concat(rows, ignore_index=True)
 eu = S[S.bloc == "Europe"]
 if len(eu):
-    ele = eu[eu.eligible].sort_values("score_ra", ascending=False); by_names = eu.groupby("market").eligible.sum(); s1 = {m for m in EUROPE if status.get(m, {}).get("S1g")}
-    covered = (ele.shape[0] >= 60) and (by_names[[m for m in by_names.index if m in s1]].sum() > by_names.sum() / 2)
-    picks = []; per_c = {}
-    for _, r in ele.drop_duplicates("sector").iterrows():
-        if per_c.get(r.market, 0) >= 3: continue
-        picks.append(r.symbol); per_c[r.market] = per_c.get(r.market, 0) + 1
-        if len(picks) == 10: break
-    if not covered: picks = []
-    S.loc[S.bloc == "Europe", "pick"] = S.symbol.isin(picks); blocs["Europe"] = {"as_of": max(asof[m] for m in EUROPE if m in asof), "status": "COVERED" if covered else "SIGNAL-ONLY", "n_eligible": int(ele.shape[0]), "picks": picks, "source_cfg": champ, "markets_S1g": sorted(s1), "per_country": per_c}
-S["pick"] = S.pick.fillna(False).astype(bool); S["name"] = S.symbol.map(names).fillna(S.symbol); S["stop_pct"] = 3 * S.atr_pct14 * 100
-S["thesis"] = S.apply(lambda r: f"SHADOW — global v2 candidate ({r.status}); predicted 21-session excess rank {r.rank_pct*100:.1f}th pct in {r.market}, risk-adjusted #{int(r.rank_ra) if pd.notna(r.rank_ra) else '-'}; ATR {r.atr_pct14*100:.1f}%/day → stop {r.stop_pct:.0f}%; USD {r.dv20_usd/1e6:.0f}M/day. Hold 21 sessions; enter near the close.", axis=1)
+    # U2-1 / F-V3-14: the Europe bloc is SIGNAL-ONLY (bloc back-test +0.26% [-0.36, +0.87], 0/11 markets pass S2g) — scores only, never picks;
+    # NOT MEASURABLE markets are excluded from its pool (their scores are flagged, not ranked within the bloc)
+    measurable = {m for m in EUROPE if status.get(m, {}).get("status") not in (None, "NOT MEASURABLE")}
+    S.loc[(S.bloc == "Europe") & ~S.market.isin(measurable), "rank_ra"] = np.nan
+    ele = eu[eu.eligible & eu.market.isin(measurable)]; vb = val_of("Europe", bloc=True)
+    blocs["Europe"] = {"as_of": max(asof[m] for m in EUROPE if m in asof), "status": "SIGNAL-ONLY", "gate_status": "n/a (gates are per market)", "validation": vb["rating"], "use": vb["use"], "n_eligible": int(ele.shape[0]), "picks": [], "challenger_picks": [], "source_cfg": champ, "markets_measurable": sorted(measurable), "note": vb.get("reason")}
+S["pick"] = S.pick.fillna(False).astype(bool); S["challenger_pick"] = S.challenger_pick.fillna(False).astype(bool); S["name"] = S.symbol.map(names).fillna(S.symbol); S["stop_pct"] = 3 * S.atr_pct14 * 100
+S["thesis"] = S.apply(lambda r: f"SHADOW — relative ranking within one market ({r.market}); validation: {r.validation}; gate: {r.status}; unhaircut for survivorship. Predicted 21-session excess rank {r.rank_pct*100:.1f}th pct, risk-adjusted #{int(r.rank_ra) if pd.notna(r.rank_ra) else '-'}; ATR {r.atr_pct14*100:.1f}%/day → stop {r.stop_pct:.0f}%; USD {r.dv20_usd/1e6:.0f}M/day. Hold 21 sessions; enter near the close." + (" [shadow challenger list: raw-score rule, not the production rule]" if r.challenger_pick and not r.pick else ""), axis=1)
 S = S.sort_values(["bloc", "pick", "rank_ra"], ascending=[True, False, True])
 S.to_csv(os.path.join(OUTD, "scores_latest.csv"), index=False)
 meta = {"champion": champ, "overrides": override, "as_of": asof, "blocs": blocs, "scored": int(len(S)), "models": {n: models[n][2] for n in needed}, "ts": time.strftime("%Y-%m-%d %H:%M"), "quick": QUICK}
 json.dump(meta, open(os.path.join(OUTD, "scores_meta.json"), "w"), indent=1); json.dump(blocs, open(os.path.join(OUTD, "picks_latest.json"), "w"), indent=1)
-with open(os.path.join(OUTD, "picks_log.jsonl"), "a") as fh: fh.write(json.dumps({"ts": meta["ts"], "blocs": {k: {"as_of": v["as_of"], "status": v["status"], "picks": v["picks"]} for k, v in blocs.items()}}) + "\n")
+with open(os.path.join(OUTD, "picks_log.jsonl"), "a") as fh: fh.write(json.dumps({"ts": meta["ts"], "blocs": {k: {"as_of": v["as_of"], "status": v["status"], "picks": v["picks"], "challenger_picks": v.get("challenger_picks", [])} for k, v in blocs.items()}}) + "\n")
 log("blocs: " + "; ".join(f"{k} {v['status']} {v['as_of']} {v['picks'][:10]}" for k, v in blocs.items()))

@@ -25,7 +25,7 @@ def main():
         ov = None
         if b in prev and prev[b]["picks"] and v["picks"]: ov = len(set(prev[b]["picks"]) & set(v["picks"])) / max(len(v["picks"]), 1)
         rho = float(sub.seed_rho.iloc[0]) if len(sub) and pd.notna(sub.seed_rho.iloc[0]) else None
-        blocs[b] = {"as_of": v["as_of"], "status": v["status"], "n_eligible": v["n_eligible"], "panel_lag_days": lag, "coverage_vs_wf": cov, "overlap_prev": ov, "seed_rho": rho, "n_picks": len(v["picks"])}
+        blocs[b] = {"as_of": v["as_of"], "status": v["status"], "validation": v.get("validation"), "n_eligible": v["n_eligible"], "panel_lag_days": lag, "coverage_vs_wf": cov, "overlap_prev": ov, "seed_rho": rho, "n_picks": len(v["picks"]), "n_challenger": len(v.get("challenger_picks", []))}
         if lag is not None and lag > 5: alerts.append(f"{b}: as_of lags the panel by {lag} days")
         if cov is not None and cov < 0.7: alerts.append(f"{b}: eligible names {v['n_eligible']} < 70% of the walk-forward median")
         if rho is not None and rho < 0.7: alerts.append(f"{b}: seed rank agreement {rho:.2f} < 0.70")
@@ -33,17 +33,18 @@ def main():
     settled = []
     for rec in log:
         for b, v in rec["blocs"].items():
-            if not v["picks"]: continue
+          for lst, tag in ((v.get("picks", []), "production"), (v.get("challenger_picks", []), "challenger")):
+            if not lst: continue
             f = pd.Timestamp(v["as_of"]); mk = None
-            for s in v["picks"]:
+            for s in lst:
                 p = px[px.symbol == s].sort_values("date"); i = p.index[p.date > f]
                 if len(i) < 22: continue
                 bars = p.loc[i[:22]]; entry = float(bars.close.iloc[0]); path = bars.close.values / entry - 1; atr = float(S[S.symbol == s].atr_pct14.iloc[0]) if (S.symbol == s).any() else 0.05
                 stop_hit = np.where(path[:21] <= -3 * atr)[0]; ret = (-3 * atr if len(stop_hit) else path[21]) - COST
-                settled.append({"bloc": b, "as_of": v["as_of"], "symbol": s, "net": float(ret), "stopped": bool(len(stop_hit))})
+                settled.append({"bloc": b, "list": tag, "as_of": v["as_of"], "symbol": s, "net": float(ret), "stopped": bool(len(stop_hit))})
     st = pd.DataFrame(settled); outcomes = {}
     if len(st):
-        for b, g in st.groupby("bloc"): outcomes[b] = {"settled": int(len(g)), "vintages": int(g.as_of.nunique()), "mean_net_pct": float(g.net.mean() * 100), "share_pos": float((g.net > 0).mean()), "stopped_share": float(g.stopped.mean())}
+        for (b, tag), g in st.groupby(["bloc", "list"]): outcomes[f"{b}/{tag}"] = {"settled": int(len(g)), "vintages": int(g.as_of.nunique()), "mean_net_pct": float(g.net.mean() * 100), "share_pos": float((g.net > 0).mean()), "stopped_share": float(g.stopped.mean())}
     verdict = "RED" if any("lags" in a for a in alerts) else ("AMBER" if alerts else "GREEN")
     out = {"as_of": meta.get("ts"), "verdict": verdict, "alerts": alerts, "blocs": blocs, "outcomes": outcomes, "champion": meta.get("champion"), "ts": time.strftime("%Y-%m-%d %H:%M")}
     json.dump(out, open(os.path.join(MON, "global_latest.json"), "w"), indent=1)

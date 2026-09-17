@@ -15875,6 +15875,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:03",
@@ -31758,6 +31790,38 @@
     "S5g": true,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:04",
@@ -47641,6 +47705,38 @@
     "S5g": true,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:04",
@@ -63524,6 +63620,38 @@
     "S5g": false,
     "names_per_date_median": 1633.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:05",
@@ -79407,6 +79535,38 @@
     "S5g": false,
     "names_per_date_median": 1657.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:06",
@@ -95288,6 +95448,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:11",
@@ -111172,6 +111364,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:17",
@@ -127053,6 +127277,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:30",
@@ -142957,6 +143213,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "NOT FIT"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:36",
@@ -158839,6 +159127,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 08:49",
@@ -174720,6 +175040,38 @@
     "S5g": false,
     "names_per_date_median": 1658.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:02",
@@ -175819,6 +176171,174 @@
     "S5g": true,
     "names_per_date_median": 2236.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:05",
@@ -176918,6 +177438,174 @@
     "S5g": true,
     "names_per_date_median": 503.0,
     "status": "NOT FIT"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:06",
@@ -178017,6 +178705,174 @@
     "S5g": true,
     "names_per_date_median": 185.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:06",
@@ -179116,6 +179972,174 @@
     "S5g": false,
     "names_per_date_median": 156.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:07",
@@ -180215,6 +181239,174 @@
     "S5g": false,
     "names_per_date_median": 203.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:07",
@@ -181314,6 +182506,174 @@
     "S5g": true,
     "names_per_date_median": 193.0,
     "status": "SIGNAL-ONLY"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Canada": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:08",
@@ -182413,6 +183773,174 @@
     "S5g": false,
     "names_per_date_median": 132.0,
     "status": "NOT FIT"
+   },
+   "Australia": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "China": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Denmark": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Finland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "France": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Germany": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Hong Kong": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "India": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Italy": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Japan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Korea": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Netherlands": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Norway": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Poland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Singapore": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Spain": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Sweden": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Switzerland": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "Taiwan": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "UK": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
+   },
+   "US": {
+    "S1g": false,
+    "S2g": false,
+    "S5g": false,
+    "names_per_date_median": null,
+    "status": "NOT MEASURABLE",
+    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined"
    }
   },
   "ts": "2026-09-17 09:12",

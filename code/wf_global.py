@@ -84,12 +84,18 @@ def evaluate(f):
     res["pooled"]["lists_excess_nonus_mean_pct"] = float(ex.mean()) if len(ex) else None
     return res
 def gates(pooled, accept):
+    """SPEC §4.2 gates. S1g year leg is ABSOLUTE (>= 5 years, F-V3-16 fix — a short-history market cannot pass on 3/3); S5g is read as
+    'acceptance excess positive' (the v1 S5 implementation; the literal 'same sign' would pass a negative-negative pair, which is not the
+    gate's intent — recorded in SPEC §4.4). Markets with no IC-usable (market, date) cell (fewer than 31 floored names) are carried
+    explicitly as NOT MEASURABLE (F-V3-02) rather than omitted."""
     g = {}
     for mk, r in pooled["per_market"].items():
         s = r["screen"]; ra = r["sel"]["top10_ra_sector"]; a = accept.get("per_market", {}).get(mk, {}).get("sel", {}).get("top10_ra_sector", {})
-        S1 = bool(s["ic_mean"] >= 0.02 and s["ic_ci"][0] > 0 and s["ic_years_pos"] >= min(5, s["n_years"])); S2 = bool(ra["excess_mean_pct"] >= 0.8 and ra["excess_ci_pct"][0] > 0); S5 = bool(a.get("excess_mean_pct", -1) > 0)
+        S1 = bool(s["ic_mean"] >= 0.02 and s["ic_ci"][0] > 0 and s["ic_years_pos"] >= 5); S2 = bool(ra["excess_mean_pct"] >= 0.8 and ra["excess_ci_pct"][0] > 0); S5 = bool(a.get("excess_mean_pct", -1) > 0)
         status = "COVERED" if (S1 and S2 and r["names_per_date_median"] >= 60) else ("SIGNAL-ONLY" if S1 else "NOT FIT")
         g[mk] = {"S1g": S1, "S2g": S2, "S5g": S5, "names_per_date_median": r["names_per_date_median"], "status": status}
+    for mk in META["market_codes"]:
+        if mk not in g and mk != "US_dash": g[mk] = {"S1g": False, "S2g": False, "S5g": False, "names_per_date_median": None, "status": "NOT MEASURABLE", "reason": "no (market, date) cell with more than 30 floored names — IC undefined"}
     return g
 def run_config(name, cfg):
     d = load(); kind = cfg["kind"]; feats = cfg.get("feats", FEATS); trm = cfg.get("train_markets"); tem = cfg.get("test_markets")

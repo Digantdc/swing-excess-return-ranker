@@ -145,6 +145,42 @@
    "names_per_date_median": 1658.0,
    "status": "SIGNAL-ONLY",
    "source": "G_pooled"
+  },
+  "Denmark": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": null,
+   "status": "NOT MEASURABLE",
+   "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
+   "source": "G_pooled"
+  },
+  "Finland": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": null,
+   "status": "NOT MEASURABLE",
+   "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
+   "source": "G_pooled"
+  },
+  "Norway": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": null,
+   "status": "NOT MEASURABLE",
+   "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
+   "source": "G_pooled"
+  },
+  "Poland": {
+   "S1g": false,
+   "S2g": false,
+   "S5g": false,
+   "names_per_date_median": null,
+   "status": "NOT MEASURABLE",
+   "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
+   "source": "G_pooled"
   }
  }
 }

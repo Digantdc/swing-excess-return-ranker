@@ -1,0 +1,109 @@
+{
+ "source": "docs/VAL_M-022_v2.md (Lane V3 / V3b, 2026-09-17)",
+ "use_key": "list = SHADOW candidate list may be published; ranking-only = scores published, no picks; none = no picks, scores flagged",
+ "markets": {
+  "India": {
+   "rating": "FIT WITH CONDITIONS",
+   "use": "list",
+   "conditions": [
+    "U2-2 unhaircut label",
+    "U2-7 SHADOW"
+   ]
+  },
+  "Korea": {
+   "rating": "FIT WITH CONDITIONS",
+   "use": "list",
+   "conditions": [
+    "U2-2",
+    "U2-4 acceptance excess must turn positive by 2026-12-31",
+    "U2-7"
+   ]
+  },
+  "Japan": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "Canada": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "France": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "Switzerland": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "Italy": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "UK": {
+   "rating": "FIT WITH CONDITIONS \u2014 ranking only",
+   "use": "ranking-only"
+  },
+  "Hong Kong": {
+   "rating": "NOT FIT",
+   "use": "none",
+   "reason": "a free 12-1 momentum rule beats it on both legs (IC +0.036 vs +0.031; list +1.27% vs +0.82%) \u2014 F-V3-12 / U2-3"
+  },
+  "Germany": {
+   "rating": "NOT FIT",
+   "use": "none",
+   "reason": "beaten by 12-1 momentum on both legs \u2014 U2-3"
+  },
+  "China": {
+   "rating": "NOT FIT",
+   "use": "none",
+   "reason": "avoidance signal: 77% of the decile spread is the bottom decile; a low-vol sort reproduces 86% of the IC \u2014 F-V3-17"
+  },
+  "Taiwan": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Australia": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Netherlands": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Spain": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Sweden": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Singapore": {
+   "rating": "NOT FIT",
+   "use": "none"
+  },
+  "Denmark": {
+   "rating": "NOT MEASURABLE",
+   "use": "none"
+  },
+  "Finland": {
+   "rating": "NOT MEASURABLE",
+   "use": "none"
+  },
+  "Norway": {
+   "rating": "NOT MEASURABLE",
+   "use": "none"
+  },
+  "Poland": {
+   "rating": "NOT MEASURABLE",
+   "use": "none"
+  }
+ },
+ "blocs": {
+  "Europe": {
+   "rating": "NOT FIT",
+   "use": "none",
+   "reason": "bloc back-test +0.26% [-0.36, +0.87] per entry, 0/11 markets pass S2g; demoted to SIGNAL-ONLY, no picks (F-V3-14 / U2-1); NOT MEASURABLE markets excluded from its pool"
+  }
+ }
+}
