@@ -1,0 +1,35 @@
+# LANE D — documentation, card v2 and platform registration for M-022 v2. Owner: the Lane D agent. Main session loads the daily job.
+Read first: PROJECT_STATE.md (v2 section), SPEC.md §4, docs/CHG_M-022_2026-09-17.md (change memo with two PLACEHOLDER lines to fill),
+results/US_V2_REPORT.md (Lane U), results/global/GLOBAL_REPORT.md + results/walkforward_global.json + results/global/champion.json (global),
+docs/VAL_M-022_v2.md + validation/v2_observations.json (independent validation, both parts), results/global/picks_latest.json +
+scores_meta.json + results/monitoring/global_latest.json (first production scoring), docs/DEV_M-022_v1.md and code/docs_m022.py (the v1
+document and its renderer — reuse its structure and style), code/finalize_m022.py (how the v1 card, panels, outputs and registry were
+produced), MODEL_CARD.json (current card), model-risk-platform/pipeline/validate_card.py and engine_models.py (card schema, derive_scope,
+panels/outputs/monitoring hooks). Skill reference: ~/.claude/skills/build-validate-models/references/documentation-templates.md (dev doc,
+change memo, model card summary block rules: problem ≤110 chars, method ≤60, inputs ≤80, output ≤80, ≤3 perf pairs).
+Deliverables:
+1. docs/DEV_M-022_v2.md — the v2 development document (template a): purpose and the owner's ask; what changed vs v1 (table); data and
+   lineage per market (rows, names, names/day at the USD 5M floor, index, ccy, survivor-only disclosure, FX carry-back); features A_g (86) and
+   the ranking scheme; method and protocol (folds, purge, acceptance); US challengers (summary tables from Lane U, swap decisions quoted);
+   global results per market (IC, CI, years, top-10 excess/CI, vs index, status), benchmark ladder, per-market fits vs pooled, IC by year;
+   calibration statement (rank-valid only, no level claims); assumptions and limitations (survivorship NOT MEASURABLE — quote F-V3-01;
+   DK/FI/NO/PL not measurable; DAX total-return; price indices); implementation (score_global, last-complete-session rule, Europe bloc rule,
+   weekly refit), monitoring (monitor_global metrics, thresholds, actions, owner), governance (tier 2, validation rating per use and bloc,
+   conditions with owner/due date). Every number from the result files; name the population and split on every table.
+2. MODEL_CARD.json v2 — keep it STRICT-VALID (run validate_card.py after every edit). version → "2"; `versions` keeps the v1 entry and adds
+   v2 (date, change memo path, what changed); summary: region = ["US", + the COVERED blocs from champion.json status], keep the US wording,
+   add one sentence on the global blocs and their SHADOW status; ≤ 3 perf pairs (US rank IC unchanged; global non-US IC with CI; covered
+   blocs); data_sources: add the dashboard TradingView panel (survivor-only) and the index series; development: v2 sections (link DEV v2);
+   validation: append the v2 report's ratings per use/bloc and the open High findings (owner, due dates); panels: add a global coverage
+   panel (per-market status table) and, if the schema has a place for it, the latest per-bloc lists; monitoring_series: add the global monitor
+   (results/monitoring/global_latest.json) as v1 did for the US; outputs: add the per-bloc SHADOW lists from results/global/scores_latest.csv
+   (pick rows + status per bloc) following the exact row shape finalize_m022.py writes for the US list (thesis text must carry the SHADOW
+   prefix and the bloc status). Nothing in the card may say "validated" for any non-US bloc; the US block is unchanged in substance.
+3. Fill the two PLACEHOLDER lines in docs/CHG_M-022_2026-09-17.md (validation verdict per use; first scoring output per bloc).
+4. Platform: run the model-risk-platform validate_card.py on the card; run sp500-dashboard/pipeline/engine_models.py; confirm the M-022
+   entry in sp500-dashboard/web/data/mrm_models.json carries version 2, scope multi-country, the new panel and the outputs; check
+   http://127.0.0.1:8799 serves it (curl the JSON; do NOT run deploy_public.sh — localhost-first policy, .deploy-hold stays).
+5. Commit with "M-022 v2 Lane D:"; keep the Progress section below ≤ 10 lines.
+Rules: no client/vendor names, no local absolute paths inside docs that will be committed (relative paths only); never modify code/, data/,
+results/ (except nothing), validation/; if a card field cannot be expressed in the schema, say so in the progress notes instead of forcing it.
+## Progress
