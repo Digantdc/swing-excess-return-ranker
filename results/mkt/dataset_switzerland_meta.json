@@ -2,13 +2,13 @@
  "market": "Switzerland",
  "ccy": "CHF",
  "minor_unit": 1.0,
- "built": "2026-09-17 10:16",
- "rows": 56852,
- "matured21_rows": 54848,
+ "built": "2026-09-24 10:07",
+ "rows": 57323,
+ "matured21_rows": 55326,
  "symbols": 124,
- "cohorts": 707,
+ "cohorts": 712,
  "first_fdate": "2016-10-24",
- "last_fdate": "2026-09-16",
+ "last_fdate": "2026-09-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 3508,
   "2024": 3618,
   "2025": 10110,
-  "2026": 17186
+  "2026": 17657
  },
  "eligible_names_per_date_usd5m": {
   "median": 57.0,
   "p10": 45.0,
-  "last": 62
+  "last": 64
  },
  "r21_mean_by_year": {
   "2016": 0.022797424346208572,
@@ -156,7 +156,7 @@
   "2023": -0.00041594976210035384,
   "2024": 0.005356380715966225,
   "2025": 0.00971082504838705,
-  "2026": 0.0068853734992444515
+  "2026": 0.006444753613322973
  },
  "index": "SIX:SMI",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2020-02-25",
- "code_hash": "83edd05",
+ "code_hash": "adfabb5",
  "builder_md5": "1fffc93214",
  "secs": 3
 }

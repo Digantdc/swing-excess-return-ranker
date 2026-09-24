@@ -2,13 +2,13 @@
  "market": "Hong Kong",
  "ccy": "HKD",
  "minor_unit": 1.0,
- "built": "2026-09-17 10:15",
- "rows": 162662,
- "matured21_rows": 155755,
- "symbols": 599,
- "cohorts": 707,
+ "built": "2026-09-24 10:06",
+ "rows": 163979,
+ "matured21_rows": 157070,
+ "symbols": 600,
+ "cohorts": 711,
  "first_fdate": "2016-07-04",
- "last_fdate": "2026-09-16",
+ "last_fdate": "2026-09-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -137,8 +137,8 @@
   "2022": 9414,
   "2023": 9452,
   "2024": 9202,
-  "2025": 34616,
-  "2026": 56639
+  "2025": 34621,
+  "2026": 57951
  },
  "eligible_names_per_date_usd5m": {
   "median": 170.0,
@@ -155,8 +155,8 @@
   "2022": -0.0009628276457078755,
   "2023": -0.031891386955976486,
   "2024": 0.011420771479606628,
-  "2025": 0.010289794765412807,
-  "2026": -0.021340396255254745
+  "2025": 0.01027575321495533,
+  "2026": -0.021736079826951027
  },
  "index": "HSI:HSI",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2020-02-25",
- "code_hash": "83edd05",
+ "code_hash": "adfabb5",
  "builder_md5": "1fffc93214",
  "secs": 12
 }

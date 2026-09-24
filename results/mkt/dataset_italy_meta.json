@@ -2,13 +2,13 @@
  "market": "Italy",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-09-17 10:16",
- "rows": 41424,
- "matured21_rows": 40085,
+ "built": "2026-09-24 10:07",
+ "rows": 41743,
+ "matured21_rows": 40422,
  "symbols": 102,
- "cohorts": 731,
+ "cohorts": 736,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-09-16",
+ "last_fdate": "2026-09-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 2618,
   "2024": 2869,
   "2025": 7504,
-  "2026": 12477
+  "2026": 12796
  },
  "eligible_names_per_date_usd5m": {
   "median": 42.0,
   "p10": 34.0,
-  "last": 46
+  "last": 50
  },
  "r21_mean_by_year": {
   "2016": 0.06162554398179054,
@@ -156,7 +156,7 @@
   "2023": 0.010149960406124592,
   "2024": 0.01408273447304964,
   "2025": 0.020761331543326378,
-  "2026": 0.0054415627382695675
+  "2026": 0.0048711299896240234
  },
  "index": "INDEX:FTSEMIB",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2020-02-25",
- "code_hash": "83edd05",
+ "code_hash": "adfabb5",
  "builder_md5": "1fffc93214",
  "secs": 2
 }
