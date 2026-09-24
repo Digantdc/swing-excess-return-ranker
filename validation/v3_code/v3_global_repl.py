@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[2])
 DS = os.path.join(ROOT, "data", "dataset_global.parquet")
 PRED = os.path.join(ROOT, "validation", "global_preds")
 OUT = os.path.join(ROOT, "validation", "v3_global_repl.json")

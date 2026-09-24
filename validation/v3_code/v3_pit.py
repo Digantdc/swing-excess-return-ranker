@@ -16,9 +16,9 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[2])
 TV = os.path.dirname(ROOT)
-DASH = os.path.join(TV, "sp500-dashboard", "data")
+DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data")
 OUT = os.environ.get("PIT_OUT", os.path.join(ROOT, "validation", "v3_pit.json"))
 MARKETS = os.environ.get("PIT_MARKETS", "China,Japan,Germany,UK,India,Sweden,Canada").split(",")
 PER_MARKET = int(os.environ.get("PIT_PER_MARKET", 6))

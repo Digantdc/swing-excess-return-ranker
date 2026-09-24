@@ -1,6 +1,6 @@
 #!/bin/zsh
 # M-022 v2: pull index benchmarks, then build every non-US market dataset sequentially (one process at a time: memory). Marker state/MKT_DATASET_DONE.
-cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME=$HOME PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
+cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME="${HOME:-/Users/$(id -un)}" PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3
 echo "$(date '+%F %T') start"; "$PY" code/pull_indices.py || echo "index pull failed (idx features NaN)"
 for M in "China" "Japan" "India" "Hong Kong" "Taiwan" "Korea" "Canada" "Australia" "UK" "Singapore" "Germany" "France" "Switzerland" "Netherlands" "Italy" "Spain" "Sweden" "Denmark" "Norway" "Poland" "Finland"; do

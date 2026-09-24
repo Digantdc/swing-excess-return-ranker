@@ -5,7 +5,7 @@ Every value is known at the formation date: EDGAR acceptance timestamps for 8-K 
 Env: SMOKE=1 uses dataset_a_smoke.parquet."""
 import json, os, time
 import numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); GM = os.path.join(TV, "growth-model", "data")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); GM = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(TV, "growth-model")), "data")
 SMOKE = bool(os.environ.get("SMOKE")); t0 = time.time(); log = lambda m: print(f"[{time.time()-t0:6.0f}s] {m}", flush=True)
 ds = pd.read_parquet(os.path.join(ROOT, "data", "dataset_a_smoke.parquet" if SMOKE else "dataset_a.parquet")).sort_values(["fdate", "symbol"]).reset_index(drop=True)
 syms = set(ds.symbol.unique()); fdv = ds.fdate.values.astype("datetime64[ns]"); symv = ds.symbol.values

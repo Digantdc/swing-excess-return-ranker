@@ -2,7 +2,7 @@
 """LANE V2 / Lane 2 — point-in-time integrity, hand recomputation, survivorship, informative missingness, cadence."""
 import json, os, sys
 import numpy as np, pandas as pd
-ROOT = "<project root>/swing-excess-ranker"; GM = "<project root>/growth-model/data"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[1]); GM = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(os.path.dirname(ROOT), "growth-model")), "data")
 out = {}
 DS = os.path.join(ROOT,"data","dataset_m022.parquet")
 d = pd.read_parquet(DS, columns=["fdate","symbol","sector","daily","matured_21","y21","r_o1_c21","ew_ret_21","atr_pct14",

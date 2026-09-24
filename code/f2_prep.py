@@ -10,7 +10,7 @@ import numpy as np, pandas as pd
 import pyarrow.parquet as pq
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.environ.get("F2_CACHE", "<scratchpad>/f2")
+CACHE = os.environ.get("F2_CACHE", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "f2_cache"))
 os.makedirs(CACHE, exist_ok=True)
 t0 = time.time(); log = lambda m: print(f"[{time.time()-t0:6.0f}s] {m}", flush=True)
 

@@ -534,8 +534,8 @@ production selection and S1–S5) · `docs/DEV_M-022_v1.md` · `MODEL_CARD.json`
 `finalize_m022.py`, `c2_calib_pbo.py`, `monitor_m022.py`, `run_daily_m022.sh`, `b2_*.py`, `f2_*.py`.
 
 **Data.** `data/dataset_m022.parquet` (2,546,895 rows × 160 columns) · `data/panel.parquet` (14,681,036 bars, 3,351
-symbols, to 2026-09-08) · `validation/wf_preds/*.parquet` (30 files) · `<project root>/growth-model/data/edgar_8k_events.parquet`
-· `<project root>/growth-model/data/sec_facts_wide.parquet`.
+symbols, to 2026-09-08) · `validation/wf_preds/*.parquet` (30 files) · `$GROWTH_MODEL_DIR/data/edgar_8k_events.parquet` (default `../growth-model`)
+· `$GROWTH_MODEL_DIR/data/sec_facts_wide.parquet`.
 
 **Validator artefacts.** `code/v2_lib.py` and `code/v2_01_replicate.py`, `v2_03_data.py`, `v2_03b_ef.py`,
 `v2_03c_surv.py`, `v2_04_perf.py`, `v2_05_robust.py`, `v2_06_score.py`, `v2_07_calib.py`, `v2_08_book.py` →

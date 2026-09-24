@@ -2,7 +2,7 @@
 [09:27:30] Korea: 14 rows checked, ranks verified
 [09:27:31] Hong Kong: 14 rows checked, ranks verified
 [09:27:33] Taiwan: 14 rows checked, ranks verified
-[09:27:33] wrote <project root>/swing-excess-ranker/validation/v3b_pit_nonus.json
+[09:27:33] wrote <project root>/validation/v3b_pit_nonus.json
 [09:27:33]   r_21d        n=42 max|d|=6.047536338371629e-08 max rel=1.9046343880596355e-05
 [09:27:33]   atr_pct14    n=42 max|d|=2.111039942159776e-08 max rel=8.568782569506469e-07
 [09:27:33]   log_dv20     n=42 max|d|=9.15561237491147e-07 max rel=4.769987068501377e-08

@@ -7,7 +7,7 @@ import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = os.path.join(ROOT, "results"); MON = os.path.join(RES, "monitoring"); os.makedirs(MON, exist_ok=True)
 sc = pd.read_csv(os.path.join(RES, "scores_today.csv")); meta = json.load(open(os.path.join(RES, "scores_meta.json")))
 panel = pd.read_parquet(os.path.join(ROOT, "data", "panel.parquet"), columns=["symbol", "date", "open", "close", "low"]); dates = np.sort(panel.date.unique()); last = pd.Timestamp(dates[-1])
-bm = pd.read_parquet(os.path.join(os.path.dirname(ROOT), "sp500-dashboard", "data", "benchmarks.parquet")); spy = bm[bm.symbol == "SPY"].set_index("date").close
+bm = pd.read_parquet(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(os.path.dirname(ROOT), "sp500-dashboard")), "data", "benchmarks.parquet")); spy = bm[bm.symbol == "SPY"].set_index("date").close
 alerts = []; lvl = {"GREEN": 0, "AMBER": 1, "RED": 2}; verdict = "GREEN"
 def raise_(level, code, text):
     global verdict; alerts.append({"level": level, "code": code, "text": text}); verdict = max(verdict, level, key=lambda x: lvl[x])

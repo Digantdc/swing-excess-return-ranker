@@ -1,7 +1,18 @@
+# Raw/derived market panels and datasets (TradingView-sourced, multi-GB) never go in git: see DATA_MANIFEST.md
 data/
+data/*.parquet
+data/mkt/
 validation/wf_preds/
+validation/global_preds/
+# caches (the 77MB B2 panel-matrix cache was removed from history on 2026-09-24)
+state/b2_cache/
+state/f2_cache/
+state/scratch/
+# fitted boosters (refit by code/finalize_m022.py / code/score_global.py --refit)
 models/*.joblib
+models/*.ubj
+# logs and interpreter droppings
 state/*.log
 __pycache__/
-models/*.ubj
-validation/global_preds/
+*.pyc
+.DS_Store

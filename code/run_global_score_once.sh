@@ -1,5 +1,5 @@
 #!/bin/zsh
-cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME=$HOME PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
+cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME="${HOME:-/Users/$(id -un)}" PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3
 echo "$(date '+%F %T') score_global --refit"; "$PY" code/score_global.py --refit || echo "SCORE FAILED"
 "$PY" code/monitor_global.py || echo "MONITOR FAILED"

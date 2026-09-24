@@ -1,7 +1,7 @@
 """LANE V2 shared helpers — independent of the developer's code paths."""
 import json, os
 import numpy as np, pandas as pd
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[1])
 FLOOR = float(np.log(1e7)); COST = 0.0025; ACCEPT_FROM = pd.Timestamp("2025-09-01")
 EVAL_COLS = ["fdate","symbol","sector","daily","matured_21","matured_42","y21","y21_c0","y10","y42",
              "r_o1_c21","r_o1_c10","r_o1_c42","r_c0_c21","spy_ret_21","spy_ret_10","spy_ret_42",

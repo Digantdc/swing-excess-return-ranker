@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template. Install:  sed -e "s|@ROOT@|$PWD|g" -e "s|@HOME@|$HOME|g" launchd/com.digant.m022.global.plist > ~/Library/LaunchAgents/com.digant.m022.global.plist
+     then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.digant.m022.global.plist   (run from the project root) -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.digant.m022.global</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>@ROOT@/code/run_global_daily.sh</string></array>
+  <key>WorkingDirectory</key><string>@ROOT@</string>
+  <key>StandardOutPath</key><string>@ROOT@/state/global_daily.log</string>
+  <key>StandardErrorPath</key><string>@ROOT@/state/global_daily.log</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>5</integer></dict>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>@HOME@</string></dict>
+</dict>
+</plist>

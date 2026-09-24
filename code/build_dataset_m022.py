@@ -14,8 +14,8 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TV = os.path.dirname(ROOT)
-GM = os.path.join(TV, "growth-model", "data")
-DASH = os.path.join(TV, "sp500-dashboard", "data")
+GM = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(TV, "growth-model")), "data")
+DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data")
 SMOKE = bool(os.environ.get("SMOKE"))
 OUT = os.path.join(ROOT, "data", "dataset_a_smoke.parquet" if SMOKE else "dataset_a.parquet")
 t0 = time.time()
@@ -332,7 +332,7 @@ meta = {"built": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ds)), "matured
         "first_fdate": str(ds.fdate.min().date()), "last_fdate": str(ds.fdate.max().date()), "features": [k for k in S if k not in ("dv20_med",)] + list(regf.columns), "n_features": len(S) + len(regf.columns) - 1,
         "labels": list(LB.keys()) + [f"y{n}" for n in HORIZONS] + [f"y{n}_c0" for n in HORIZONS], "rows_by_year": ds.groupby(ds.fdate.dt.year).size().to_dict(),
         "r21_mean_by_year": {str(y): float(g.r_o1_c21.mean()) for y, g in m.groupby(m.fdate.dt.year)}, "step_days": STEP, "daily_from": DAILY_FROM, "entry": "next open (O1); close-entry variants r_c0_*",
-        "source_panel": PANEL if os.path.exists(PANEL) else os.path.join(GM, "ohlcv_repaired.parquet"), "smoke": SMOKE,
+        "source_panel": os.path.relpath(PANEL, ROOT) if os.path.exists(PANEL) else "growth-model/data/ohlcv_repaired.parquet", "smoke": SMOKE,
         "code_hash": __import__("subprocess").run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip() or "untracked",
         "builder_md5": __import__("hashlib").md5(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:10]}
 json.dump(meta, open(os.path.join(ROOT, "results", "dataset_a_meta_smoke.json" if SMOKE else "dataset_a_meta.json"), "w"), indent=1, default=str)

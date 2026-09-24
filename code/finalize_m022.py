@@ -96,6 +96,6 @@ card["validation"]["oldest_open_days"] = 0
 json.dump(card, open(os.path.join(ROOT, "MODEL_CARD.json"), "w"), indent=1); print("MODEL_CARD.json written; champion", cfg_name, "gates", {k: v for k, v in gates.items() if not isinstance(v, dict)})
 if not NOSCORE: subprocess.run([sys.executable, os.path.join(ROOT, "code", "score_m022.py")], check=True, env=dict(os.environ, PYTHONWARNINGS="ignore"))
 if REG:
-    reg_p = os.path.join(TV, "model-risk-platform", "pipeline", "models_registry.json"); reg = json.load(open(reg_p))
-    if not any(m["id"] == "M-022" for m in reg["models"]): reg["models"].append({"id": "M-022", "path": ROOT, "github": None, "card": "MODEL_CARD.json"}); json.dump(reg, open(reg_p, "w"), indent=1); print("registered M-022")
-v = subprocess.run([sys.executable, os.path.join(TV, "model-risk-platform", "pipeline", "validate_card.py"), os.path.join(ROOT, "MODEL_CARD.json")], capture_output=True, text=True); print("validate_card:", (v.stdout.strip() or "clean")[-600:], "rc", v.returncode)
+    reg_p = os.path.join(os.environ.get("MRP_DIR", os.path.join(TV, "model-risk-platform")), "pipeline", "models_registry.json"); reg = json.load(open(reg_p))
+    if not any(m["id"] == "M-022" for m in reg["models"]): reg["models"].append({"id": "M-022", "path": os.path.basename(ROOT), "github": None, "card": "MODEL_CARD.json"}); json.dump(reg, open(reg_p, "w"), indent=1); print("registered M-022")
+v = subprocess.run([sys.executable, os.path.join(os.environ.get("MRP_DIR", os.path.join(TV, "model-risk-platform")), "pipeline", "validate_card.py"), os.path.join(ROOT, "MODEL_CARD.json")], capture_output=True, text=True); print("validate_card:", (v.stdout.strip() or "clean")[-600:], "rc", v.returncode)

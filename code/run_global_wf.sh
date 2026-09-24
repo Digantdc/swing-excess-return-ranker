@@ -1,7 +1,7 @@
 #!/bin/zsh
 # M-022 v2 global walk-forward: waits for the market builds, a clock gate (>= 11:00 SGT, after the dashboard/M-021/M-022 morning jobs) and
 # >= 6 GB of free+inactive memory; then assembles data/dataset_global.parquet and runs every pre-registered config. Marker state/GLOBAL_WF_DONE.
-cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME=$HOME PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
+cd "$(dirname "$0")/.."; export PYTHONWARNINGS=ignore HOME="${HOME:-/Users/$(id -un)}" PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3; ts() { date '+%F %T'; }
 while [ ! -f state/MKT_DATASET_DONE ]; do sleep 120; done; echo "$(ts) builds done"
 now() { echo $((10#$(date +%H)*100+10#$(date +%M))); }; while [ "$(now)" -lt "${GATE:-0800}" ]; do sleep 300; done; echo "$(ts) clock gate passed"

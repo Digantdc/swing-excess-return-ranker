@@ -9,7 +9,7 @@ attaches the v1 labels (next-open entry, 10/21/42 sessions, close-entry variants
 data/mkt/dataset_<market>.parquet + results/mkt/dataset_<market>_meta.json. All features use bars <= formation date."""
 import json, os, sys, time
 import numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); DASH = os.path.join(TV, "sp500-dashboard", "data")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data")
 MARKET = os.environ.get("MARKET", "Singapore"); STEP = int(os.environ.get("STEP", 5))
 FIRST_FDATE = "2016-07-01"; DAILY_FROM = "2025-09-01"; HORIZONS = (10, 21, 42); HMAX = 42
 t0 = time.time()

@@ -11,7 +11,7 @@ if [ "$1" = "submit" ]; then
   echo "submitted com.digant.m022.wfv2 -> $ROOT/state/wf_v2.log"
   exit 0
 fi
-export PYTHONWARNINGS=ignore HOME=$HOME OMP_NUM_THREADS=6
+export PYTHONWARNINGS=ignore HOME="${HOME:-/Users/$(id -un)}" OMP_NUM_THREADS=6
 export PATH=/Library/Frameworks/Python.framework/Versions/3.13/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3
 echo "=== M-022 v2 Lane U start $(date '+%F %T') ==="

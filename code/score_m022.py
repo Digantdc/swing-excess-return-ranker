@@ -32,7 +32,7 @@ out["pick"] = out.symbol.isin(sel); out["screen"] = out.pick
 mom = d.iloc[isc][["symbol", "sector", "r_12_1", "atr_pct14", "log_dv20", "log_price"]].copy(); mom = mom[(mom.log_dv20 >= W.FLOOR) & (np.exp(mom.log_price) >= 5)]
 mom["ra"] = mom.r_12_1 / mom.atr_pct14.clip(lower=0.01); bench_sel = mom.sort_values("ra", ascending=False).drop_duplicates("sector").head(10).symbol.tolist()
 out["stop_pct"] = 3 * out.atr_pct14 * 100; out["gap_veto_pct"] = out.atr_pct14 * 100
-uni = pd.read_csv(os.path.join(TV, "sp500-dashboard", "data", "universe.csv")); out["name"] = out.symbol.map(dict(zip(uni.symbol, uni.name))).fillna(out.symbol)
+uni = pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv")); out["name"] = out.symbol.map(dict(zip(uni.symbol, uni.name))).fillna(out.symbol)
 def thesis(r):
     s = f"Expected 21-session excess rank {r.rank_pct*100:.1f}th pct (risk-adjusted #{int(r.rank_ra) if pd.notna(r.rank_ra) else '-'}); ATR {r.atr_pct14*100:.1f}%/day → disaster stop {r.stop_pct:.0f}% below entry, gap veto ≥{r.gap_veto_pct:.1f}%; ${r.dvol_m:.0f}M/day, mcap ${r.mcap_b:.1f}B; {abs(r.px_52wh)*100:.0f}% off the 52w high, {'above' if r.px_sma200 > 0 else 'below'} the 200-DMA"
     bits = []

@@ -28,4 +28,4 @@
 [09:26:38] pooled non-US IC +0.0472 [0.0303 0.0628] | lists mean +0.35%
 [09:26:40] placebo IC all +0.00054 vs real +0.04607
 [09:26:43] acceptance: Aust:-0.36 Cana:-0.27 Chin:+0.64 Denm:+nan Finl:+nan Fran:+0.83 Germ:+0.43 Hong:+0.69 Indi:+1.75 Ital:+1.53 Japa:+0.54 Kore:-0.83 Neth:+1.07 Norw:-1.02 Pola:+nan Sing:-0.14 Spai:-0.08 Swed:+0.70 Swit:+0.14 Taiw:-2.41 UK:+0.52 US:-1.02
-[09:26:43] wrote <project root>/swing-excess-ranker/validation/v3_global_part2.json
+[09:26:43] wrote <project root>/validation/v3_global_part2.json

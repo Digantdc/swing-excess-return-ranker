@@ -29,7 +29,7 @@ import wf_m022 as W                                     # library only - never e
 
 DS_PATH   = os.environ.get("DS", os.path.join(ROOT, "data", "dataset_m022.parquet"))
 PRED_DIR  = os.environ.get("PRED_DIR", os.path.join(ROOT, "validation", "wf_preds"))
-SCRATCH   = os.environ.get("SCRATCH", "<scratchpad>")
+SCRATCH   = os.environ.get("SCRATCH", os.path.join(ROOT, "state", "scratch"))
 OUT       = os.environ.get("WF2_OUT", os.path.join(ROOT, "results", "walkforward_m022_v2.json"))
 V1_JSON   = os.path.join(ROOT, "results", "walkforward_m022.json")
 ACCEPT_FROM = "2025-09-01"; PURGE_DAYS = 90

@@ -3,7 +3,8 @@
 # re-assembles data/dataset_global.parquet, refits the boosters on Mondays (weekly cadence = the validated operating convention), scores the
 # last complete session per market, monitors, refreshes the platform feed. Idempotent on the global as_of. monitor runs on every exit path.
 set -uo pipefail
-PY="/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"; DASH="$DIR/../sp500-dashboard"
+PY="${PYTHON:-/Library/Frameworks/Python.framework/Versions/3.13/bin/python3}"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"
+DASH="${COCKPIT_DIR:-$DIR/../sp500-dashboard}"; export COCKPIT_DIR="$DASH"   # the cockpit checkout that holds the TradingView-built panels
 export PYTHONWARNINGS=ignore; ts() { date '+%F %H:%M:%S'; }; RC=0
 finish() { "$PY" code/monitor_global.py || echo "$(ts) monitor global FAILED"; "$PY" "$DASH/pipeline/engine_models.py" >/dev/null 2>&1 || echo "$(ts) WARN engine"; echo "$(ts) end rc=$RC"; }
 trap finish EXIT

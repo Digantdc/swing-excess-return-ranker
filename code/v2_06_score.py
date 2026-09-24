@@ -3,7 +3,7 @@
 import bisect, json, os, sys, time
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[1])
 t0=time.time(); log=lambda m: print(f"[{time.time()-t0:6.0f}s] {m}", flush=True)
 ch = json.load(open(os.path.join(ROOT,"results","champion.json"))); feats = ch["feats"]
 need = sorted(set(feats) | {"fdate","symbol","sector","daily","matured_21","y21","atr_pct14","log_dv20","log_price"})

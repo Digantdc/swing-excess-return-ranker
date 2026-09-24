@@ -2,7 +2,7 @@
 """LANE V2 / Lane 2c — survivorship, informative missingness (coverage flags), cadence and acceptance-window pooling."""
 import json, os
 import numpy as np, pandas as pd
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[1])
 out = {}
 d = pd.read_parquet(os.path.join(ROOT,"data","dataset_m022.parquet"),
     columns=["fdate","symbol","sector","daily","matured_21","n_fwd_bars","y21","r_o1_c21","log_dv20","atr_pct14",

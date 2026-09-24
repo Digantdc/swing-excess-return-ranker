@@ -2,7 +2,7 @@
 """LANE V2 / Lane 2b — hand-recompute one E feature (EAR, after-open rule) and one F feature (SUE by filing date)."""
 import json, os
 import numpy as np, pandas as pd
-ROOT = "<project root>/swing-excess-ranker"; GM = "<project root>/growth-model/data"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[1]); GM = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(os.path.dirname(ROOT), "growth-model")), "data")
 out = {}
 d = pd.read_parquet(os.path.join(ROOT,"data","dataset_m022.parquet"),
                     columns=["fdate","symbol","daily","ear","ear5","abn_vol_ear","days_since_ear","sue","ni_sue","matured_21"])

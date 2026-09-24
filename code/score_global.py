@@ -42,7 +42,7 @@ def fit_or_load(cfg_name):
         m.fit(d[feats].iloc[itr], np.clip(d.y21.values[itr], -0.5, 0.5), sample_weight=w); m.save_model(os.path.join(MOD, f"global_{cfg_name}_s{s}.ubj")); boosters.append(m)
     meta = {"config": cfg_name, "train_through": str(cutoff.date()), "n_train": int(len(itr)), "seeds": SEEDS, "fitted": time.strftime("%Y-%m-%d %H:%M"), "quick": QUICK}; json.dump(meta, open(meta_p, "w"), indent=1); return boosters, feats, meta
 models = {n: fit_or_load(n) for n in needed}
-uni = pd.read_csv(os.path.join(TV, "sp500-dashboard", "data", "universe.csv")); names = dict(zip(uni.symbol, uni.name))
+uni = pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv")); names = dict(zip(uni.symbol, uni.name))
 from scipy.stats import spearmanr
 rows = []; blocs = {}; asof = {}
 for mk in [m for m in d.market.unique() if m != "US"]:

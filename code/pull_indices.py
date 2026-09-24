@@ -3,7 +3,7 @@
 Candidates are tried in order per market; the first that returns >= 1500 bars wins. Missing markets simply get NaN idx features."""
 import os, sys, time, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT)
-sys.path.insert(0, os.path.join(TV, "sp500-dashboard", "pipeline")); import tv_ws_history as t
+sys.path.insert(0, os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "pipeline")); import tv_ws_history as t
 CAND = {"China": ["SSE:000001", "SZSE:399001"], "Japan": ["TVC:NI225", "TSE:NI225"], "India": ["NSE:NIFTY", "BSE:SENSEX"], "Hong Kong": ["HSI:HSI", "TVC:HSI"], "Taiwan": ["TWSE:TAIEX", "TVC:TWII"],
         "Korea": ["KRX:KOSPI", "TVC:KOSPI"], "Canada": ["TSX:TSX", "TVC:TSX"], "Australia": ["ASX:XJO", "TVC:AUS200"], "UK": ["FTSE:UKX", "TVC:UKX"], "Singapore": ["TVC:STI", "SGX:STI"],
         "Germany": ["XETR:DAX", "TVC:DAX"], "France": ["EURONEXT:PX1", "TVC:CAC40"], "Switzerland": ["SIX:SMI", "TVC:SMI"], "Netherlands": ["EURONEXT:AEX", "TVC:AEX"], "Italy": ["INDEX:FTSEMIB", "MIL:FTSEMIB", "TVC:FTSEMIB", "INDEX:MIB"],

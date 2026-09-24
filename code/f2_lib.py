@@ -3,7 +3,7 @@
 import json, os
 import numpy as np
 
-CACHE = os.environ.get("F2_CACHE", "<scratchpad>/f2")
+CACHE = os.environ.get("F2_CACHE", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "f2_cache"))
 
 
 def load_cache():

@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[2])
 DS = os.path.join(ROOT, "data", "dataset_global.parquet")
 OUT = os.path.join(ROOT, "validation", "v3_global_bench.json")
 ACCEPT = pd.Timestamp("2025-09-01")

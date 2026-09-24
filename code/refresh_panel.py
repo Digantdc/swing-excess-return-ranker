@@ -6,8 +6,8 @@ each symbol's last date. A session whose US symbol count is below 90% of the tra
 import os, sys, time
 import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT)
-SRC = os.path.join(TV, "growth-model", "data", "ohlcv_repaired.parquet")
-DASH = os.path.join(TV, "sp500-dashboard", "data", "ohlcv.parquet")
+SRC = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(TV, "growth-model")), "data", "ohlcv_repaired.parquet")
+DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "ohlcv.parquet")
 OUT = os.path.join(ROOT, "data", "panel.parquet")
 cols = ["symbol", "date", "open", "high", "low", "close", "volume"]
 panel = pd.read_parquet(OUT if os.path.exists(OUT) else SRC, columns=cols)

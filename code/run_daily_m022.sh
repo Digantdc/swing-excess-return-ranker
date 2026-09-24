@@ -2,7 +2,8 @@
 # M-022 daily shadow scoring: runs after the M-021 job (09:05 SGT) has refreshed the shared panel. Rebuilds the weekly dataset
 # (~6 min), scores the last session, monitors, refreshes the platform feed. monitor runs on every exit path.
 set -uo pipefail
-PY="/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"; DASH="$DIR/../sp500-dashboard"
+PY="${PYTHON:-/Library/Frameworks/Python.framework/Versions/3.13/bin/python3}"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"
+DASH="${COCKPIT_DIR:-$DIR/../sp500-dashboard}"; export COCKPIT_DIR="$DASH"   # the cockpit checkout that holds the TradingView-built panels
 export PYTHONWARNINGS=ignore; ts() { date '+%F %H:%M:%S'; }; RC=0
 finish() { "$PY" code/monitor_m022.py || echo "$(ts) monitor FAILED"; "$PY" "$DASH/pipeline/engine_models.py" >/dev/null 2>&1 || echo "$(ts) WARN engine"; echo "$(ts) end rc=$RC"; }
 trap finish EXIT

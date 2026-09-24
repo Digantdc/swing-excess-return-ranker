@@ -4,4 +4,4 @@
 [09:28:40] Europe rows 141,351; S1g markets ['France', 'Germany', 'Italy', 'Switzerland']; measured ['France', 'Germany', 'Italy', 'Netherlands', 'Spain', 'Sweden', 'Switzerland']
 [09:28:41] Europe bloc: publishes on 47% of dates; list excess +0.57% CI [+0.20,+1.07] | 6.7 names, 16% from markets with no measured IC, 21% from NOT FIT markets
 [09:28:41] Europe bloc, S1g markets only: +0.82% CI [+0.28,+1.45] on 684 dates
-[09:28:41] wrote <project root>/swing-excess-ranker/validation/v3b_gates_bloc.json
+[09:28:41] wrote <project root>/validation/v3b_gates_bloc.json

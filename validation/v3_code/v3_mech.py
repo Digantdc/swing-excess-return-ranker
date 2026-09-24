@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v3_us import (load_eval, read_pred, derive, per_date_ic, month_block_boot,
                    rule_block, LN1E7, ACCEPT, PROD, log)
 
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[2])
 OUT = os.path.join(ROOT, "validation", "v3_mech.json")
 
 

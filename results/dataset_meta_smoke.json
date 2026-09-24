@@ -171,7 +171,7 @@
  "step_days": 5,
  "daily_from": "2025-09-01",
  "entry": "next open (O1); close-entry variants r_c0_*",
- "source_panel": "<project root>/swing-excess-ranker/data/panel.parquet",
+ "source_panel": "data/panel.parquet",
  "smoke": true,
  "code_hash": "untracked",
  "builder_md5": "b658d73ac9",

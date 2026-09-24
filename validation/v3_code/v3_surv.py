@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v3_us import (load_eval, read_pred, per_date_ic, month_block_boot, rule_block,
                    paired_boot, LN1E7, ACCEPT, PROD, log)
 
-ROOT = "<project root>/swing-excess-ranker"
+from pathlib import Path; ROOT = str(Path(__file__).resolve().parents[2])
 TV = os.path.dirname(ROOT)
 OUT = os.path.join(ROOT, "validation", "v3_surv.json")
 
@@ -29,7 +29,7 @@ def main():
     inc = read_pred("xgb_A")
     emax = inc.fdate.max()
 
-    uni = pd.read_csv(os.path.join(TV, "sp500-dashboard", "data", "universe.csv"))
+    uni = pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv"))
     us = set(uni.loc[uni.region == "US", "symbol"].astype(str))
     log(f"dashboard US universe: {len(us)} symbols")
 

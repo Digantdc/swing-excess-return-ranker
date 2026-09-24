@@ -10,7 +10,7 @@ availability date). Learners on within-date ranks: XGB regressor (A, A+E, E), ri
 excess return per entry (month-block CI), naive 21-session book vs SPY. Output probe/m022_probe.json + PROBE.md."""
 import json, os, sys, time
 import numpy as np, pandas as pd
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); GM = os.path.join(TV, "growth-model", "data"); DASH = os.path.join(TV, "sp500-dashboard", "data")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); GM = os.path.join(os.environ.get("GROWTH_MODEL_DIR", os.path.join(TV, "growth-model")), "data"); DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data")
 sys.path.insert(0, os.path.join(ROOT, "code")); import wf_swing as W
 t0 = time.time(); log = lambda m: print(f"[{time.time()-t0:6.0f}s] {m}", flush=True)
 H = 21; FLOOR = float(np.log(1e7)); SEED = 7
