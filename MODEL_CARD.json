@@ -96,7 +96,7 @@
   "data_refresh": "daily",
   "retrain": "quarterly",
   "revalidation": "12m",
-  "monitoring": "weekly freshness/coverage/overlap + settled 21-session outcomes (US); per-bloc freshness, coverage vs the walk-forward median, seed rank agreement, turnover and settled outcomes for both the production and the shadow challenger list (non-US)"
+  "monitoring": "weekly freshness/coverage/overlap + settled 21-session outcomes (US); per-bloc freshness, coverage vs the walk-forward median, seed rank agreement, turnover and settled outcomes for both the production and the shadow challenger list (non-US) Global freshness is counted in panel sessions since 2026-09-24: RED at 2+ sessions behind (1 is normal while the day's intraday bar sits in the panel), plus an AMBER when the scored bar's volume is below 0.5x its 20-session median. The earlier calendar-day rule raised a false RED on Japan's 2026-09-21..23 holidays; docs/NOTE_2026-09-24_global_monitor.md has the check and the sessions missing from the cockpit panel in September 2026."
  },
  "materiality": {
   "rating": "Medium",
