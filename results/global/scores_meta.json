@@ -2,122 +2,122 @@
  "champion": "G_pooled",
  "overrides": {},
  "as_of": {
-  "Australia": "2026-09-23",
-  "Canada": "2026-09-23",
-  "China": "2026-09-23",
-  "Denmark": "2026-09-23",
-  "Finland": "2026-09-23",
-  "France": "2026-09-23",
-  "Germany": "2026-09-23",
-  "Hong Kong": "2026-09-23",
-  "India": "2026-09-23",
-  "Italy": "2026-09-23",
-  "Japan": "2026-09-18",
+  "Australia": "2026-09-24",
+  "Canada": "2026-09-25",
+  "China": "2026-09-24",
+  "Denmark": "2026-09-25",
+  "Finland": "2026-09-25",
+  "France": "2026-09-25",
+  "Germany": "2026-09-25",
+  "Hong Kong": "2026-09-25",
+  "India": "2026-09-25",
+  "Italy": "2026-09-25",
+  "Japan": "2026-09-25",
   "Korea": "2026-09-23",
-  "Netherlands": "2026-09-23",
-  "Norway": "2026-09-23",
-  "Poland": "2026-09-23",
-  "Singapore": "2026-09-22",
-  "Spain": "2026-09-23",
-  "Sweden": "2026-09-23",
-  "Switzerland": "2026-09-23",
-  "Taiwan": "2026-09-22",
-  "UK": "2026-09-23"
+  "Netherlands": "2026-09-25",
+  "Norway": "2026-09-25",
+  "Poland": "2026-09-25",
+  "Singapore": "2026-09-25",
+  "Spain": "2026-09-25",
+  "Sweden": "2026-09-25",
+  "Switzerland": "2026-09-25",
+  "Taiwan": "2026-09-24",
+  "UK": "2026-09-25"
  },
  "blocs": {
   "Australia": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-24",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 144,
+   "n_eligible": 143,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9297156568323617
+   "seed_rho": 0.9300152792660179
   },
   "Canada": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-25",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "FIT WITH CONDITIONS \u2014 ranking only",
    "use": "ranking-only",
-   "n_eligible": 197,
+   "n_eligible": 194,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9673613851835693
+   "seed_rho": 0.9650916619830792
   },
   "China": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-24",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 3459,
+   "n_eligible": 3436,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9734375518690878
+   "seed_rho": 0.9756806921801001
   },
   "Hong Kong": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-25",
    "status": "SIGNAL-ONLY",
    "gate_status": "COVERED",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 258,
+   "n_eligible": 256,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9693148999195857
+   "seed_rho": 0.9319940106852173
   },
   "India": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-25",
    "status": "LIST",
    "gate_status": "COVERED",
    "validation": "FIT WITH CONDITIONS",
    "use": "list",
    "n_eligible": 303,
    "picks": [
+    "IOC.NS",
     "CANBK.NS",
     "GMRAIRPORT.NS",
-    "MOREPENLAB.NS",
     "MOTHERSON.NS",
+    "MOREPENLAB.NS",
+    "CUPID.NS",
     "SHADOWFAX.NS",
-    "IOC.NS",
-    "WELSPUNLIV.NS",
-    "IOLCP.NS",
+    "VEDL.NS",
     "ADANIPOWER.NS",
-    "PVRINOX.NS"
+    "PFOCUS.NS"
    ],
    "challenger_picks": [
     "MOREPENLAB.NS",
-    "TFCILTD.NS",
-    "HFCL.NS",
-    "IOLCP.NS",
     "CUPID.NS",
-    "SHREEJISPG.NS",
-    "SANSERA.NS",
-    "ADANIPOWER.NS",
+    "HFCL.NS",
+    "TFCILTD.NS",
+    "IOLCP.NS",
+    "ASHOKLEY.NS",
+    "BELRISE.NS",
     "IOC.NS",
-    "PVRINOX.NS"
+    "ADANIPOWER.NS",
+    "PFOCUS.NS"
    ],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9792356054107662
+   "seed_rho": 0.9660717054313183
   },
   "Japan": {
-   "as_of": "2026-09-18",
+   "as_of": "2026-09-25",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "FIT WITH CONDITIONS \u2014 ranking only",
    "use": "ranking-only",
-   "n_eligible": 646,
+   "n_eligible": 654,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9584916381719616
+   "seed_rho": 0.9551276974203892
   },
   "Korea": {
    "as_of": "2026-09-23",
@@ -125,10 +125,10 @@
    "gate_status": "COVERED",
    "validation": "FIT WITH CONDITIONS",
    "use": "list",
-   "n_eligible": 241,
+   "n_eligible": 239,
    "picks": [
-    "069540.KS",
     "018880.KS",
+    "069540.KS",
     "047040.KS",
     "100790.KS",
     "093370.KS",
@@ -151,51 +151,51 @@
     "267250.KS"
    ],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9417606600734576
+   "seed_rho": 0.9489144097787254
   },
   "Singapore": {
-   "as_of": "2026-09-22",
+   "as_of": "2026-09-25",
    "status": "NOT FIT",
    "gate_status": "NOT FIT",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 30,
+   "n_eligible": 29,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9563427800269907
+   "seed_rho": 0.9360323886639677
   },
   "Taiwan": {
-   "as_of": "2026-09-22",
+   "as_of": "2026-09-24",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 315,
+   "n_eligible": 317,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9672899320122212
+   "seed_rho": 0.9639183947941922
   },
   "UK": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-25",
    "status": "SIGNAL-ONLY",
    "gate_status": "SIGNAL-ONLY",
    "validation": "FIT WITH CONDITIONS \u2014 ranking only",
    "use": "ranking-only",
-   "n_eligible": 148,
+   "n_eligible": 151,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
-   "seed_rho": 0.9549978929624948
+   "seed_rho": 0.9098845022970278
   },
   "Europe": {
-   "as_of": "2026-09-23",
+   "as_of": "2026-09-25",
    "status": "SIGNAL-ONLY",
    "gate_status": "n/a (gates are per market)",
    "validation": "NOT FIT",
    "use": "none",
-   "n_eligible": 374,
+   "n_eligible": 375,
    "picks": [],
    "challenger_picks": [],
    "source_cfg": "G_pooled",
@@ -211,7 +211,7 @@
    "note": "bloc back-test +0.26% [-0.36, +0.87] per entry, 0/11 markets pass S2g; demoted to SIGNAL-ONLY, no picks (F-V3-14 / U2-1); NOT MEASURABLE markets excluded from its pool"
   }
  },
- "scored": 7892,
+ "scored": 7874,
  "models": {
   "G_pooled": {
    "config": "G_pooled",
@@ -226,7 +226,7 @@
    "quick": false
   }
  },
- "ts": "2026-09-24 10:11",
+ "ts": "2026-09-26 14:28",
  "quick": false,
- "panel_date": "2026-09-24"
+ "panel_date": "2026-09-25"
 }

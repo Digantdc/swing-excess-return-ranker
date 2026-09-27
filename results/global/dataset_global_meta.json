@@ -1,139 +1,139 @@
 {
  "markets": {
   "US": {
-   "rows": 2575990,
+   "rows": 2581797,
    "symbols": 3268,
    "first": "2003-01-02"
   },
   "Australia": {
-   "rows": 110966,
-   "symbols": 268,
+   "rows": 111394,
+   "symbols": 269,
    "first": "2016-09-02",
    "names_per_date_usd5m_median": 107.0
   },
   "Canada": {
-   "rows": 149373,
-   "symbols": 354,
+   "rows": 149849,
+   "symbols": 355,
    "first": "2016-09-07",
    "names_per_date_usd5m_median": 143.0
   },
   "China": {
-   "rows": 2100912,
-   "symbols": 4871,
+   "rows": 2108213,
+   "symbols": 4874,
    "first": "2016-07-01",
-   "names_per_date_usd5m_median": 2518.0
+   "names_per_date_usd5m_median": 2519.0
   },
   "Denmark": {
-   "rows": 19719,
+   "rows": 19821,
    "symbols": 38,
    "first": "2016-10-07",
    "names_per_date_usd5m_median": 22.0
   },
   "Finland": {
-   "rows": 14602,
+   "rows": 14656,
    "symbols": 35,
    "first": "2016-10-21",
    "names_per_date_usd5m_median": 16.0
   },
   "France": {
-   "rows": 70777,
+   "rows": 71045,
    "symbols": 139,
    "first": "2016-12-16",
    "names_per_date_usd5m_median": 79.0
   },
   "Germany": {
-   "rows": 73132,
+   "rows": 73414,
    "symbols": 168,
    "first": "2016-11-28",
-   "names_per_date_usd5m_median": 79.0
+   "names_per_date_usd5m_median": 80.0
   },
   "Hong Kong": {
-   "rows": 163979,
-   "symbols": 600,
+   "rows": 164527,
+   "symbols": 602,
    "first": "2016-07-04",
-   "names_per_date_usd5m_median": 170.0
+   "names_per_date_usd5m_median": 171.0
   },
   "India": {
-   "rows": 241798,
-   "symbols": 907,
+   "rows": 243234,
+   "symbols": 908,
    "first": "2016-07-25",
-   "names_per_date_usd5m_median": 231.5
+   "names_per_date_usd5m_median": 233.5
   },
   "Italy": {
-   "rows": 41743,
+   "rows": 41949,
    "symbols": 102,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 42.0
   },
   "Japan": {
-   "rows": 582054,
-   "symbols": 1352,
+   "rows": 583890,
+   "symbols": 1356,
    "first": "2016-07-01",
-   "names_per_date_usd5m_median": 536.0
+   "names_per_date_usd5m_median": 538.5
   },
   "Korea": {
-   "rows": 217966,
-   "symbols": 548,
+   "rows": 218428,
+   "symbols": 549,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 213.0
   },
   "Netherlands": {
-   "rows": 28204,
+   "rows": 28304,
    "symbols": 55,
    "first": "2016-12-23",
    "names_per_date_usd5m_median": 32.0
   },
   "Norway": {
-   "rows": 24286,
-   "symbols": 76,
+   "rows": 24494,
+   "symbols": 75,
    "first": "2016-09-30",
-   "names_per_date_usd5m_median": 19.0
+   "names_per_date_usd5m_median": 20.0
   },
   "Poland": {
-   "rows": 15975,
+   "rows": 16088,
    "symbols": 43,
    "first": "2016-10-03",
    "names_per_date_usd5m_median": 12.0
   },
   "Singapore": {
-   "rows": 24316,
-   "symbols": 69,
+   "rows": 24416,
+   "symbols": 70,
    "first": "2016-10-05",
    "names_per_date_usd5m_median": 26.0
   },
   "Spain": {
-   "rows": 28647,
+   "rows": 28779,
    "symbols": 69,
    "first": "2016-12-23",
    "names_per_date_usd5m_median": 31.0
   },
   "Sweden": {
-   "rows": 53496,
+   "rows": 53780,
    "symbols": 154,
    "first": "2016-10-21",
    "names_per_date_usd5m_median": 42.0
   },
   "Switzerland": {
-   "rows": 57323,
+   "rows": 57441,
    "symbols": 124,
    "first": "2016-10-24",
    "names_per_date_usd5m_median": 57.0
   },
   "Taiwan": {
-   "rows": 219671,
-   "symbols": 683,
+   "rows": 219210,
+   "symbols": 685,
    "first": "2016-07-01",
    "names_per_date_usd5m_median": 226.0
   },
   "UK": {
-   "rows": 134565,
-   "symbols": 306,
+   "rows": 134740,
+   "symbols": 307,
    "first": "2016-10-24",
-   "names_per_date_usd5m_median": 128.0
+   "names_per_date_usd5m_median": 127.0
   }
  },
- "built": "2026-09-24 10:10",
- "rows": 6949494,
+ "built": "2026-09-26 14:28",
+ "rows": 6969469,
  "features": [
   "f_r_1d",
   "f_r_2d",
@@ -261,16 +261,16 @@
   "2013": 69367,
   "2014": 77460,
   "2015": 79925,
-  "2016": 156267,
-  "2017": 302522,
-  "2018": 295137,
-  "2019": 298748,
-  "2020": 341962,
-  "2021": 395264,
-  "2022": 401383,
-  "2023": 415724,
-  "2024": 440089,
-  "2025": 1175463,
-  "2026": 1945626
+  "2016": 156663,
+  "2017": 303929,
+  "2018": 296679,
+  "2019": 299688,
+  "2020": 342187,
+  "2021": 395283,
+  "2022": 401405,
+  "2023": 415760,
+  "2024": 440119,
+  "2025": 1175571,
+  "2026": 1960876
  }
 }
