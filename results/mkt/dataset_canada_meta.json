@@ -2,13 +2,13 @@
  "market": "Canada",
  "ccy": "CAD",
  "minor_unit": 1.0,
- "built": "2026-09-26 13:22",
- "rows": 149849,
- "matured21_rows": 144140,
+ "built": "2026-10-03 12:25",
+ "rows": 151160,
+ "matured21_rows": 145495,
  "symbols": 355,
- "cohorts": 720,
+ "cohorts": 725,
  "first_fdate": "2016-09-07",
- "last_fdate": "2026-09-25",
+ "last_fdate": "2026-10-02",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 9318,
   "2024": 9650,
   "2025": 26721,
-  "2026": 49351
+  "2026": 50662
  },
  "eligible_names_per_date_usd5m": {
-  "median": 143.0,
-  "p10": 102.7,
-  "last": 194
+  "median": 144.0,
+  "p10": 103.0,
+  "last": 193
  },
  "r21_mean_by_year": {
   "2016": 0.017729591578245163,
@@ -156,7 +156,7 @@
   "2023": 0.001730121555738151,
   "2024": 0.014758014120161533,
   "2025": 0.03719509765505791,
-  "2026": 0.010618336498737335
+  "2026": 0.00936280656605959
  },
  "index": "TSX:TSX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "2e97f57",
+ "code_hash": "5ea6396",
  "builder_md5": "1f14c5f869",
- "secs": 9
+ "secs": 12
 }

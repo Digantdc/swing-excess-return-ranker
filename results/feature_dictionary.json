@@ -483,5 +483,215 @@
   "definition": "count of Form 4 open-market purchases filed in 90 days",
   "expected_sign": "+",
   "availability_lag": "filing date"
+ },
+ "ear": {
+  "definition": "3-day abnormal return around the last earnings 8-K (item 2.02), vs the EW index",
+  "expected_sign": "+ (PEAD)",
+  "availability_lag": "filing/acceptance date"
+ },
+ "ear5": {
+  "definition": "5-day abnormal return after the last earnings 8-K",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "abn_vol_ear": {
+  "definition": "volume on the earnings reaction day / 60-day average",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "_ear_day": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "days_since_ear": {
+  "definition": "days since the last earnings reaction day (<=120)",
+  "expected_sign": "?",
+  "availability_lag": "same day"
+ },
+ "ear_recent": {
+  "definition": "1 if earnings reacted within the last 10 days",
+  "expected_sign": "?",
+  "availability_lag": "same day"
+ },
+ "fin_8k_90": {
+  "definition": "count of financing 8-Ks (2.03 debt / 3.02 unregistered equity) in 90 days",
+  "expected_sign": "-",
+  "availability_lag": "acceptance date"
+ },
+ "officer_8k_90": {
+  "definition": "count of officer/director change 8-Ks in 90 days",
+  "expected_sign": "-",
+  "availability_lag": "acceptance date"
+ },
+ "agreement_8k_90": {
+  "definition": "count of material-agreement 8-Ks in 90 days",
+  "expected_sign": "+",
+  "availability_lag": "acceptance date"
+ },
+ "n_8k_90": {
+  "definition": "count of all 8-Ks in 90 days",
+  "expected_sign": "?",
+  "availability_lag": "acceptance date"
+ },
+ "sue": {
+  "definition": "standardised unexpected EPS (seasonal random walk, 8-quarter std), by filing date",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "ni_sue": {
+  "definition": "standardised unexpected quarterly net income",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "rev_yoy_q": {
+  "definition": "quarterly revenue growth yoy (latest filed quarter)",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "gross_margin_q": {
+  "definition": "quarterly gross margin",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "op_margin_q": {
+  "definition": "quarterly operating margin",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "gm_trend_yoy": {
+  "definition": "gross margin change vs the same quarter a year earlier",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "opm_trend_yoy": {
+  "definition": "operating margin change yoy",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "asset_growth_yoy": {
+  "definition": "total assets growth yoy (instant, by filing)",
+  "expected_sign": "- (asset growth anomaly)",
+  "availability_lag": "filing/acceptance date"
+ },
+ "share_chg_yoy": {
+  "definition": "diluted share count change yoy (dilution +, buybacks -)",
+  "expected_sign": "-",
+  "availability_lag": "filing/acceptance date"
+ },
+ "accruals_q": {
+  "definition": "(net income - CFO) / assets, latest quarter",
+  "expected_sign": "-",
+  "availability_lag": "filing/acceptance date"
+ },
+ "cash_runway_q": {
+  "definition": "quarters of cash at the current burn (40 = not burning)",
+  "expected_sign": "+",
+  "availability_lag": "filing/acceptance date"
+ },
+ "_shares": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "log_mcap_pit": {
+  "definition": "log market cap = latest filed diluted share count x close (point-in-time)",
+  "expected_sign": "- (size)",
+  "availability_lag": "filing date"
+ },
+ "_buyback_ttm": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "buyback_ttm": {
+  "definition": "annual buybacks / market cap",
+  "expected_sign": "+",
+  "availability_lag": "10-K filing date"
+ },
+ "_issuance_ttm": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "issuance_ttm": {
+  "definition": "annual equity issuance / market cap",
+  "expected_sign": "-",
+  "availability_lag": "10-K filing date"
+ },
+ "_earn_yield": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "earn_yield": {
+  "definition": "annual net income / market cap",
+  "expected_sign": "+",
+  "availability_lag": "10-K filing date"
+ },
+ "_sales_yield": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "sales_yield": {
+  "definition": "annual revenue / market cap",
+  "expected_sign": "+",
+  "availability_lag": "10-K filing date"
+ },
+ "_sbc_mcap": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "sbc_mcap": {
+  "definition": "annual SBC / market cap",
+  "expected_sign": "-",
+  "availability_lag": "10-K filing date"
+ },
+ "_rd_mcap": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "rd_mcap": {
+  "definition": "annual R&D / market cap",
+  "expected_sign": "+",
+  "availability_lag": "10-K filing date"
+ },
+ "_cfo_yield": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "cfo_yield": {
+  "definition": "annual CFO / market cap",
+  "expected_sign": "+",
+  "availability_lag": "10-K filing date"
+ },
+ "_eq": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "bm_pit": {
+  "definition": "book equity / market cap (point-in-time)",
+  "expected_sign": "+",
+  "availability_lag": "filing date"
+ },
+ "_ltd": {
+  "definition": "",
+  "expected_sign": "",
+  "availability_lag": "filing/acceptance date"
+ },
+ "debt_mcap": {
+  "definition": "long-term debt / market cap",
+  "expected_sign": "?",
+  "availability_lag": "filing date"
+ },
+ "fund_covered": {
+  "definition": "1 if XBRL quarterly EPS history exists",
+  "expected_sign": "n/a",
+  "availability_lag": "derived"
  }
 }

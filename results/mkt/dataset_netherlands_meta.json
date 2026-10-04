@@ -2,13 +2,13 @@
  "market": "Netherlands",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-09-26 14:22",
- "rows": 28304,
- "matured21_rows": 27391,
+ "built": "2026-10-03 13:01",
+ "rows": 28515,
+ "matured21_rows": 27608,
  "symbols": 55,
- "cohorts": 719,
+ "cohorts": 724,
  "first_fdate": "2016-12-23",
- "last_fdate": "2026-09-25",
+ "last_fdate": "2026-10-02",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 1926,
   "2024": 1955,
   "2025": 5087,
-  "2026": 8322
+  "2026": 8533
  },
  "eligible_names_per_date_usd5m": {
   "median": 32.0,
@@ -156,7 +156,7 @@
   "2023": 0.002200312679633498,
   "2024": 0.0008094349759630859,
   "2025": 0.013427380472421646,
-  "2026": 0.007675944361835718
+  "2026": 0.006442236248403788
  },
  "index": "EURONEXT:AEX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "2e97f57",
+ "code_hash": "5ea6396",
  "builder_md5": "1f14c5f869",
- "secs": 416
+ "secs": 2
 }
