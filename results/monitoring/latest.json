@@ -37,7 +37,7 @@
   "MFC"
  ],
  "overlap_prev": 0.5333333333333333,
- "rank_rho_prev": 0.8979523055423209,
+ "rank_rho_prev": null,
  "note": null,
  "outcomes": {
   "settled": 12,
@@ -70,7 +70,7 @@
   "vix": 15.3100004196167
  },
  "champion": "xgb_A",
- "ts": "2026-10-04 13:06",
+ "ts": "2026-10-05 11:42",
  "triggers": {
   "stale": "RED \u2014 do not use the list",
   "coverage<90%": "AMBER \u2014 inspect the panel refresh",

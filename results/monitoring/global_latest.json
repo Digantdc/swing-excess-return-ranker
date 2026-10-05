@@ -160,6 +160,6 @@
  },
  "outcomes": {},
  "champion": "G_pooled",
- "ts": "2026-10-04 12:26",
+ "ts": "2026-10-05 12:05",
  "freshness_rule": "lag counted in panel sessions (>= 50% of the rolling median name count); RED at >= 2 sessions; days informational"
 }
