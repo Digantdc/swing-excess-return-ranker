@@ -1,47 +1,47 @@
 {
- "as_of": "2026-10-02",
- "scored": 2892,
- "eligible": 2255,
+ "as_of": "2026-10-09",
+ "scored": 2880,
+ "eligible": 2260,
  "picks": [
-  "HSBC",
-  "FR",
-  "KO",
-  "AMZN",
+  "FFBC",
   "INTC",
   "IRDM",
-  "RPRX",
-  "FTS",
-  "CGAU",
-  "TTE"
+  "CSX",
+  "AMZN",
+  "CURB",
+  "KO",
+  "AWR",
+  "BTSG",
+  "BHP"
  ],
  "bench_mom121_picks": [
   "SNDK",
-  "PRAX",
+  "CLYM",
   "GSAT",
   "ACA",
-  "FET",
+  "CLMT",
   "SAFT",
-  "VSXY",
   "MATX",
-  "ENLT",
-  "TGT"
+  "BZH",
+  "TBBB",
+  "ENLT"
  ],
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1954987,
- "train_through": "2026-08-31",
+ "train_rows": 1957886,
+ "train_through": "2026-09-08",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.9403627870681953,
+ "seed_rank_rho": 0.943355145274674,
  "regime": {
-  "ew_r_63d": -0.031059563159942627,
-  "breadth_200": 0.43869122862815857,
-  "vix": 15.3100004196167
+  "ew_r_63d": -0.01810210943222046,
+  "breadth_200": 0.4412325322628021,
+  "vix": 14.84000015258789
  },
- "ts": "2026-10-04 13:03",
+ "ts": "2026-10-10 09:51",
  "quick": false
 }

@@ -17,6 +17,13 @@
   "output": "Weekly ranked list; production pick = top-10 by score/ATR, one per sector; lift bands by rank bin (rank-valid only). Non-US output is a SHADOW list for India and Korea only \u2014 relative ranking within one market, unhaircut for survivorship, never a book.",
   "method_name": "XGBoost regressor",
   "inputs_short": "94 price/volume ranks (86 non-US)",
+  "features": [
+   "Share price level",
+   "Distance from all-time high",
+   "Overnight return drift (21\u201363d)",
+   "12-1 momentum",
+   "Short-term reversal (2\u20135d)"
+  ],
   "output_short": "Weekly top-10: US + SHADOW India/Korea",
   "horizon": "21 sessions (weekly entries, overlapping tranches)",
   "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300), trained \u2265$2M/day incl. recovered delistings 2016\u2192; 21 non-US markets \u2265USD 5M/day, \u2265USD 1, survivor-only 2016\u2192",
@@ -43,6 +50,10 @@
    "face": "Outputs"
   }
  },
+ "perf_class": "ranker",
+ "horizon_sessions": 21,
+ "benchmark": "SPY (India/Korea shadow: local index)",
+ "target_return": null,
  "status": "validated (US list) \u2014 FIT WITH CONDITIONS; non-US blocs in SHADOW",
  "owner": "Digant",
  "created": "2026-09-09",
@@ -197,6 +208,12 @@
    "China's IC is an avoidance signal, not candidate-list quality: top-side capture 0.23 (77% of the decile spread is the bottom decile) and a pure low-volatility sort reproduces 86% of the IC (F-V3-17)."
   ],
   "testing": "Walk-forward per year + acceptance; 10 benchmarks and 20 learner/label/window/seed variants; feature audit with ATR and size controls; calibration by decile and lift bands; CSCV PBO 0.1; exact tranche-book backtest with sensitivity, scenarios and Monte Carlo (Lane B2). v2: 7 pre-registered US challengers \u00d7 5 selection rules plus a hedged-overlay gate (S3h), and 18 global configurations (5 benchmarks per market, transfer, 4 pooled variants, ridge, 7 per-market fits) over 18 measurable markets; every configuration pre-registered in SPEC \u00a74, no post-hoc run in either part.",
+  "period": {
+   "train": "2003-01\u21922025-06",
+   "test": "2016-01\u21922025-08",
+   "oos": "walk-forward yearly",
+   "as_of": "2026-09-17"
+  },
   "performance": {
    "headline": [
     [
@@ -219,6 +236,91 @@
      "Acceptance window (ra top-10)",
      "+0.28% excess, +0.86% vs SPY"
     ]
+   ],
+   "standard": [
+    {
+     "key": "rank_ic",
+     "value": 0.0244,
+     "unit": "",
+     "ci": [
+      0.0067,
+      0.0435
+     ],
+     "vs": "12-1 momentum +0.0071",
+     "window": "WF 2016\u201325 \u00b7 US",
+     "source": "docs/DEV_M-022_v2.md \u00a77.1; results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "icir",
+     "value": 0.1783,
+     "unit": "",
+     "ci": null,
+     "vs": "9 of 10 years positive",
+     "window": "WF 2016\u201325 \u00b7 US",
+     "source": "results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen.icir)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "excess_h",
+     "value": 0.74,
+     "unit": "pp",
+     "ci": [
+      -0.09,
+      1.8
+     ],
+     "vs": "12-1 momentum +1.24",
+     "window": "WF 2016\u201325 \u00b7 US top-10 \u00b7 gross",
+     "source": "docs/DEV_M-022_v1.md \u00a77; results/walkforward_m022_v2.json (configs.xgb_A.pooled.rules.top10_ra_sector.vs_spy_pct)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "spread_h",
+     "value": 1.0,
+     "unit": "pp",
+     "ci": null,
+     "vs": 0,
+     "window": "WF 2016\u201325 \u00b7 US",
+     "source": "results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen.deciles_pct, top \u2212 bottom)",
+     "measurable": true,
+     "reason": null
+    },
+    {
+     "key": "hit_h",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "docs/DEV_M-022_v1.md \u00a77 (only years > SPY: 6/10)",
+     "measurable": false,
+     "reason": "pick share beating SPY not recorded"
+    },
+    {
+     "key": "precision_k",
+     "value": null,
+     "unit": "%",
+     "ci": null,
+     "vs": null,
+     "window": null,
+     "source": "docs/DEV_M-022_v2.md \u00a75 (label y21 = excess return)",
+     "measurable": false,
+     "reason": "regression ranker; no hit label"
+    },
+    {
+     "key": "n_obs",
+     "value": 486,
+     "unit": "",
+     "ci": null,
+     "vs": null,
+     "window": "WF 2016\u201325 \u00b7 US weekly dates",
+     "source": "docs/DEV_M-022_v2.md \u00a77 (486 formation dates)",
+     "measurable": true,
+     "reason": null
+    }
    ],
    "table": [
     {

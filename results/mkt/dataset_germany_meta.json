@@ -2,13 +2,13 @@
  "market": "Germany",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-10-03 13:01",
- "rows": 73966,
- "matured21_rows": 71738,
+ "built": "2026-10-10 10:07",
+ "rows": 74488,
+ "matured21_rows": 72258,
  "symbols": 168,
- "cohorts": 722,
+ "cohorts": 727,
  "first_fdate": "2016-11-28",
- "last_fdate": "2026-10-02",
+ "last_fdate": "2026-10-09",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 4703,
   "2024": 4644,
   "2025": 12067,
-  "2026": 21116
+  "2026": 21638
  },
  "eligible_names_per_date_usd5m": {
   "median": 80.0,
@@ -156,7 +156,7 @@
   "2023": -0.0004367682267911732,
   "2024": 0.0022989818826317787,
   "2025": 0.019087696447968483,
-  "2026": 0.0004673880757763982
+  "2026": -0.0009395948727615178
  },
  "index": "XETR:DAX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "5ea6396",
+ "code_hash": "c5f6ae5",
  "builder_md5": "1f14c5f869",
  "secs": 4
 }
