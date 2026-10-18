@@ -547,9 +547,13 @@
      "score": 0.0068440237,
      "atr_pct": 0.020349551,
      "entry_open": 154.93,
-     "sessions": 20,
-     "ret_now": 0.03711353514490412,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.03175627702833528,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.02925627702833528,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "INTC",
@@ -557,9 +561,13 @@
      "score": 0.014821547,
      "atr_pct": 0.05267257,
      "entry_open": 95.82,
-     "sessions": 20,
-     "ret_now": 0.09267376330619914,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.057712377374243395,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.05521237737424339,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "FDX",
@@ -581,9 +589,13 @@
      "score": 0.009036162,
      "atr_pct": 0.03756044,
      "entry_open": 72.58,
-     "sessions": 20,
-     "ret_now": -0.07123174428217138,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": -0.05345825296224849,
+     "spy_now": 0.02263168962254225,
+     "ret": -0.05595825296224849,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "BFLY",
@@ -591,9 +603,13 @@
      "score": 0.015060364,
      "atr_pct": 0.075688176,
      "entry_open": 7.26,
-     "sessions": 20,
-     "ret_now": 0.13636363636363646,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.17768595041322333,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.17518595041322332,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "IRDM",
@@ -601,9 +617,13 @@
      "score": 0.0046305857,
      "atr_pct": 0.024430998,
      "entry_open": 46.33,
-     "sessions": 20,
-     "ret_now": 0.024606086768832247,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.015972372113101763,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.013472372113101762,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CGAU",
@@ -611,9 +631,13 @@
      "score": 0.0066701756,
      "atr_pct": 0.039532773,
      "entry_open": 21.81,
-     "sessions": 20,
-     "ret_now": 0.03347088491517658,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.031178358551123386,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.028678358551123388,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "RHP",
@@ -621,9 +645,13 @@
      "score": 0.0039332923,
      "atr_pct": 0.02582215,
      "entry_open": 120.79,
-     "sessions": 20,
-     "ret_now": -0.00422220382481997,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.013742859508237393,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.011242859508237392,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "SXT",
@@ -631,9 +659,13 @@
      "score": 0.0032824415,
      "atr_pct": 0.027262477,
      "entry_open": 128.31,
-     "sessions": 20,
-     "ret_now": 0.01605486711869686,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.013093289689034338,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.010593289689034337,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "TRGP",
@@ -641,9 +673,13 @@
      "score": 0.0030584075,
      "atr_pct": 0.026437545,
      "entry_open": 292.9,
-     "sessions": 20,
-     "ret_now": -0.021167634004779723,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": -0.008057357459883785,
+     "spy_now": 0.02263168962254225,
+     "ret": -0.010557357459883785,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ],
    "mom121": [
@@ -651,9 +687,13 @@
      "symbol": "SNDK",
      "atr_pct": 0.072896756,
      "entry_open": 1521.525,
-     "sessions": 20,
-     "ret_now": 0.03962800479781792,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": -0.022474162435714318,
+     "spy_now": 0.02263168962254225,
+     "ret": -0.024974162435714316,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PRAX",
@@ -671,25 +711,37 @@
      "symbol": "GSAT",
      "atr_pct": 0.009278773,
      "entry_open": 81.905,
-     "sessions": 20,
-     "ret_now": 0.023380745986203433,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.013857517856052715,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.011357517856052714,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NUAI",
      "atr_pct": 0.08878747,
      "entry_open": 5.64,
-     "sessions": 19,
-     "ret_now": -0.16755319148936165,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": -0.2393617021276595,
+     "spy_now": 0.022513405530438346,
+     "ret": -0.2418617021276595,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.041268285,
      "entry_open": 13.0,
-     "sessions": 20,
-     "ret_now": 0.08692307692307688,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.09615384615384626,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.09365384615384625,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NESR",
@@ -707,17 +759,25 @@
      "symbol": "ACA",
      "atr_pct": 0.0030696983,
      "entry_open": 145.2,
-     "sessions": 20,
-     "ret_now": 0.013636363636363669,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.014256198347107674,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.011756198347107673,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.03756044,
      "entry_open": 72.58,
-     "sessions": 20,
-     "ret_now": -0.07123174428217138,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": -0.05345825296224849,
+     "spy_now": 0.02263168962254225,
+     "ret": -0.05595825296224849,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "DBRG",
@@ -731,9 +791,13 @@
      "symbol": "LXP",
      "atr_pct": 0.004546629,
      "entry_open": 60.89,
-     "sessions": 20,
-     "ret_now": 0.0018065363770733978,
-     "spy_now": 0.023249395436862663
+     "sessions": 21,
+     "ret_now": 0.0026276892757430836,
+     "spy_now": 0.02263168962254225,
+     "ret": 0.0001276892757430836,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ]
   },
@@ -757,9 +821,13 @@
      "score": 0.008114676,
      "atr_pct": 0.02530876,
      "entry_open": 45.88,
-     "sessions": 19,
-     "ret_now": 0.03465562336530059,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.01852659110723609,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.01602659110723609,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENLT",
@@ -767,9 +835,13 @@
      "score": 0.01050413,
      "atr_pct": 0.03732157,
      "entry_open": 70.86,
-     "sessions": 19,
-     "ret_now": -0.04868755292125326,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.00592718035563089,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.00842718035563089,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "INTC",
@@ -777,9 +849,13 @@
      "score": 0.01575555,
      "atr_pct": 0.057989642,
      "entry_open": 98.83,
-     "sessions": 19,
-     "ret_now": 0.05939492057067697,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.0402711727208338,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.0377711727208338,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PAYO",
@@ -787,9 +863,13 @@
      "score": 0.0026480977,
      "atr_pct": 0.0051483815,
      "entry_open": 7.14,
-     "sessions": 19,
-     "ret_now": 0.0,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.0014005602240896309,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.0010994397759103692,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CGAU",
@@ -797,9 +877,13 @@
      "score": 0.008661143,
      "atr_pct": 0.041880313,
      "entry_open": 21.88,
-     "sessions": 19,
-     "ret_now": 0.030164533820840944,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.0004570383912247955,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.0029570383912247956,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "BFLY",
@@ -807,9 +891,13 @@
      "score": 0.014658049,
      "atr_pct": 0.07222215,
      "entry_open": 7.39,
-     "sessions": 19,
-     "ret_now": 0.11637347767253048,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.09607577807848444,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.09357577807848444,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "WELL",
@@ -817,9 +905,13 @@
      "score": 0.0041234065,
      "atr_pct": 0.021392982,
      "entry_open": 233.43,
-     "sessions": 19,
-     "ret_now": -0.03410015850576198,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.014094160990446913,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.016594160990446912,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "BTE",
@@ -841,9 +933,13 @@
      "score": 0.0031876483,
      "atr_pct": 0.033604763,
      "entry_open": 87.96,
-     "sessions": 19,
-     "ret_now": 0.06537062301045937,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.041155070486584844,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.03865507048658484,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ],
    "mom121": [
@@ -851,17 +947,25 @@
      "symbol": "SNDK",
      "atr_pct": 0.07714551,
      "entry_open": 1569.71,
-     "sessions": 19,
-     "ret_now": 0.0077148008230818466,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.055666333271750856,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.05816633327175086,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.0093034655,
      "entry_open": 82.1,
-     "sessions": 19,
-     "ret_now": 0.020950060901339773,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.007064555420219332,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.004564555420219331,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PRAX",
@@ -879,9 +983,13 @@
      "symbol": "NUAI",
      "atr_pct": 0.09370113,
      "entry_open": 5.55,
-     "sessions": 18,
-     "ret_now": -0.15405405405405392,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.38558558558558553,
+     "spy_now": 0.016121152906692693,
+     "ret": -0.38808558558558554,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NESR",
@@ -899,41 +1007,61 @@
      "symbol": "ENLT",
      "atr_pct": 0.03732157,
      "entry_open": 70.86,
-     "sessions": 19,
-     "ret_now": -0.04868755292125326,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.00592718035563089,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.00842718035563089,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.04067642,
      "entry_open": 12.89,
-     "sessions": 19,
-     "ret_now": 0.09619860356865795,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.11016291698991476,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.10766291698991476,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0029852765,
      "entry_open": 145.12,
-     "sessions": 19,
-     "ret_now": 0.014195148842337302,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.014677508269018702,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.012177508269018701,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENVA",
      "atr_pct": 0.032124028,
      "entry_open": 176.22,
-     "sessions": 19,
-     "ret_now": 0.010498240835319361,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": -0.006979911474293443,
+     "spy_now": 0.027225075588534375,
+     "ret": -0.009479911474293444,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.004359031,
      "entry_open": 60.81,
-     "sessions": 19,
-     "ret_now": 0.0031244861042591943,
-     "spy_now": 0.027964456884828293
+     "sessions": 21,
+     "ret_now": 0.0032889327413254676,
+     "spy_now": 0.027225075588534375,
+     "ret": 0.0007889327413254676,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ]
   },
@@ -947,9 +1075,13 @@
      "score": 0.007416483,
      "atr_pct": 0.023813408,
      "entry_open": 226.65,
-     "sessions": 18,
-     "ret_now": -0.01870725788660932,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.017295389366865255,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.014795389366865254,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PAYO",
@@ -957,9 +1089,13 @@
      "score": 0.002871719,
      "atr_pct": 0.0051880656,
      "entry_open": 7.11,
-     "sessions": 18,
+     "sessions": 21,
      "ret_now": 0.00421940928270037,
-     "spy_now": 0.03251773755056053
+     "spy_now": 0.02062197467011484,
+     "ret": 0.0017194092827003704,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "INTC",
@@ -967,9 +1103,13 @@
      "score": 0.015127634,
      "atr_pct": 0.056786727,
      "entry_open": 101.365,
-     "sessions": 18,
-     "ret_now": 0.03290090267843948,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.0320130222463374,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.0345130222463374,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CGAU",
@@ -977,9 +1117,13 @@
      "score": 0.00865904,
      "atr_pct": 0.04013973,
      "entry_open": 22.54,
-     "sessions": 18,
-     "ret_now": 0.0,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.06521739130434778,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.06771739130434778,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "BFLY",
@@ -987,9 +1131,13 @@
      "score": 0.014618769,
      "atr_pct": 0.07140256,
      "entry_open": 7.61,
-     "sessions": 18,
-     "ret_now": 0.08409986859395535,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.0013140604467806183,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.0038140604467806183,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENLT",
@@ -997,9 +1145,13 @@
      "score": 0.008320983,
      "atr_pct": 0.040681154,
      "entry_open": 72.37,
-     "sessions": 18,
-     "ret_now": -0.06853668647229527,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.044908111095757874,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.04740811109575788,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CBL",
@@ -1021,9 +1173,13 @@
      "score": 0.002892452,
      "atr_pct": 0.025079425,
      "entry_open": 47.52,
-     "sessions": 18,
-     "ret_now": -0.0010521885521886931,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.03661616161616166,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.03911616161616166,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "AAMI",
@@ -1031,9 +1187,13 @@
      "score": 0.0028252972,
      "atr_pct": 0.0344289,
      "entry_open": 88.11,
-     "sessions": 18,
-     "ret_now": 0.06355691748950165,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.0339348541595732,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.0314348541595732,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CHEF",
@@ -1041,9 +1201,13 @@
      "score": 0.0029599566,
      "atr_pct": 0.039973583,
      "entry_open": 107.47,
-     "sessions": 18,
-     "ret_now": 0.06373871778170637,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.05145622034056019,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.048956220340560186,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ],
    "mom121": [
@@ -1051,41 +1215,61 @@
      "symbol": "SNDK",
      "atr_pct": 0.07592793,
      "entry_open": 1549.74,
-     "sessions": 18,
-     "ret_now": 0.020700246492959984,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.09446745905764842,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.09696745905764842,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.009144639,
      "entry_open": 81.99,
-     "sessions": 18,
-     "ret_now": 0.022319795096963135,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.005000609830467351,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.0025006098304673507,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ERAS",
      "atr_pct": 0.0661835,
      "entry_open": 16.31,
-     "sessions": 18,
-     "ret_now": -0.01716738197424883,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.09871244635193133,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.10121244635193133,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NUAI",
      "atr_pct": 0.09322923,
      "entry_open": 5.64,
-     "sessions": 17,
-     "ret_now": -0.16755319148936165,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.40957446808510634,
+     "spy_now": 0.023526291359989404,
+     "ret": -0.4138475177304965,
+     "exit_k": 21,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.03973678,
      "entry_open": 13.25,
-     "sessions": 18,
-     "ret_now": 0.06641509433962267,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.05433962264150938,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.051839622641509375,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NESR",
@@ -1103,33 +1287,49 @@
      "symbol": "ACA",
      "atr_pct": 0.0028852238,
      "entry_open": 145.27,
-     "sessions": 18,
-     "ret_now": 0.01314793143801185,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.012321883389550425,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.009821883389550425,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.040681154,
      "entry_open": 72.37,
-     "sessions": 18,
-     "ret_now": -0.06853668647229527,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": -0.044908111095757874,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.04740811109575788,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0047580753,
      "entry_open": 103.54,
-     "sessions": 18,
-     "ret_now": 0.002704268881591476,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.0038632412594166166,
+     "spy_now": 0.02062197467011484,
+     "ret": 0.0013632412594166165,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.0041651363,
      "entry_open": 60.89,
-     "sessions": 18,
-     "ret_now": 0.0018065363770733978,
-     "spy_now": 0.03251773755056053
+     "sessions": 21,
+     "ret_now": 0.0022992281162752537,
+     "spy_now": 0.02062197467011484,
+     "ret": -0.00020077188372474635,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ]
   },
@@ -1157,9 +1357,13 @@
      "score": 0.0063442513,
      "atr_pct": 0.024000471,
      "entry_open": 226.78,
-     "sessions": 17,
-     "ret_now": -0.01926977687626774,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.03549695740365122,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.03299695740365122,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "INTC",
@@ -1167,9 +1371,13 @@
      "score": 0.014689091,
      "atr_pct": 0.055836156,
      "entry_open": 104.7,
-     "sessions": 17,
-     "ret_now": 0.0,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": -0.08911174785100284,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.09161174785100284,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "DAL",
@@ -1177,9 +1385,13 @@
      "score": 0.007177159,
      "atr_pct": 0.029783692,
      "entry_open": 79.61,
-     "sessions": 17,
-     "ret_now": 0.032156764225599765,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": -0.019218691119206155,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.021718691119206154,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CGAU",
@@ -1187,9 +1399,13 @@
      "score": 0.00942709,
      "atr_pct": 0.041096546,
      "entry_open": 22.54,
-     "sessions": 17,
-     "ret_now": 0.0,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": -0.0252883762200532,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.027788376220053198,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "LION",
@@ -1197,9 +1413,13 @@
      "score": 0.007514624,
      "atr_pct": 0.034984525,
      "entry_open": 11.39,
-     "sessions": 17,
-     "ret_now": -0.022827041264266934,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": -0.03248463564530302,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.03498463564530302,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CBL",
@@ -1235,9 +1455,13 @@
      "score": 0.013248876,
      "atr_pct": 0.0789081,
      "entry_open": 7.47,
-     "sessions": 17,
-     "ret_now": 0.10441767068273089,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.05087014725568939,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.04837014725568939,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "AAMI",
@@ -1245,9 +1469,13 @@
      "score": 0.004702564,
      "atr_pct": 0.03441392,
      "entry_open": 91.18,
-     "sessions": 17,
-     "ret_now": 0.027747313007238317,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.017876727352489574,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.015376727352489574,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ],
    "mom121": [
@@ -1255,49 +1483,73 @@
      "symbol": "SNDK",
      "atr_pct": 0.07366075,
      "entry_open": 1564.53,
-     "sessions": 17,
-     "ret_now": 0.011051242226099767,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": -0.10846707957022239,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.1109670795702224,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.008972592,
      "entry_open": 82.69,
-     "sessions": 17,
-     "ret_now": 0.0136654976417947,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.003386141008586252,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.000886141008586252,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.05498098,
      "entry_open": 313.65,
-     "sessions": 17,
-     "ret_now": -0.17149689143950253,
-     "spy_now": 0.02094151586677162
+     "sessions": 18,
+     "ret_now": -0.1985333970986768,
+     "spy_now": 0.020325203252032464,
+     "ret": -0.1801183644189383,
+     "exit_k": 18,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "NUAI",
      "atr_pct": 0.0930474,
      "entry_open": 5.75,
-     "sessions": 16,
-     "ret_now": -0.1834782608695652,
-     "spy_now": 0.02094151586677162
+     "sessions": 20,
+     "ret_now": -0.4208695652173913,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.42510869565217396,
+     "exit_k": 20,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.040227164,
      "entry_open": 13.9,
-     "sessions": 17,
-     "ret_now": 0.016546762589928043,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.03597122302158273,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.03347122302158273,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0028515637,
      "entry_open": 145.6,
-     "sessions": 17,
-     "ret_now": 0.010851648351648535,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.00968406593406601,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.00718406593406601,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "NESR",
@@ -1327,17 +1579,25 @@
      "symbol": "SAFT",
      "atr_pct": 0.004526871,
      "entry_open": 103.64,
-     "sessions": 17,
-     "ret_now": 0.0017367811655730758,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.0034735623311463737,
+     "spy_now": 0.012050878573301782,
+     "ret": 0.0009735623311463736,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.004005949,
      "entry_open": 60.95,
-     "sessions": 17,
-     "ret_now": 0.0008203445447088065,
-     "spy_now": 0.02094151586677162
+     "sessions": 21,
+     "ret_now": 0.0009844134536505234,
+     "spy_now": 0.012050878573301782,
+     "ret": -0.0015155865463494767,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ]
   },
@@ -1365,9 +1625,13 @@
      "score": 0.014349259,
      "atr_pct": 0.054929864,
      "entry_open": 109.795,
-     "sessions": 16,
-     "ret_now": -0.04640466323603076,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.1816567238945308,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.1841567238945308,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "GEO",
@@ -1375,9 +1639,13 @@
      "score": 0.00740543,
      "atr_pct": 0.034899145,
      "entry_open": 32.25,
-     "sessions": 16,
-     "ret_now": -0.0347286821705427,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.11131782945736435,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.11381782945736435,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "AMZN",
@@ -1385,9 +1653,13 @@
      "score": 0.0051405136,
      "atr_pct": 0.024580436,
      "entry_open": 252.92,
-     "sessions": 16,
-     "ret_now": 0.037600822394433076,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.01154515261742839,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.01404515261742839,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "IRDM",
@@ -1395,9 +1667,13 @@
      "score": 0.0047926637,
      "atr_pct": 0.023907743,
      "entry_open": 47.5,
-     "sessions": 16,
-     "ret_now": -0.0006315789473684275,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.07873684210526322,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.08123684210526322,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "AMAL",
@@ -1405,9 +1681,13 @@
      "score": 0.004685136,
      "atr_pct": 0.023481738,
      "entry_open": 46.79,
-     "sessions": 16,
-     "ret_now": -0.004488138491130611,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.007266509938020915,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.004766509938020915,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "AEP",
@@ -1415,9 +1695,13 @@
      "score": 0.0033695896,
      "atr_pct": 0.017085137,
      "entry_open": 120.61,
-     "sessions": 16,
-     "ret_now": 0.018240610231324172,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.05414144764115747,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.05164144764115747,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "BFLY",
@@ -1425,9 +1709,13 @@
      "score": 0.0134893535,
      "atr_pct": 0.07481466,
      "entry_open": 8.08,
-     "sessions": 16,
-     "ret_now": 0.021039603960395947,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.1027227722772277,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.1052227722772277,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "MO",
@@ -1435,9 +1723,13 @@
      "score": 0.0036453966,
      "atr_pct": 0.021493495,
      "entry_open": 69.34,
-     "sessions": 16,
-     "ret_now": 0.033746755119700156,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.08321315258148254,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.08071315258148254,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "CURB",
@@ -1445,9 +1737,13 @@
      "score": 0.0034915265,
      "atr_pct": 0.02135271,
      "entry_open": 28.6,
-     "sessions": 16,
-     "ret_now": -0.05559440559440554,
-     "spy_now": 0.02216124670141406
+     "sessions": 20,
+     "ret_now": -0.07132867132867138,
+     "spy_now": 0.013259987659021366,
+     "ret": -0.06403846153846154,
+     "exit_k": 20,
+     "stopped": true,
+     "settled": true
     }
    ],
    "mom121": [
@@ -1455,49 +1751,73 @@
      "symbol": "SNDK",
      "atr_pct": 0.06906159,
      "entry_open": 1625.2,
-     "sessions": 16,
-     "ret_now": -0.026692099433915928,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.20052916564115186,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.20302916564115187,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.009121701,
      "entry_open": 82.4,
-     "sessions": 16,
-     "ret_now": 0.017233009708737645,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.00024271844660206376,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.002742718446602064,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.05345615,
      "entry_open": 312.76,
-     "sessions": 16,
-     "ret_now": -0.1691392761222662,
-     "spy_now": 0.02216124670141406
+     "sessions": 17,
+     "ret_now": -0.19625271773884123,
+     "spy_now": 0.021544197770746676,
+     "ret": -0.1777781685637549,
+     "exit_k": 17,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "NUAI",
      "atr_pct": 0.08955033,
      "entry_open": 6.225,
-     "sessions": 15,
-     "ret_now": -0.2457831325301204,
-     "spy_now": 0.02216124670141406
+     "sessions": 17,
+     "ret_now": -0.31084337349397584,
+     "spy_now": 0.02142603946487398,
+     "ret": -0.32137550200803205,
+     "exit_k": 17,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.039126057,
      "entry_open": 13.71,
-     "sessions": 16,
-     "ret_now": 0.03063457330415753,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.012399708242158969,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.009899708242158968,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0028877805,
      "entry_open": 145.45,
-     "sessions": 16,
-     "ret_now": 0.011894121691302884,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.011069095909247206,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.008569095909247206,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "ENLT",
@@ -1515,25 +1835,37 @@
      "symbol": "SAFT",
      "atr_pct": 0.004300925,
      "entry_open": 103.51,
-     "sessions": 16,
-     "ret_now": 0.0029948797217658196,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.005023669210704185,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.0025236692107041847,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.025244666,
      "entry_open": 235.59,
-     "sessions": 16,
-     "ret_now": -0.042107050384141975,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": -0.0025467974022665985,
+     "spy_now": 0.002048077301789464,
+     "ret": -0.005046797402266599,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.003894604,
      "entry_open": 60.78,
-     "sessions": 16,
-     "ret_now": 0.0036196117143796336,
-     "spy_now": 0.02216124670141406
+     "sessions": 21,
+     "ret_now": 0.0046067785455741195,
+     "spy_now": 0.002048077301789464,
+     "ret": 0.0021067785455741194,
+     "exit_k": 21,
+     "stopped": false,
+     "settled": true
     }
    ]
   },
@@ -1547,9 +1879,9 @@
      "score": 0.006937615,
      "atr_pct": 0.023972653,
      "entry_open": 46.8,
-     "sessions": 15,
-     "ret_now": 0.014316239316239265,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.06495726495726495,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "INTC",
@@ -1557,9 +1889,13 @@
      "score": 0.014117981,
      "atr_pct": 0.053790316,
      "entry_open": 116.53,
-     "sessions": 15,
-     "ret_now": -0.10151892216596581,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.22895391744615123,
+     "spy_now": -0.013251454427924969,
+     "ret": -0.20030314082210582,
+     "exit_k": 20,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "UBS",
@@ -1581,9 +1917,9 @@
      "score": 0.0070354952,
      "atr_pct": 0.03531297,
      "entry_open": 31.17,
-     "sessions": 15,
-     "ret_now": -0.0012832852101379855,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.08052614693615656,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "AMZN",
@@ -1591,9 +1927,9 @@
      "score": 0.0046428847,
      "atr_pct": 0.023791691,
      "entry_open": 256.4,
-     "sessions": 15,
-     "ret_now": 0.023517940717628916,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.024960998439937487,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "AEP",
@@ -1601,9 +1937,9 @@
      "score": 0.003182351,
      "atr_pct": 0.017215852,
      "entry_open": 119.8,
-     "sessions": 15,
-     "ret_now": 0.025125208681135325,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": 0.061268781302170394,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "CURB",
@@ -1611,9 +1947,13 @@
      "score": 0.0037445452,
      "atr_pct": 0.021223841,
      "entry_open": 28.45,
-     "sessions": 15,
-     "ret_now": -0.0506151142355008,
-     "spy_now": 0.006554621848739561
+     "sessions": 19,
+     "ret_now": -0.06643233743409493,
+     "spy_now": -0.0022107304460246002,
+     "ret": -0.059090509666080815,
+     "exit_k": 19,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "BFLY",
@@ -1621,9 +1961,9 @@
      "score": 0.010970093,
      "atr_pct": 0.074519776,
      "entry_open": 8.0,
-     "sessions": 15,
-     "ret_now": 0.03125,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.09375,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "CART",
@@ -1631,9 +1971,9 @@
      "score": 0.0048609627,
      "atr_pct": 0.03781094,
      "entry_open": 45.73,
-     "sessions": 15,
-     "ret_now": 0.04439099059698237,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": 0.08965668051607256,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "CGAU",
@@ -1641,9 +1981,9 @@
      "score": 0.0046205227,
      "atr_pct": 0.03815256,
      "entry_open": 23.45,
-     "sessions": 15,
-     "ret_now": -0.03880597014925369,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.05970149253731338,
+     "spy_now": -0.013251454427924969
     }
    ],
    "mom121": [
@@ -1651,25 +1991,33 @@
      "symbol": "SNDK",
      "atr_pct": 0.06505797,
      "entry_open": 1826.0,
-     "sessions": 15,
-     "ret_now": -0.13372398685651699,
-     "spy_now": 0.006554621848739561
+     "sessions": 19,
+     "ret_now": -0.23612814895947432,
+     "spy_now": -0.0022107304460246002,
+     "ret": -0.28308324205914565,
+     "exit_k": 19,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.00884269,
      "entry_open": 83.0,
-     "sessions": 15,
-     "ret_now": 0.00987951807228904,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.00746987951807232,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.05592309,
      "entry_open": 301.69,
-     "sessions": 15,
-     "ret_now": -0.1386522589412973,
-     "spy_now": 0.006554621848739561
+     "sessions": 18,
+     "ret_now": -0.2077297888561105,
+     "spy_now": -0.005042016806722671,
+     "ret": -0.20790952633497967,
+     "exit_k": 18,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "NUAI",
@@ -1687,17 +2035,17 @@
      "symbol": "VSTS",
      "atr_pct": 0.03858053,
      "entry_open": 13.93,
-     "sessions": 15,
-     "ret_now": 0.014357501794687755,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.003589375448671883,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0028653513,
      "entry_open": 146.48,
-     "sessions": 15,
-     "ret_now": 0.004778809393773953,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": 0.00395958492626991,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "ENLT",
@@ -1715,25 +2063,25 @@
      "symbol": "SAFT",
      "atr_pct": 0.0041463026,
      "entry_open": 103.56,
-     "sessions": 15,
-     "ret_now": 0.002510621861722573,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": 0.004538431826960121,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.025533112,
      "entry_open": 235.25,
-     "sessions": 15,
-     "ret_now": -0.040722635494155224,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": -0.0011052072263548762,
+     "spy_now": -0.013251454427924969
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.003725702,
      "entry_open": 60.87,
-     "sessions": 15,
-     "ret_now": 0.0021356990307213053,
-     "spy_now": 0.006554621848739561
+     "sessions": 20,
+     "ret_now": 0.0031214062756694805,
+     "spy_now": -0.013251454427924969
     }
    ]
   },
@@ -1757,9 +2105,13 @@
      "score": 0.0049240184,
      "atr_pct": 0.022975745,
      "entry_open": 48.6,
-     "sessions": 13,
-     "ret_now": -0.023251028806584362,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.0995884773662552,
+     "spy_now": -0.005938969276253148,
+     "ret": -0.07677983539094652,
+     "exit_k": 18,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "CURB",
@@ -1767,9 +2119,13 @@
      "score": 0.0042939484,
      "atr_pct": 0.020205304,
      "entry_open": 28.66,
-     "sessions": 13,
-     "ret_now": -0.05757152826238654,
-     "spy_now": 0.014013883643088976
+     "sessions": 17,
+     "ret_now": -0.07327285415212847,
+     "spy_now": 0.0051835740612913295,
+     "ret": -0.066003140265178,
+     "exit_k": 17,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GEO",
@@ -1777,9 +2133,9 @@
      "score": 0.00796073,
      "atr_pct": 0.040894285,
      "entry_open": 29.58,
-     "sessions": 13,
-     "ret_now": 0.05240027045300888,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.031102096010818037,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "UMC",
@@ -1787,9 +2143,13 @@
      "score": 0.007273262,
      "atr_pct": 0.03845942,
      "entry_open": 25.28,
-     "sessions": 13,
-     "ret_now": -0.09177215189873422,
-     "spy_now": 0.014013883643088976
+     "sessions": 17,
+     "ret_now": -0.17246835443037967,
+     "spy_now": 0.0051835740612913295,
+     "ret": -0.192373417721519,
+     "exit_k": 17,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "CLBK",
@@ -1797,9 +2157,9 @@
      "score": 0.0033671104,
      "atr_pct": 0.021243446,
      "entry_open": 11.4,
-     "sessions": 13,
-     "ret_now": -0.05263157894736836,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.06403508771929833,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "NAT",
@@ -1807,9 +2167,9 @@
      "score": 0.0059568263,
      "atr_pct": 0.038162116,
      "entry_open": 7.73,
-     "sessions": 13,
-     "ret_now": 0.09573091849935311,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.009055627425614499,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "KO",
@@ -1817,9 +2177,9 @@
      "score": 0.0022349143,
      "atr_pct": 0.015133809,
      "entry_open": 88.95,
-     "sessions": 13,
-     "ret_now": -0.010118043844856706,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": 0.05564924114671177,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "CGAU",
@@ -1827,9 +2187,9 @@
      "score": 0.0050369366,
      "atr_pct": 0.03794639,
      "entry_open": 22.81,
-     "sessions": 13,
-     "ret_now": -0.011836913634370894,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.03331871985971058,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "ROIV",
@@ -1837,9 +2197,13 @@
      "score": 0.0050424603,
      "atr_pct": 0.03868482,
      "entry_open": 38.0,
-     "sessions": 13,
-     "ret_now": -0.06736842105263163,
-     "spy_now": 0.014013883643088976
+     "sessions": 16,
+     "ret_now": -0.11526315789473696,
+     "spy_now": 0.0023313059220380072,
+     "ret": -0.13039473684210529,
+     "exit_k": 16,
+     "stopped": true,
+     "settled": true
     }
    ],
    "mom121": [
@@ -1847,25 +2211,33 @@
      "symbol": "SNDK",
      "atr_pct": 0.062470086,
      "entry_open": 1895.41,
-     "sessions": 13,
-     "ret_now": -0.16544705367176504,
-     "spy_now": 0.014013883643088976
+     "sessions": 15,
+     "ret_now": -0.21793701626561013,
+     "spy_now": 0.013284536538987535,
+     "ret": -0.2605892788367689,
+     "exit_k": 15,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.053618986,
      "entry_open": 301.37,
-     "sessions": 13,
-     "ret_now": -0.13773766466469783,
-     "spy_now": 0.014013883643088976
+     "sessions": 15,
+     "ret_now": -0.19255400338454387,
+     "spy_now": 0.013284536538987535,
+     "ret": -0.17265628629259716,
+     "exit_k": 15,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.0085153915,
      "entry_open": 82.52,
-     "sessions": 13,
-     "ret_now": 0.015753756665050966,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.0016965584100824271,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "NUAI",
@@ -1883,17 +2255,17 @@
      "symbol": "VSTS",
      "atr_pct": 0.038259264,
      "entry_open": 14.3,
-     "sessions": 13,
-     "ret_now": -0.011888111888111896,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.029370629370629397,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.003099934,
      "entry_open": 146.45,
-     "sessions": 13,
-     "ret_now": 0.004984636394674169,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": 0.004165244110618138,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "ENLT",
@@ -1911,25 +2283,25 @@
      "symbol": "SAFT",
      "atr_pct": 0.0039261077,
      "entry_open": 103.69,
-     "sessions": 13,
-     "ret_now": 0.001253737100973984,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": 0.0032790047256245902,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.028906513,
      "entry_open": 226.01,
-     "sessions": 13,
-     "ret_now": -0.0015043582142383327,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": 0.03973275518782371,
+     "spy_now": -0.005938969276253148
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.0249111,
      "entry_open": 159.05,
-     "sessions": 13,
-     "ret_now": -0.034014460861364504,
-     "spy_now": 0.014013883643088976
+     "sessions": 18,
+     "ret_now": -0.03011631562401773,
+     "spy_now": -0.005938969276253148
     }
    ]
   },
@@ -1943,9 +2315,9 @@
      "score": 0.0059353802,
      "atr_pct": 0.022553995,
      "entry_open": 48.0,
-     "sessions": 12,
-     "ret_now": -0.011041666666666727,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.08833333333333337,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "INTC",
@@ -1953,9 +2325,13 @@
      "score": 0.01334742,
      "atr_pct": 0.051225543,
      "entry_open": 120.61,
-     "sessions": 12,
-     "ret_now": -0.13191277671834833,
-     "spy_now": 0.014846580984905877
+     "sessions": 14,
+     "ret_now": -0.14758311914434952,
+     "spy_now": 0.014116634948773576,
+     "ret": -0.17678073957383295,
+     "exit_k": 14,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "CLBK",
@@ -1963,9 +2339,9 @@
      "score": 0.004111804,
      "atr_pct": 0.021676177,
      "entry_open": 11.21,
-     "sessions": 12,
-     "ret_now": -0.03657448706512045,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.04817127564674406,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "AMZN",
@@ -1973,9 +2349,9 @@
      "score": 0.0042365324,
      "atr_pct": 0.024301395,
      "entry_open": 246.02,
-     "sessions": 12,
-     "ret_now": 0.06670189415494665,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.01617754654093151,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "OUT",
@@ -1983,9 +2359,9 @@
      "score": 0.0033963565,
      "atr_pct": 0.022476725,
      "entry_open": 28.21,
-     "sessions": 12,
-     "ret_now": 0.06274370790499817,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.07692307692307687,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "SENEA",
@@ -1993,9 +2369,9 @@
      "score": 0.0056692567,
      "atr_pct": 0.037577514,
      "entry_open": 180.71,
-     "sessions": 12,
-     "ret_now": -0.013114935532067995,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.057882795639422335,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "AWR",
@@ -2003,9 +2379,9 @@
      "score": 0.0028695085,
      "atr_pct": 0.019242944,
      "entry_open": 83.24,
-     "sessions": 12,
-     "ret_now": -0.011773185968284361,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.0025228255646325692,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "ROIV",
@@ -2013,9 +2389,9 @@
      "score": 0.0059939437,
      "atr_pct": 0.040565964,
      "entry_open": 36.64,
-     "sessions": 12,
-     "ret_now": -0.0327510917030569,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.0848799126637555,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "GEO",
@@ -2023,9 +2399,9 @@
      "score": 0.0060192966,
      "atr_pct": 0.041554887,
      "entry_open": 30.48,
-     "sessions": 12,
-     "ret_now": 0.021325459317585338,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.05971128608923881,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "HAFN",
@@ -2033,9 +2409,9 @@
      "score": 0.0040623024,
      "atr_pct": 0.033857714,
      "entry_open": 8.47,
-     "sessions": 12,
-     "ret_now": 0.26564344746162916,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.18181818181818166,
+     "spy_now": -0.005122657003571507
     }
    ],
    "mom121": [
@@ -2043,25 +2419,29 @@
      "symbol": "SNDK",
      "atr_pct": 0.06413327,
      "entry_open": 1785.47,
-     "sessions": 12,
-     "ret_now": -0.11405960335373888,
-     "spy_now": 0.014846580984905877
+     "sessions": 16,
+     "ret_now": -0.21878833024357736,
+     "spy_now": 0.006009020047446523,
+     "ret": -0.26675254974880563,
+     "exit_k": 16,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.00847946,
      "entry_open": 82.19,
-     "sessions": 12,
-     "ret_now": 0.019832096362087714,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.0023117167538628802,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "SYRE",
      "atr_pct": 0.051068533,
      "entry_open": 87.46,
-     "sessions": 12,
-     "ret_now": -0.020237823004802147,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.08643951520695159,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "NUAI",
@@ -2079,49 +2459,49 @@
      "symbol": "VSTS",
      "atr_pct": 0.04040764,
      "entry_open": 13.85,
-     "sessions": 12,
-     "ret_now": 0.02021660649819501,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.0021660649819494893,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031486384,
      "entry_open": 146.52,
-     "sessions": 12,
-     "ret_now": 0.0045045045045044585,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.0036855036855036882,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0038006562,
      "entry_open": 103.61,
-     "sessions": 12,
-     "ret_now": 0.0020268313869316046,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.004053662773863653,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.039634958,
      "entry_open": 68.7,
-     "sessions": 12,
-     "ret_now": -0.018777292576419358,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.014264919941775922,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.0297194,
      "entry_open": 221.91,
-     "sessions": 12,
-     "ret_now": 0.01694380604749668,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": 0.05894281465458984,
+     "spy_now": -0.005122657003571507
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.025400765,
      "entry_open": 158.0,
-     "sessions": 12,
-     "ret_now": -0.027594936708860818,
-     "spy_now": 0.014846580984905877
+     "sessions": 17,
+     "ret_now": -0.02367088607594947,
+     "spy_now": -0.005122657003571507
     }
    ]
   },
@@ -2135,9 +2515,9 @@
      "score": 0.005290994,
      "atr_pct": 0.016153198,
      "entry_open": 61.1,
-     "sessions": 11,
-     "ret_now": -0.027332242225859282,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.03829787234042559,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "IX",
@@ -2159,9 +2539,9 @@
      "score": 0.004495857,
      "atr_pct": 0.016067378,
      "entry_open": 75.36,
-     "sessions": 11,
-     "ret_now": 0.014861995753715496,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.07776008492569009,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "IRDM",
@@ -2169,9 +2549,13 @@
      "score": 0.005219137,
      "atr_pct": 0.022421552,
      "entry_open": 49.18,
-     "sessions": 11,
-     "ret_now": -0.03477023180154537,
-     "spy_now": 0.009360212614247798
+     "sessions": 15,
+     "ret_now": -0.08519723464823092,
+     "spy_now": 0.0005704284695662309,
+     "ret": -0.09257726718178122,
+     "exit_k": 15,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "UMC",
@@ -2179,9 +2563,13 @@
      "score": 0.009102333,
      "atr_pct": 0.04181044,
      "entry_open": 24.25,
-     "sessions": 11,
-     "ret_now": -0.05319587628865974,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.18268041237113397,
+     "spy_now": -0.010501069553380482,
+     "ret": -0.1509536082474227,
+     "exit_k": 16,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "FLS",
@@ -2189,9 +2577,9 @@
      "score": 0.0058870427,
      "atr_pct": 0.030674038,
      "entry_open": 76.31,
-     "sessions": 11,
-     "ret_now": -0.05281090289608181,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.07587472153059893,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "KNSA",
@@ -2199,9 +2587,9 @@
      "score": 0.0059788316,
      "atr_pct": 0.03491795,
      "entry_open": 75.4,
-     "sessions": 11,
-     "ret_now": 0.05809018567639246,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.04230769230769238,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "FCX",
@@ -2209,9 +2597,9 @@
      "score": 0.0061806925,
      "atr_pct": 0.038934488,
      "entry_open": 71.86,
-     "sessions": 11,
-     "ret_now": 0.025466184247147305,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.03228499860840517,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "AMZN",
@@ -2219,9 +2607,9 @@
      "score": 0.0037433521,
      "atr_pct": 0.023939054,
      "entry_open": 248.56,
-     "sessions": 11,
-     "ret_now": 0.0558014161570648,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.0057933698101062525,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "MO",
@@ -2229,9 +2617,9 @@
      "score": 0.0027298026,
      "atr_pct": 0.020270815,
      "entry_open": 68.5,
-     "sessions": 11,
-     "ret_now": 0.046423357664233666,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.0964963503649634,
+     "spy_now": -0.010501069553380482
     }
    ],
    "mom121": [
@@ -2239,25 +2627,29 @@
      "symbol": "SNDK",
      "atr_pct": 0.0653633,
      "entry_open": 1791.94,
-     "sessions": 11,
-     "ret_now": -0.1172583903478912,
-     "spy_now": 0.009360212614247798
+     "sessions": 15,
+     "ret_now": -0.22160898244360872,
+     "spy_now": 0.0005704284695662309,
+     "ret": -0.26940904829402773,
+     "exit_k": 15,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.00852727,
      "entry_open": 82.86,
-     "sessions": 11,
-     "ret_now": 0.011585807385952052,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.005792903692976137,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "ERAS",
      "atr_pct": 0.07766946,
      "entry_open": 14.62,
-     "sessions": 11,
-     "ret_now": 0.09644322845417252,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.0841313269493843,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "NUAI",
@@ -2275,49 +2667,49 @@
      "symbol": "VSTS",
      "atr_pct": 0.040570304,
      "entry_open": 13.8,
-     "sessions": 11,
-     "ret_now": 0.023913043478260843,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.005797101449275477,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031088272,
      "entry_open": 146.7,
-     "sessions": 11,
-     "ret_now": 0.0032719836400818547,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.0024539877300613355,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0036947264,
      "entry_open": 103.51,
-     "sessions": 11,
-     "ret_now": 0.0029948797217658196,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.005023669210704185,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.043219216,
      "entry_open": 69.4,
-     "sessions": 11,
-     "ret_now": -0.028674351585014524,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.004034582132564912,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.029555518,
      "entry_open": 224.5,
-     "sessions": 11,
-     "ret_now": 0.005211581291759471,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": 0.046726057906458784,
+     "spy_now": -0.010501069553380482
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.025160609,
      "entry_open": 155.37,
-     "sessions": 11,
-     "ret_now": -0.011134710690609673,
-     "spy_now": 0.009360212614247798
+     "sessions": 16,
+     "ret_now": -0.007144236339061694,
+     "spy_now": -0.010501069553380482
     }
    ]
   },
@@ -2331,9 +2723,9 @@
      "score": 0.006257037,
      "atr_pct": 0.023254884,
      "entry_open": 27.66,
-     "sessions": 10,
-     "ret_now": 0.08387563268257403,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.09833694866232823,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "CLBK",
@@ -2341,9 +2733,9 @@
      "score": 0.0051822145,
      "atr_pct": 0.020183189,
      "entry_open": 11.29,
-     "sessions": 10,
-     "ret_now": -0.043401240035429445,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.05491585473870675,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "IMO",
@@ -2351,9 +2743,9 @@
      "score": 0.005129832,
      "atr_pct": 0.025225526,
      "entry_open": 124.27,
-     "sessions": 10,
-     "ret_now": -0.010139213003942937,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.07765349641908736,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "INTC",
@@ -2361,9 +2753,13 @@
      "score": 0.010318283,
      "atr_pct": 0.050922204,
      "entry_open": 120.675,
-     "sessions": 10,
-     "ret_now": -0.13238036047234303,
-     "spy_now": 0.016927678583090744
+     "sessions": 12,
+     "ret_now": -0.14804226227470474,
+     "spy_now": 0.01619623568135209,
+     "ret": -0.17722550238243212,
+     "exit_k": 12,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "IRDM",
@@ -2371,9 +2767,9 @@
      "score": 0.004275881,
      "atr_pct": 0.022152185,
      "entry_open": 48.0,
-     "sessions": 10,
-     "ret_now": -0.011041666666666727,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.08833333333333337,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "AMZN",
@@ -2381,9 +2777,9 @@
      "score": 0.004288317,
      "atr_pct": 0.02326113,
      "entry_open": 246.625,
-     "sessions": 10,
-     "ret_now": 0.06408514951849975,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.013684744044602182,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "GEO",
@@ -2391,9 +2787,9 @@
      "score": 0.00778983,
      "atr_pct": 0.04233736,
      "entry_open": 31.0,
-     "sessions": 10,
-     "ret_now": 0.004193548387096735,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.0754838709677419,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "LNTH",
@@ -2401,9 +2797,9 @@
      "score": 0.0016904516,
      "atr_pct": 0.006603546,
      "entry_open": 99.68,
-     "sessions": 10,
-     "ret_now": 0.004715088282503999,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.00020064205457459572,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "MO",
@@ -2411,9 +2807,9 @@
      "score": 0.0027743597,
      "atr_pct": 0.01969039,
      "entry_open": 69.0,
-     "sessions": 10,
-     "ret_now": 0.038840579710144985,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.0885507246376811,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "CGAU",
@@ -2421,9 +2817,9 @@
      "score": 0.0051068305,
      "atr_pct": 0.03798854,
      "entry_open": 21.43,
-     "sessions": 10,
-     "ret_now": 0.05179654689687352,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.028931404573028452,
+     "spy_now": -0.003082509371612141
     }
    ],
    "mom121": [
@@ -2431,25 +2827,29 @@
      "symbol": "SNDK",
      "atr_pct": 0.06277829,
      "entry_open": 1736.64,
-     "sessions": 10,
-     "ret_now": -0.08914916159941044,
-     "spy_now": 0.016927678583090744
+     "sessions": 14,
+     "ret_now": -0.19682259996314733,
+     "spy_now": 0.008071994879899513,
+     "ret": -0.24606516030956332,
+     "exit_k": 14,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.008334737,
      "entry_open": 82.61,
-     "sessions": 10,
-     "ret_now": 0.01464713715046595,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.0027841665657911685,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "ERAS",
      "atr_pct": 0.076796435,
      "entry_open": 14.525,
-     "sessions": 10,
-     "ret_now": 0.10361445783132539,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.0781411359724613,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "NUAI",
@@ -2467,49 +2867,49 @@
      "symbol": "VSXY",
      "atr_pct": 0.045458008,
      "entry_open": 82.53,
-     "sessions": 10,
-     "ret_now": 0.0041197140433781865,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.058281836907791096,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.003048004,
      "entry_open": 146.52,
-     "sessions": 10,
-     "ret_now": 0.0045045045045044585,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.0036855036855036882,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.003589529,
      "entry_open": 103.54,
-     "sessions": 10,
-     "ret_now": 0.002704268881591476,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.004732470542785361,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.041317422,
      "entry_open": 68.82,
-     "sessions": 10,
-     "ret_now": -0.02048823016564949,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.012496367335077307,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.028465472,
      "entry_open": 220.49,
-     "sessions": 10,
-     "ret_now": 0.023493128940087926,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": 0.06576261961993746,
+     "spy_now": -0.003082509371612141
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.024951125,
      "entry_open": 156.6,
-     "sessions": 10,
-     "ret_now": -0.018901660280970622,
-     "spy_now": 0.016927678583090744
+     "sessions": 15,
+     "ret_now": -0.014942528735632177,
+     "spy_now": -0.003082509371612141
     }
    ]
   },
@@ -2523,9 +2923,9 @@
      "score": 0.013021238,
      "atr_pct": 0.014065616,
      "entry_open": 61.375,
-     "sessions": 9,
-     "ret_now": 0.014419551934826913,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.07796334012219952,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "RNW",
@@ -2533,9 +2933,9 @@
      "score": 0.004475516,
      "atr_pct": 0.005746603,
      "entry_open": 6.84,
-     "sessions": 9,
+     "sessions": 14,
      "ret_now": 0.005847953216374213,
-     "spy_now": 0.01880397801622613
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "GBTG",
@@ -2549,9 +2949,9 @@
      "score": 0.004760362,
      "atr_pct": 0.015414485,
      "entry_open": 60.96,
-     "sessions": 9,
-     "ret_now": -0.02509842519685046,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.03608923884514437,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "BHP",
@@ -2559,9 +2959,9 @@
      "score": 0.007182529,
      "atr_pct": 0.0270803,
      "entry_open": 85.45,
-     "sessions": 9,
-     "ret_now": 0.01509654768870683,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.02527794031597419,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "CLBK",
@@ -2569,9 +2969,9 @@
      "score": 0.0051786187,
      "atr_pct": 0.022298703,
      "entry_open": 10.91,
-     "sessions": 9,
-     "ret_now": -0.010082493125572856,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.021998166819431786,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "UMC",
@@ -2579,9 +2979,13 @@
      "score": 0.007854994,
      "atr_pct": 0.040332526,
      "entry_open": 24.43,
-     "sessions": 9,
-     "ret_now": -0.06017191977077363,
-     "spy_now": 0.01880397801622613
+     "sessions": 13,
+     "ret_now": -0.14367580843225536,
+     "spy_now": 0.00993195498560584,
+     "ret": -0.1641864510847319,
+     "exit_k": 13,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "IRDM",
@@ -2589,9 +2993,13 @@
      "score": 0.0037964277,
      "atr_pct": 0.021916213,
      "entry_open": 48.57,
-     "sessions": 9,
-     "ret_now": -0.02264772493308631,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.09903232448013177,
+     "spy_now": -0.001243130070662235,
+     "ret": -0.07620805023677163,
+     "exit_k": 14,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "SB",
@@ -2599,9 +3007,9 @@
      "score": 0.006808194,
      "atr_pct": 0.039379153,
      "entry_open": 8.18,
-     "sessions": 9,
-     "ret_now": 0.04278728606356963,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.04278728606356963,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "FTI",
@@ -2609,9 +3017,9 @@
      "score": 0.003301474,
      "atr_pct": 0.030629706,
      "entry_open": 69.19,
-     "sessions": 9,
-     "ret_now": 0.005492123139181793,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.00693741870212472,
+     "spy_now": -0.001243130070662235
     }
    ],
    "mom121": [
@@ -2619,81 +3027,85 @@
      "symbol": "SNDK",
      "atr_pct": 0.06545638,
      "entry_open": 1744.07,
-     "sessions": 9,
-     "ret_now": -0.09302952289759014,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.25501843389313505,
+     "spy_now": -0.001243130070662235,
+     "ret": -0.2291250781218644,
+     "exit_k": 14,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.008301967,
      "entry_open": 82.55,
-     "sessions": 9,
-     "ret_now": 0.01538461538461533,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.002059357964869779,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "ERAS",
      "atr_pct": 0.075733185,
      "entry_open": 14.1,
-     "sessions": 9,
-     "ret_now": 0.13687943262411362,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.05035460992907792,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0030245793,
      "entry_open": 146.55,
-     "sessions": 9,
-     "ret_now": 0.004298874104401218,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.0034800409416579914,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "VSXY",
      "atr_pct": 0.04684725,
      "entry_open": 89.78,
-     "sessions": 9,
-     "ret_now": -0.07696591668523056,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.027177545110269485,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "FET",
      "atr_pct": 0.038513627,
      "entry_open": 81.56,
-     "sessions": 9,
-     "ret_now": 0.037395782246198994,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.03506620892594403,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.040326416,
      "entry_open": 68.75,
-     "sessions": 9,
-     "ret_now": -0.019490909090909114,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.013527272727272832,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.003420858,
      "entry_open": 103.5,
-     "sessions": 9,
-     "ret_now": 0.0030917874396134692,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.005120772946859864,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.029344816,
      "entry_open": 222.09,
-     "sessions": 9,
-     "ret_now": 0.016119591156738222,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": 0.05808456031338638,
+     "spy_now": -0.001243130070662235
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.025094545,
      "entry_open": 157.55,
-     "sessions": 9,
-     "ret_now": -0.024817518248175352,
-     "spy_now": 0.01880397801622613
+     "sessions": 14,
+     "ret_now": -0.020882259600127018,
+     "spy_now": -0.001243130070662235
     }
    ]
   },
@@ -2707,9 +3119,9 @@
      "score": 0.007891312,
      "atr_pct": 0.022701465,
      "entry_open": 246.79,
-     "sessions": 8,
-     "ret_now": 0.0633737185461325,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.013007010008509345,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "FR",
@@ -2717,9 +3129,9 @@
      "score": 0.004967286,
      "atr_pct": 0.015215263,
      "entry_open": 59.95,
-     "sessions": 8,
-     "ret_now": -0.008673894912427094,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.019849874895746522,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "BHP",
@@ -2727,9 +3139,9 @@
      "score": 0.0076629086,
      "atr_pct": 0.026123276,
      "entry_open": 85.56,
-     "sessions": 8,
-     "ret_now": 0.013791491351098584,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.02653108929406256,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "CLBK",
@@ -2737,9 +3149,9 @@
      "score": 0.006058209,
      "atr_pct": 0.022418108,
      "entry_open": 10.89,
-     "sessions": 8,
-     "ret_now": -0.008264462809917328,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.02020202020202022,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "INTC",
@@ -2747,9 +3159,13 @@
      "score": 0.012521457,
      "atr_pct": 0.054276016,
      "entry_open": 116.22,
-     "sessions": 8,
-     "ret_now": -0.0991223541559112,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.22689726381001551,
+     "spy_now": 0.00081297614832887,
+     "ret": -0.1981633970056788,
+     "exit_k": 13,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "FAST",
@@ -2757,9 +3173,9 @@
      "score": 0.004052409,
      "atr_pct": 0.019561315,
      "entry_open": 50.34,
-     "sessions": 8,
-     "ret_now": 0.008144616607071775,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.013508144616606987,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "IRDM",
@@ -2767,9 +3183,9 @@
      "score": 0.0044813645,
      "atr_pct": 0.021775343,
      "entry_open": 48.01,
-     "sessions": 8,
-     "ret_now": -0.011247656738179512,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.08852322432826498,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "MO",
@@ -2777,9 +3193,9 @@
      "score": 0.003212135,
      "atr_pct": 0.019094579,
      "entry_open": 68.9,
-     "sessions": 8,
-     "ret_now": 0.040348330914368624,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.09013062409288808,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "FTI",
@@ -2787,9 +3203,9 @@
      "score": 0.004577509,
      "atr_pct": 0.03158514,
      "entry_open": 69.08,
-     "sessions": 8,
-     "ret_now": 0.00709322524609135,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.008540822235089784,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "KNSA",
@@ -2797,9 +3213,9 @@
      "score": 0.0038580075,
      "atr_pct": 0.03317289,
      "entry_open": 76.55,
-     "sessions": 8,
-     "ret_now": 0.04219464402351414,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.026649248856956298,
+     "spy_now": 0.00081297614832887
     }
    ],
    "mom121": [
@@ -2807,81 +3223,81 @@
      "symbol": "WOLF",
      "atr_pct": 0.07590987,
      "entry_open": 28.3,
-     "sessions": 8,
-     "ret_now": 0.08162544169611308,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.179505300353357,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.008092118,
      "entry_open": 82.71,
-     "sessions": 8,
-     "ret_now": 0.013420384475879565,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.0039898440333695495,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "ANRO",
      "atr_pct": 0.07111412,
      "entry_open": 26.87,
-     "sessions": 8,
-     "ret_now": -0.09304056568663932,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.1834759955340528,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031318446,
      "entry_open": 146.15,
-     "sessions": 8,
-     "ret_now": 0.0070475538829968265,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.006226479644201088,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "VSXY",
      "atr_pct": 0.045636367,
      "entry_open": 90.0,
-     "sessions": 8,
-     "ret_now": -0.0792222222222222,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.029555555555555557,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0032780627,
      "entry_open": 103.6,
-     "sessions": 8,
-     "ret_now": 0.002123552123552086,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.004150579150579148,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.038417738,
      "entry_open": 70.08,
-     "sessions": 8,
-     "ret_now": -0.03809931506849318,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.0057077625570775,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "FET",
      "atr_pct": 0.04157379,
      "entry_open": 80.42,
-     "sessions": 8,
-     "ret_now": 0.052101467296692405,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.021387714498880883,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.030006839,
      "entry_open": 226.37,
-     "sessions": 8,
-     "ret_now": -0.0030922825462739167,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": 0.03807925078411456,
+     "spy_now": 0.00081297614832887
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.025335144,
      "entry_open": 159.25,
-     "sessions": 8,
-     "ret_now": -0.035227629513343905,
-     "spy_now": 0.02090135452316333
+     "sessions": 13,
+     "ret_now": -0.03133437990580856,
+     "spy_now": 0.00081297614832887
     }
    ]
   },
@@ -2895,9 +3311,9 @@
      "score": 0.007140258,
      "atr_pct": 0.020579915,
      "entry_open": 37.36,
-     "sessions": 7,
-     "ret_now": -0.0109743040685224,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.012580299785867166,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "DAL",
@@ -2905,9 +3321,9 @@
      "score": 0.008730665,
      "atr_pct": 0.028376194,
      "entry_open": 83.77,
-     "sessions": 7,
-     "ret_now": -0.01909991643786557,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.1002745612987942,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "AMZN",
@@ -2915,9 +3331,9 @@
      "score": 0.0068967487,
      "atr_pct": 0.022693448,
      "entry_open": 251.605,
-     "sessions": 7,
-     "ret_now": 0.04302378728562628,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.006379046521333032,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "MU",
@@ -2925,9 +3341,13 @@
      "score": 0.011104499,
      "atr_pct": 0.04232794,
      "entry_open": 1054.08,
-     "sessions": 7,
-     "ret_now": -0.023793260473588318,
-     "spy_now": 0.019084019424338017
+     "sessions": 11,
+     "ret_now": -0.11653764420157853,
+     "spy_now": 0.01020955771672405,
+     "ret": -0.17564150728597444,
+     "exit_k": 11,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "MO",
@@ -2935,9 +3355,9 @@
      "score": 0.004987488,
      "atr_pct": 0.020401096,
      "entry_open": 67.48,
-     "sessions": 7,
-     "ret_now": 0.06224066390041494,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.11307053941908696,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "BHP",
@@ -2945,9 +3365,9 @@
      "score": 0.0061059683,
      "atr_pct": 0.026819471,
      "entry_open": 83.55,
-     "sessions": 7,
-     "ret_now": 0.038180730101735394,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.003111909036504934,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "HST",
@@ -2955,9 +3375,9 @@
      "score": 0.0044736927,
      "atr_pct": 0.019689366,
      "entry_open": 22.44,
-     "sessions": 7,
-     "ret_now": 0.009358288770053402,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.06818181818181812,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "AWR",
@@ -2965,9 +3385,9 @@
      "score": 0.0038671587,
      "atr_pct": 0.018316379,
      "entry_open": 81.97,
-     "sessions": 7,
-     "ret_now": 0.003537879712089964,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.018055386116872185,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "FTI",
@@ -2975,9 +3395,9 @@
      "score": 0.005900012,
      "atr_pct": 0.031076767,
      "entry_open": 67.68,
-     "sessions": 7,
-     "ret_now": 0.027925531914893442,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.02940307328605196,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "GOOG",
@@ -2985,9 +3405,9 @@
      "score": 0.003953489,
      "atr_pct": 0.024120592,
      "entry_open": 347.755,
-     "sessions": 7,
-     "ret_now": 0.00030193670831479835,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.031185748587367446,
+     "spy_now": -0.0009685990654327847
     }
    ],
    "mom121": [
@@ -2995,81 +3415,89 @@
      "symbol": "SNDK",
      "atr_pct": 0.05917689,
      "entry_open": 1735.26,
-     "sessions": 7,
-     "ret_now": -0.08842478936874021,
-     "spy_now": 0.019084019424338017
+     "sessions": 11,
+     "ret_now": -0.1961838571741411,
+     "spy_now": 0.01020955771672405,
+     "ret": -0.24546359047059235,
+     "exit_k": 11,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.008068583,
      "entry_open": 83.0,
-     "sessions": 7,
-     "ret_now": 0.00987951807228904,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.00746987951807232,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.0534998,
      "entry_open": 287.83,
-     "sessions": 7,
-     "ret_now": -0.09717541604419266,
-     "spy_now": 0.019084019424338017
+     "sessions": 11,
+     "ret_now": -0.13754646840148688,
+     "spy_now": 0.01020955771672405,
+     "ret": -0.150330316506271,
+     "exit_k": 11,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0030420017,
      "entry_open": 146.05,
-     "sessions": 7,
-     "ret_now": 0.007737076343717897,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.006915439917836386,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "FET",
      "atr_pct": 0.039862134,
      "entry_open": 80.68,
-     "sessions": 7,
-     "ret_now": 0.048710956866633515,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.024541398116013968,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "VSXY",
      "atr_pct": 0.045655686,
      "entry_open": 88.07,
-     "sessions": 7,
-     "ret_now": -0.0590439423186101,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": -0.008288861133189385,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.003128133,
      "entry_open": 103.58,
-     "sessions": 7,
-     "ret_now": 0.00231704962347945,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.004344468044023886,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.036928788,
      "entry_open": 64.81,
-     "sessions": 7,
-     "ret_now": 0.040117265854034745,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.07514272488813467,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.031279374,
      "entry_open": 219.92,
-     "sessions": 7,
-     "ret_now": 0.026145871225900397,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.0685249181520553,
+     "spy_now": -0.0009685990654327847
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.0026844647,
      "entry_open": 60.91,
-     "sessions": 7,
-     "ret_now": 0.0014775898867180892,
-     "spy_now": 0.019084019424338017
+     "sessions": 12,
+     "ret_now": 0.0024626498111970374,
+     "spy_now": -0.0009685990654327847
     }
    ]
   },
@@ -3083,9 +3511,9 @@
      "score": 0.007918134,
      "atr_pct": 0.019185372,
      "entry_open": 95.14,
-     "sessions": 6,
-     "ret_now": -0.022703384486020606,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.005991170906033294,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "IRDM",
@@ -3093,9 +3521,13 @@
      "score": 0.00801086,
      "atr_pct": 0.02111275,
      "entry_open": 48.46,
-     "sessions": 6,
-     "ret_now": -0.02042921997523739,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.09698720594304588,
+     "spy_now": -0.008302583025830201,
+     "ret": -0.0741054477919934,
+     "exit_k": 11,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "KO",
@@ -3103,9 +3535,9 @@
      "score": 0.0048424453,
      "atr_pct": 0.014244229,
      "entry_open": 86.3,
-     "sessions": 6,
-     "ret_now": 0.02027809965237548,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.08806488991888761,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "AMZN",
@@ -3113,9 +3545,9 @@
      "score": 0.0065857745,
      "atr_pct": 0.022794599,
      "entry_open": 251.505,
-     "sessions": 6,
-     "ret_now": 0.04343850022862372,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.005983976461700569,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "CGAU",
@@ -3123,9 +3555,9 @@
      "score": 0.008707341,
      "atr_pct": 0.038954716,
      "entry_open": 21.83,
-     "sessions": 6,
-     "ret_now": 0.03252404947320198,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.010077874484654359,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "AWR",
@@ -3133,9 +3565,9 @@
      "score": 0.003823702,
      "atr_pct": 0.018927243,
      "entry_open": 82.72,
-     "sessions": 6,
-     "ret_now": -0.00556092843326883,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.008824951644100576,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "JNJ",
@@ -3143,9 +3575,9 @@
      "score": 0.0040557687,
      "atr_pct": 0.02014868,
      "entry_open": 259.38,
-     "sessions": 6,
-     "ret_now": 0.007942015575603367,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.014727426941167354,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "TTE",
@@ -3153,9 +3585,9 @@
      "score": 0.003771282,
      "atr_pct": 0.020343486,
      "entry_open": 83.16,
-     "sessions": 6,
-     "ret_now": 0.035473785473785435,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.09836459836459843,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "MU",
@@ -3163,9 +3595,13 @@
      "score": 0.0071075805,
      "atr_pct": 0.043095164,
      "entry_open": 1107.345,
-     "sessions": 6,
-     "ret_now": -0.07075030816954064,
-     "spy_now": 0.011602827295878582
+     "sessions": 9,
+     "ret_now": -0.17448491662490018,
+     "spy_now": -5.197235070941719e-05,
+     "ret": -0.1585353819270418,
+     "exit_k": 9,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GEO",
@@ -3173,9 +3609,9 @@
      "score": 0.0067794546,
      "atr_pct": 0.042752903,
      "entry_open": 31.03,
-     "sessions": 6,
-     "ret_now": 0.0032226877215597582,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.0763776990009668,
+     "spy_now": -0.008302583025830201
     }
    ],
    "mom121": [
@@ -3183,81 +3619,89 @@
      "symbol": "SNDK",
      "atr_pct": 0.057236537,
      "entry_open": 1773.12,
-     "sessions": 6,
-     "ret_now": -0.10788891896769537,
-     "spy_now": 0.011602827295878582
+     "sessions": 10,
+     "ret_now": -0.2133470943872947,
+     "spy_now": 0.002793513850631424,
+     "ret": -0.2616279778018408,
+     "exit_k": 10,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.007941316,
      "entry_open": 83.19,
-     "sessions": 6,
-     "ret_now": 0.007573025604038941,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.009736747205192908,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.053032987,
      "entry_open": 290.13,
-     "sessions": 6,
-     "ret_now": -0.10433254058525487,
-     "spy_now": 0.011602827295878582
+     "sessions": 9,
+     "ret_now": -0.17616240995415844,
+     "spy_now": -5.197235070941719e-05,
+     "ret": -0.17624969841105714,
+     "exit_k": 9,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0030910037,
      "entry_open": 146.79,
-     "sessions": 6,
-     "ret_now": 0.0026568567341100913,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.0018393623543839777,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "FET",
      "atr_pct": 0.03891114,
      "entry_open": 81.73,
-     "sessions": 6,
-     "ret_now": 0.03523797871038781,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.03707329010155391,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "VSXY",
      "atr_pct": 0.044202533,
      "entry_open": 89.15,
-     "sessions": 6,
-     "ret_now": -0.070443073471677,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.020302860347728546,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0031597295,
      "entry_open": 103.87,
-     "sessions": 6,
-     "ret_now": -0.00048137094444988815,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.0015403870222392424,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.030776886,
      "entry_open": 227.46,
-     "sessions": 6,
-     "ret_now": -0.007869515519212222,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.03310472170931145,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "LXP",
      "atr_pct": 0.0025618025,
      "entry_open": 60.97,
-     "sessions": 6,
-     "ret_now": 0.0004920452681647092,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": 0.0014761358044941275,
+     "spy_now": -0.008302583025830201
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.02464069,
      "entry_open": 157.0,
-     "sessions": 6,
-     "ret_now": -0.021401273885350403,
-     "spy_now": 0.011602827295878582
+     "sessions": 11,
+     "ret_now": -0.017452229299363076,
+     "spy_now": -0.008302583025830201
     }
    ]
   },
@@ -3271,9 +3715,9 @@
      "score": 0.008127275,
      "atr_pct": 0.018766124,
      "entry_open": 96.07,
-     "sessions": 5,
-     "ret_now": -0.032164047049026645,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.015613615072343046,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "FR",
@@ -3281,9 +3725,9 @@
      "score": 0.0065845684,
      "atr_pct": 0.017365953,
      "entry_open": 59.63,
-     "sessions": 5,
-     "ret_now": -0.0033540164346805845,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.014589971490860387,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "KO",
@@ -3291,9 +3735,9 @@
      "score": 0.004912324,
      "atr_pct": 0.01436791,
      "entry_open": 85.87,
-     "sessions": 5,
-     "ret_now": 0.025387213229300043,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.0935134505648072,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "AMZN",
@@ -3301,9 +3745,9 @@
      "score": 0.007242462,
      "atr_pct": 0.022402545,
      "entry_open": 250.19,
-     "sessions": 5,
-     "ret_now": 0.04892281865782011,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.0007594228386426094,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "INTC",
@@ -3311,9 +3755,13 @@
      "score": 0.015880989,
      "atr_pct": 0.05148469,
      "entry_open": 115.335,
-     "sessions": 5,
-     "ret_now": -0.09220965014956428,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.22096501495643128,
+     "spy_now": -0.01494521378883118,
+     "ret": -0.1919914813369748,
+     "exit_k": 10,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "IRDM",
@@ -3321,9 +3769,13 @@
      "score": 0.0056598987,
      "atr_pct": 0.02132743,
      "entry_open": 48.69,
-     "sessions": 5,
-     "ret_now": -0.025056479769973272,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.10125282398849866,
+     "spy_now": -0.01494521378883118,
+     "ret": -0.07849096323680421,
+     "exit_k": 10,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "RPRX",
@@ -3331,9 +3783,9 @@
      "score": 0.0058077886,
      "atr_pct": 0.021940848,
      "entry_open": 57.1,
-     "sessions": 5,
-     "ret_now": -0.0029772329246935403,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.06760070052539402,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "FTS",
@@ -3341,9 +3793,9 @@
      "score": 0.0030804062,
      "atr_pct": 0.01336628,
      "entry_open": 52.87,
-     "sessions": 5,
-     "ret_now": 0.00832229998108569,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.054662379421221985,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "CGAU",
@@ -3351,9 +3803,9 @@
      "score": 0.0079979105,
      "atr_pct": 0.03839111,
      "entry_open": 21.55,
-     "sessions": 5,
-     "ret_now": 0.04593967517401376,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.023201856148491906,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "TTE",
@@ -3361,9 +3813,9 @@
      "score": 0.0036740014,
      "atr_pct": 0.020455284,
      "entry_open": 84.6,
-     "sessions": 5,
-     "ret_now": 0.01784869976359338,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.07966903073286069,
+     "spy_now": -0.01494521378883118
     }
    ],
    "mom121": [
@@ -3371,81 +3823,89 @@
      "symbol": "SNDK",
      "atr_pct": 0.058322407,
      "entry_open": 1725.0,
-     "sessions": 5,
-     "ret_now": -0.08300289855072462,
-     "spy_now": 0.004826865247860912
+     "sessions": 9,
+     "ret_now": -0.19140289855072468,
+     "spy_now": -0.003923441270988537,
+     "ret": -0.2409608695652174,
+     "exit_k": 9,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.05084769,
      "entry_open": 299.12,
-     "sessions": 5,
-     "ret_now": -0.13125167156993844,
-     "spy_now": 0.004826865247860912
+     "sessions": 7,
+     "ret_now": -0.18648034233752342,
+     "spy_now": 0.00410412606636279,
+     "ret": -0.16641414816795935,
+     "exit_k": 7,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.0078074397,
      "entry_open": 83.22,
-     "sessions": 5,
-     "ret_now": 0.007209805335255837,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.010093727469358327,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031140014,
      "entry_open": 146.66,
-     "sessions": 5,
-     "ret_now": 0.00354561570980505,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.0027273966998500043,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "FET",
      "atr_pct": 0.037310585,
      "entry_open": 83.27,
-     "sessions": 5,
-     "ret_now": 0.01609223009487204,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.054881710099675685,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0031371335,
      "entry_open": 103.92,
-     "sessions": 5,
-     "ret_now": -0.0009622786759045932,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.0010585065434949303,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "VSXY",
      "atr_pct": 0.042567287,
      "entry_open": 91.27,
-     "sessions": 5,
-     "ret_now": -0.09203462254848238,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.04305905554946854,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.030405262,
      "entry_open": 231.11,
-     "sessions": 5,
-     "ret_now": -0.023538574704686233,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.016788542252607064,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.040522475,
      "entry_open": 66.6,
-     "sessions": 5,
-     "ret_now": 0.012162162162162149,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": 0.046246246246246514,
+     "spy_now": -0.01494521378883118
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.024063896,
      "entry_open": 155.125,
-     "sessions": 5,
-     "ret_now": -0.009572925060435167,
-     "spy_now": 0.004826865247860912
+     "sessions": 10,
+     "ret_now": -0.005576148267526282,
+     "spy_now": -0.01494521378883118
     }
    ]
   },
@@ -3459,9 +3919,9 @@
      "score": 0.0065883095,
      "atr_pct": 0.019903384,
      "entry_open": 37.71,
-     "sessions": 4,
-     "ret_now": -0.02015380535666922,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.02174489525324852,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "INTC",
@@ -3469,9 +3929,13 @@
      "score": 0.0163443,
      "atr_pct": 0.051570512,
      "entry_open": 117.06,
-     "sessions": 4,
-     "ret_now": -0.10558687852383397,
-     "spy_now": -0.0006674453529117441
+     "sessions": 8,
+     "ret_now": -0.18528959507944642,
+     "spy_now": -0.009369905915876275,
+     "ret": -0.20282461985306682,
+     "exit_k": 8,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "AMZN",
@@ -3479,9 +3943,9 @@
      "score": 0.0053992667,
      "atr_pct": 0.022047153,
      "entry_open": 253.4,
-     "sessions": 4,
-     "ret_now": 0.035635359116022114,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.013417521704814583,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "IRDM",
@@ -3489,9 +3953,13 @@
      "score": 0.0050041783,
      "atr_pct": 0.02098986,
      "entry_open": 48.52,
-     "sessions": 4,
-     "ret_now": -0.02164056059356978,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.09810387469084925,
+     "spy_now": -0.020331412288695838,
+     "ret": -0.07525350370981038,
+     "exit_k": 9,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "CGAU",
@@ -3499,9 +3967,9 @@
      "score": 0.00860162,
      "atr_pct": 0.038084343,
      "entry_open": 21.67,
-     "sessions": 4,
-     "ret_now": 0.040147669589293944,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.01753576372865706,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "RPRX",
@@ -3509,9 +3977,9 @@
      "score": 0.004843814,
      "atr_pct": 0.022122944,
      "entry_open": 56.66,
-     "sessions": 4,
-     "ret_now": 0.004765266501941534,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.07589128132721501,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "BUD",
@@ -3519,9 +3987,9 @@
      "score": 0.003649339,
      "atr_pct": 0.019444225,
      "entry_open": 75.41,
-     "sessions": 4,
-     "ret_now": 0.025460814215621186,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.09521283649383383,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "ENLT",
@@ -3529,9 +3997,9 @@
      "score": 0.0057564317,
      "atr_pct": 0.039433926,
      "entry_open": 68.25,
-     "sessions": 4,
-     "ret_now": -0.012307692307692353,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.020952380952381056,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "MAN",
@@ -3539,9 +4007,13 @@
      "score": 0.005468381,
      "atr_pct": 0.044106267,
      "entry_open": 54.51,
-     "sessions": 4,
-     "ret_now": -0.031737295909007424,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.2388552559163456,
+     "spy_now": -0.020331412288695838,
+     "ret": -0.21292010640249498,
+     "exit_k": 9,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "EFXT",
@@ -3549,9 +4021,9 @@
      "score": 0.0040478297,
      "atr_pct": 0.042626027,
      "entry_open": 24.55,
-     "sessions": 4,
-     "ret_now": -0.020773930753564263,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.014256619144602745,
+     "spy_now": -0.020331412288695838
     }
    ],
    "mom121": [
@@ -3559,81 +4031,85 @@
      "symbol": "SNDK",
      "atr_pct": 0.057268318,
      "entry_open": 1700.0,
-     "sessions": 4,
-     "ret_now": -0.06951764705882357,
-     "spy_now": -0.0006674453529117441
+     "sessions": 8,
+     "ret_now": -0.17951176470588237,
+     "spy_now": -0.009369905915876275,
+     "ret": -0.22976176470588233,
+     "exit_k": 8,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.007824787,
      "entry_open": 83.6,
-     "sessions": 4,
-     "ret_now": 0.002631578947368318,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.014593301435406714,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "RVMD",
      "atr_pct": 0.035793323,
      "entry_open": 208.57,
-     "sessions": 4,
-     "ret_now": -0.09018554921609057,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.14676127918684367,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "FET",
      "atr_pct": 0.038519293,
      "entry_open": 87.0,
-     "sessions": 4,
-     "ret_now": -0.027471264367816106,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.09540229885057472,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0030764735,
      "entry_open": 146.85,
-     "sessions": 4,
-     "ret_now": 0.0022471910112360494,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.0014300306435137689,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0030651535,
      "entry_open": 103.88,
-     "sessions": 4,
-     "ret_now": -0.000577589526376654,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.0014439738159415239,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "NMM",
      "atr_pct": 0.026294753,
      "entry_open": 92.0,
-     "sessions": 4,
-     "ret_now": 0.01152173913043475,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.04315217391304349,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.039766796,
      "entry_open": 14.06,
-     "sessions": 4,
-     "ret_now": 0.004978662873399653,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": -0.012802275960170695,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.039433926,
      "entry_open": 68.25,
-     "sessions": 4,
-     "ret_now": -0.012307692307692353,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.020952380952381056,
+     "spy_now": -0.020331412288695838
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.025273208,
      "entry_open": 152.855,
-     "sessions": 4,
-     "ret_now": 0.005135586012888105,
-     "spy_now": -0.0006674453529117441
+     "sessions": 9,
+     "ret_now": 0.009191717640901542,
+     "spy_now": -0.020331412288695838
     }
    ]
   },
@@ -3647,9 +4123,9 @@
      "score": 0.017295927,
      "atr_pct": 0.0533941,
      "entry_open": 111.67,
-     "sessions": 3,
-     "ret_now": -0.06241604728217065,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.19539715232381127,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "IX",
@@ -3657,9 +4133,9 @@
      "score": 0.0062350687,
      "atr_pct": 0.01964766,
      "entry_open": 36.9,
-     "sessions": 3,
-     "ret_now": 0.0013550135501356753,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.0002710027100270018,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "CGAU",
@@ -3667,9 +4143,9 @@
      "score": 0.010030832,
      "atr_pct": 0.037523154,
      "entry_open": 21.02,
-     "sessions": 3,
-     "ret_now": 0.07231208372978104,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.049000951474786,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "AMZN",
@@ -3677,9 +4153,9 @@
      "score": 0.0057172477,
      "atr_pct": 0.021641077,
      "entry_open": 254.23,
-     "sessions": 3,
-     "ret_now": 0.03225425795539483,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.016638476969673133,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "IRDM",
@@ -3687,9 +4163,13 @@
      "score": 0.0053021633,
      "atr_pct": 0.020999962,
      "entry_open": 48.58,
-     "sessions": 3,
-     "ret_now": -0.022848909016055963,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.09921778509674761,
+     "spy_now": -0.017974318725714755,
+     "ret": -0.07639872375463147,
+     "exit_k": 8,
+     "stopped": true,
+     "settled": true
     },
     {
      "symbol": "KO",
@@ -3697,9 +4177,9 @@
      "score": 0.003406357,
      "atr_pct": 0.014358976,
      "entry_open": 86.73,
-     "sessions": 3,
-     "ret_now": 0.01521964718090607,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.08267035627810437,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "RPRX",
@@ -3707,9 +4187,9 @@
      "score": 0.0048653907,
      "atr_pct": 0.022002276,
      "entry_open": 56.605,
-     "sessions": 3,
-     "ret_now": 0.0057415422665842986,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.07693666637222862,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "HTO",
@@ -3717,9 +4197,9 @@
      "score": 0.003118948,
      "atr_pct": 0.023380304,
      "entry_open": 58.49,
-     "sessions": 3,
-     "ret_now": -0.0001709693964780934,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.013677551718242476,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "GEO",
@@ -3727,9 +4207,9 @@
      "score": 0.0058917464,
      "atr_pct": 0.048621982,
      "entry_open": 29.7,
-     "sessions": 3,
-     "ret_now": 0.04814814814814805,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.035016835016834946,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "LPG",
@@ -3737,9 +4217,9 @@
      "score": 0.0020758964,
      "atr_pct": 0.03913781,
      "entry_open": 56.8,
-     "sessions": 3,
-     "ret_now": 0.014788732394366289,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.05633802816901401,
+     "spy_now": -0.017974318725714755
     }
    ],
    "mom121": [
@@ -3747,81 +4227,81 @@
      "symbol": "SNDK",
      "atr_pct": 0.05743791,
      "entry_open": 1620.0,
-     "sessions": 3,
-     "ret_now": -0.02356790123456798,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.197962962962963,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.055657737,
      "entry_open": 277.16,
-     "sessions": 3,
-     "ret_now": -0.06241881945446681,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.1277240583056719,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.0075911544,
      "entry_open": 83.54,
-     "sessions": 3,
-     "ret_now": 0.003351687814220572,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.01388556380177175,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031346367,
      "entry_open": 146.6,
-     "sessions": 3,
-     "ret_now": 0.003956343792633099,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.0031377899045021973,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "FET",
      "atr_pct": 0.041962568,
      "entry_open": 83.53,
-     "sessions": 3,
-     "ret_now": 0.012929486412067481,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.05782353645396865,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0029376193,
      "entry_open": 103.93,
-     "sessions": 3,
-     "ret_now": -0.0010584046954682513,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.0009621860867892185,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.040141247,
      "entry_open": 14.005,
-     "sessions": 3,
-     "ret_now": 0.008925383791503094,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.008925383791502983,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "NMM",
      "atr_pct": 0.026141917,
      "entry_open": 91.14,
-     "sessions": 3,
-     "ret_now": 0.02106649111257397,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": -0.034123326750054805,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.038363576,
      "entry_open": 66.27,
-     "sessions": 3,
-     "ret_now": 0.01720235400633774,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.051456164176852504,
+     "spy_now": -0.017974318725714755
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.024312524,
      "entry_open": 154.02,
-     "sessions": 3,
-     "ret_now": -0.0024672120503832495,
-     "spy_now": 0.0017369599341241493
+     "sessions": 8,
+     "ret_now": 0.0015582391897155379,
+     "spy_now": -0.017974318725714755
     }
    ]
   },
@@ -3835,9 +4315,9 @@
      "score": 0.018415252,
      "atr_pct": 0.051935285,
      "entry_open": 110.38,
-     "sessions": 2,
-     "ret_now": -0.05145859757202387,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.18599383946367098,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "HSBC",
@@ -3845,9 +4325,9 @@
      "score": 0.007164342,
      "atr_pct": 0.020452822,
      "entry_open": 92.09,
-     "sessions": 2,
-     "ret_now": 0.009664458681724497,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.026930177000759947,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "AMZN",
@@ -3855,9 +4335,9 @@
      "score": 0.0063366317,
      "atr_pct": 0.021730067,
      "entry_open": 259.74,
-     "sessions": 2,
-     "ret_now": 0.010356510356510418,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.03749903749903749,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "EGP",
@@ -3865,9 +4345,9 @@
      "score": 0.004684578,
      "atr_pct": 0.016626252,
      "entry_open": 190.83,
-     "sessions": 2,
-     "ret_now": 0.0269873709584445,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.029031074778598676,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "CSX",
@@ -3875,9 +4355,9 @@
      "score": 0.0048648543,
      "atr_pct": 0.017982645,
      "entry_open": 46.83,
-     "sessions": 2,
-     "ret_now": 0.009182148195601147,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.03950459107409787,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "BHP",
@@ -3885,9 +4365,9 @@
      "score": 0.0056548137,
      "atr_pct": 0.025179548,
      "entry_open": 84.22,
-     "sessions": 2,
-     "ret_now": 0.029921633816195614,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.011042507717881622,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "DGX",
@@ -3895,9 +4375,9 @@
      "score": 0.0048943157,
      "atr_pct": 0.023063399,
      "entry_open": 228.16,
-     "sessions": 2,
-     "ret_now": 0.012315918653576396,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.029978962131837372,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "SENEA",
@@ -3905,9 +4385,9 @@
      "score": 0.006158358,
      "atr_pct": 0.035204407,
      "entry_open": 171.86,
-     "sessions": 2,
-     "ret_now": 0.03770510880949596,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.009368090306063115,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "HTO",
@@ -3915,9 +4395,9 @@
      "score": 0.003925896,
      "atr_pct": 0.022930887,
      "entry_open": 58.0,
-     "sessions": 2,
-     "ret_now": 0.008275862068965356,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.005344827586206913,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "GOOG",
@@ -3925,9 +4405,9 @@
      "score": 0.0038258266,
      "atr_pct": 0.023593912,
      "entry_open": 349.645,
-     "sessions": 2,
-     "ret_now": -0.00510517810922495,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.036422657266656056,
+     "spy_now": -0.013799697647074005
     }
    ],
    "mom121": [
@@ -3935,81 +4415,81 @@
      "symbol": "SNDK",
      "atr_pct": 0.057203107,
      "entry_open": 1669.49,
-     "sessions": 2,
-     "ret_now": -0.05251304290531844,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.22173837519242412,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "PRAX",
      "atr_pct": 0.05576422,
      "entry_open": 273.74,
-     "sessions": 2,
-     "ret_now": -0.05070504858624969,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.1168261854314313,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.007513296,
      "entry_open": 83.44,
-     "sessions": 2,
-     "ret_now": 0.004554170661553059,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.012703739213806409,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.003142036,
      "entry_open": 146.43,
-     "sessions": 2,
-     "ret_now": 0.0051219012497438765,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.004302397049784856,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "CLMT",
      "atr_pct": 0.040146396,
      "entry_open": 57.25,
-     "sessions": 2,
-     "ret_now": -0.014497816593886381,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.008733624454148492,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.0028050023,
      "entry_open": 103.86,
-     "sessions": 2,
-     "ret_now": -0.00038513383400740064,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.0016368187945310364,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "VSTS",
      "atr_pct": 0.039936263,
      "entry_open": 13.91,
-     "sessions": 2,
-     "ret_now": 0.01581595974119354,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": -0.0021567217828899476,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.031556405,
      "entry_open": 223.25,
-     "sessions": 2,
-     "ret_now": 0.010839865621500522,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.05258678611422174,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.03946941,
      "entry_open": 65.97,
-     "sessions": 2,
-     "ret_now": 0.021828103683492417,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.05623768379566485,
+     "spy_now": -0.013799697647074005
     },
     {
      "symbol": "TGT",
      "atr_pct": 0.024827708,
      "entry_open": 150.76,
-     "sessions": 2,
-     "ret_now": 0.019103210400636783,
-     "spy_now": 0.00599537425865404
+     "sessions": 7,
+     "ret_now": 0.02321570708410725,
+     "spy_now": -0.013799697647074005
     }
    ]
   },
@@ -4023,9 +4503,9 @@
      "score": 0.006006483,
      "atr_pct": 0.019344103,
      "entry_open": 36.75,
-     "sessions": 1,
-     "ret_now": 0.005442176870748439,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.003809523809523929,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "INTC",
@@ -4033,9 +4513,9 @@
      "score": 0.017428791,
      "atr_pct": 0.056202278,
      "entry_open": 108.325,
-     "sessions": 1,
-     "ret_now": -0.033464112624048026,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.17055158089083788,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "AMZN",
@@ -4043,9 +4523,9 @@
      "score": 0.0062213964,
      "atr_pct": 0.022369588,
      "entry_open": 256.5,
-     "sessions": 1,
-     "ret_now": 0.023118908382066206,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.025341130604288553,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "OUT",
@@ -4053,9 +4533,9 @@
      "score": 0.005039412,
      "atr_pct": 0.022116331,
      "entry_open": 29.78,
-     "sessions": 1,
-     "ret_now": 0.00671591672263272,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.020147750167897938,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "FDX",
@@ -4063,9 +4543,9 @@
      "score": 0.0046027787,
      "atr_pct": 0.021126661,
      "entry_open": 292.0,
-     "sessions": 1,
-     "ret_now": -0.0009931506849315541,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.0053082191780822185,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "LNTH",
@@ -4073,9 +4553,9 @@
      "score": 0.0016484587,
      "atr_pct": 0.005189679,
      "entry_open": 100.06,
-     "sessions": 1,
-     "ret_now": 0.000899460323805723,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.003597841295222892,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "GOOG",
@@ -4083,9 +4563,9 @@
      "score": 0.0038199427,
      "atr_pct": 0.024143465,
      "entry_open": 348.0,
-     "sessions": 1,
-     "ret_now": -0.0004022988505746339,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.03186781609195399,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "BHP",
@@ -4093,9 +4573,9 @@
      "score": 0.003688613,
      "atr_pct": 0.024616811,
      "entry_open": 85.79,
-     "sessions": 1,
-     "ret_now": 0.01107355169600166,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.02914092551579439,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "HTO",
@@ -4103,9 +4583,9 @@
      "score": 0.003404133,
      "atr_pct": 0.023154233,
      "entry_open": 57.9,
-     "sessions": 1,
-     "ret_now": 0.010017271157167551,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.0036269430051814044,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "USFD",
@@ -4113,9 +4593,9 @@
      "score": 0.0033874952,
      "atr_pct": 0.026214994,
      "entry_open": 97.12,
-     "sessions": 1,
-     "ret_now": 0.0031919275123559743,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.04983525535420097,
+     "spy_now": -0.019677100324954733
     }
    ],
    "mom121": [
@@ -4123,81 +4603,81 @@
      "symbol": "SNDK",
      "atr_pct": 0.060660582,
      "entry_open": 1633.33,
-     "sessions": 1,
-     "ret_now": -0.03153679905469198,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.2045085806297564,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "CLYM",
      "atr_pct": 0.0781848,
      "entry_open": 10.81,
-     "sessions": 1,
-     "ret_now": 0.01757631822386685,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.09158186864014806,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "GSAT",
      "atr_pct": 0.007615171,
      "entry_open": 83.58,
-     "sessions": 1,
-     "ret_now": 0.002871500358937462,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": -0.014357501794687755,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "ACA",
      "atr_pct": 0.0031472032,
      "entry_open": 146.39,
-     "sessions": 1,
-     "ret_now": 0.005396543479746052,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.004576815356240216,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "CLMT",
      "atr_pct": 0.03873584,
      "entry_open": 57.39,
-     "sessions": 1,
-     "ret_now": -0.016901899285589828,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.006272869837950834,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "SAFT",
      "atr_pct": 0.002740581,
      "entry_open": 103.95,
-     "sessions": 1,
-     "ret_now": -0.0012506012506013908,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.0007696007696007534,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "BZH",
      "atr_pct": 0.0032512422,
      "entry_open": 33.42,
-     "sessions": 1,
-     "ret_now": -0.00029922202274101917,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.0008976660682227244,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "MATX",
      "atr_pct": 0.030300215,
      "entry_open": 227.83,
-     "sessions": 1,
-     "ret_now": -0.009480753193170433,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.03142694114032385,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "ENLT",
      "atr_pct": 0.037716012,
      "entry_open": 67.25,
-     "sessions": 1,
-     "ret_now": 0.0023791821561338633,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.0361338289962827,
+     "spy_now": -0.019677100324954733
     },
     {
      "symbol": "TBBB",
      "atr_pct": 0.03100012,
      "entry_open": 53.22,
-     "sessions": 1,
-     "ret_now": 0.04453213077790319,
-     "spy_now": 0.0
+     "sessions": 6,
+     "ret_now": 0.08380308154829019,
+     "spy_now": -0.019677100324954733
     }
    ]
   },
@@ -4209,103 +4689,1043 @@
      "symbol": "FFBC",
      "rank_ra": 1,
      "score": 0.0066475193,
-     "atr_pct": 0.019559553
+     "atr_pct": 0.019559553,
+     "entry_open": 30.92,
+     "sessions": 5,
+     "ret_now": 0.018111254851228997,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "INTC",
      "rank_ra": 4,
      "score": 0.017558584,
-     "atr_pct": 0.056362275
+     "atr_pct": 0.056362275,
+     "entry_open": 102.515,
+     "sessions": 5,
+     "ret_now": -0.12354289616153735,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "IRDM",
      "rank_ra": 12,
      "score": 0.0060173124,
-     "atr_pct": 0.021129766
+     "atr_pct": 0.021129766,
+     "entry_open": 47.28,
+     "sessions": 5,
+     "ret_now": -0.0744500846023689,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "CSX",
      "rank_ra": 14,
      "score": 0.0046968614,
-     "atr_pct": 0.016848154
+     "atr_pct": 0.016848154,
+     "entry_open": 47.3,
+     "sessions": 5,
+     "ret_now": 0.029175475687103658,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "AMZN",
      "rank_ra": 24,
      "score": 0.005768059,
-     "atr_pct": 0.022488125
+     "atr_pct": 0.022488125,
+     "entry_open": 262.5,
+     "sessions": 5,
+     "ret_now": -0.04761904761904767,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "CURB",
      "rank_ra": 80,
      "score": 0.004502998,
-     "atr_pct": 0.02315798
+     "atr_pct": 0.02315798,
+     "entry_open": 26.9,
+     "sessions": 5,
+     "ret_now": -0.014126394052044522,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "KO",
      "rank_ra": 96,
      "score": 0.0026331143,
-     "atr_pct": 0.014698214
+     "atr_pct": 0.014698214,
+     "entry_open": 88.415,
+     "sessions": 5,
+     "ret_now": 0.0620369846745461,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "AWR",
      "rank_ra": 102,
      "score": 0.0032701648,
-     "atr_pct": 0.018466024
+     "atr_pct": 0.018466024,
+     "entry_open": 82.14,
+     "sessions": 5,
+     "ret_now": 0.015948380813245677,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "BTSG",
      "rank_ra": 114,
      "score": 0.005701464,
-     "atr_pct": 0.033154503
+     "atr_pct": 0.033154503,
+     "entry_open": 63.65,
+     "sessions": 5,
+     "ret_now": -0.04367635506677148,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "BHP",
      "rank_ra": 242,
      "score": 0.003113874,
-     "atr_pct": 0.023936208
+     "atr_pct": 0.023936208,
+     "entry_open": 86.76,
+     "sessions": 5,
+     "ret_now": -0.03999538958045179,
+     "spy_now": -0.019084950520498634
     }
    ],
    "mom121": [
     {
      "symbol": "SNDK",
-     "atr_pct": 0.06012334
+     "atr_pct": 0.06012334,
+     "entry_open": 1538.115,
+     "sessions": 5,
+     "ret_now": -0.15526472337894115,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "CLYM",
-     "atr_pct": 0.07524759
+     "atr_pct": 0.07524759,
+     "entry_open": 10.91,
+     "sessions": 5,
+     "ret_now": -0.09990834097158574,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "GSAT",
-     "atr_pct": 0.007578781
+     "atr_pct": 0.007578781,
+     "entry_open": 83.79,
+     "sessions": 5,
+     "ret_now": -0.016827783745077096,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "ACA",
-     "atr_pct": 0.0033311297
+     "atr_pct": 0.0033311297,
+     "entry_open": 147.01,
+     "sessions": 5,
+     "ret_now": 0.00034011291748869965,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "CLMT",
-     "atr_pct": 0.03996928
+     "atr_pct": 0.03996928,
+     "entry_open": 57.17,
+     "sessions": 5,
+     "ret_now": 0.010145181039006523,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "SAFT",
-     "atr_pct": 0.0026784893
+     "atr_pct": 0.0026784893,
+     "entry_open": 103.79,
+     "sessions": 5,
+     "ret_now": 0.002312361499180904,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "MATX",
-     "atr_pct": 0.029427327
+     "atr_pct": 0.029427327,
+     "entry_open": 227.12,
+     "sessions": 5,
+     "ret_now": 0.03465128566396625,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "BZH",
-     "atr_pct": 0.0031045221
+     "atr_pct": 0.0031045221,
+     "entry_open": 33.43,
+     "sessions": 5,
+     "ret_now": 0.0005982650314089177,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "TBBB",
-     "atr_pct": 0.031590074
+     "atr_pct": 0.031590074,
+     "entry_open": 55.55,
+     "sessions": 5,
+     "ret_now": 0.03834383438343836,
+     "spy_now": -0.019084950520498634
     },
     {
      "symbol": "ENLT",
-     "atr_pct": 0.03652445
+     "atr_pct": 0.03652445,
+     "entry_open": 69.28,
+     "sessions": 5,
+     "ret_now": 0.005773672055427337,
+     "spy_now": -0.019084950520498634
+    }
+   ]
+  },
+  {
+   "as_of": "2026-10-12",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "IX",
+     "rank_ra": 1,
+     "score": 0.006683603,
+     "atr_pct": 0.017900236,
+     "entry_open": 37.13,
+     "sessions": 4,
+     "ret_now": -0.006463775922434745,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "SYY",
+     "rank_ra": 6,
+     "score": 0.0056821536,
+     "atr_pct": 0.018140772,
+     "entry_open": 78.87,
+     "sessions": 4,
+     "ret_now": 0.04247495879295027,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "INTC",
+     "rank_ra": 9,
+     "score": 0.017362619,
+     "atr_pct": 0.05687814,
+     "entry_open": 99.59,
+     "sessions": 4,
+     "ret_now": -0.09780098403454174,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "CSX",
+     "rank_ra": 19,
+     "score": 0.0046503837,
+     "atr_pct": 0.016598606,
+     "entry_open": 47.82,
+     "sessions": 4,
+     "ret_now": 0.017984107068172328,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "AMZN",
+     "rank_ra": 23,
+     "score": 0.005982131,
+     "atr_pct": 0.022334408,
+     "entry_open": 259.44,
+     "sessions": 4,
+     "ret_now": -0.036386062288004895,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 27,
+     "score": 0.0054282374,
+     "atr_pct": 0.02062186,
+     "entry_open": 46.73,
+     "sessions": 4,
+     "ret_now": -0.06355660175476141,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "FR",
+     "rank_ra": 76,
+     "score": 0.0037198819,
+     "atr_pct": 0.017697021,
+     "entry_open": 60.71,
+     "sessions": 4,
+     "ret_now": -0.032119914346895095,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "CGAU",
+     "rank_ra": 228,
+     "score": 0.0053645237,
+     "atr_pct": 0.036274068,
+     "entry_open": 22.61,
+     "sessions": 4,
+     "ret_now": -0.024767801857585092,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "BTSG",
+     "rank_ra": 242,
+     "score": 0.0048137098,
+     "atr_pct": 0.033557586,
+     "entry_open": 62.82,
+     "sessions": 4,
+     "ret_now": -0.031041069723018233,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "FTI",
+     "rank_ra": 437,
+     "score": 0.0025806401,
+     "atr_pct": 0.028816435,
+     "entry_open": 70.375,
+     "sessions": 4,
+     "ret_now": -0.010017761989342788,
+     "spy_now": -0.018971478515700246
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.06501323,
+     "entry_open": 1406.225,
+     "sessions": 4,
+     "ret_now": -0.07603690732279678,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "LNTH",
+     "atr_pct": 0.0049181045,
+     "entry_open": 100.2,
+     "sessions": 4,
+     "ret_now": -0.004990019960079861,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.007972317,
+     "entry_open": 82.87,
+     "sessions": 4,
+     "ret_now": -0.005912875588270916,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "ACA",
+     "atr_pct": 0.0033265352,
+     "entry_open": 147.3,
+     "sessions": 4,
+     "ret_now": -0.0016293279022403517,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "CLMT",
+     "atr_pct": 0.038813896,
+     "entry_open": 57.34,
+     "sessions": 4,
+     "ret_now": 0.007150331356818862,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "MATX",
+     "atr_pct": 0.028558644,
+     "entry_open": 231.16,
+     "sessions": 4,
+     "ret_now": 0.01656861048624325,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.002641714,
+     "entry_open": 104.02,
+     "sessions": 4,
+     "ret_now": 9.61353585848812e-05,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "BZH",
+     "atr_pct": 0.002966514,
+     "entry_open": 33.46,
+     "sessions": 4,
+     "ret_now": -0.0002988643156006665,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0019968732,
+     "entry_open": 61.08,
+     "sessions": 4,
+     "ret_now": -0.00032743942370649926,
+     "spy_now": -0.018971478515700246
+    },
+    {
+     "symbol": "TBBB",
+     "atr_pct": 0.030777974,
+     "entry_open": 56.93,
+     "sessions": 4,
+     "ret_now": 0.01317407342350263,
+     "spy_now": -0.018971478515700246
+    }
+   ]
+  },
+  {
+   "as_of": "2026-10-13",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "LNTH",
+     "rank_ra": 1,
+     "score": 0.0039020367,
+     "atr_pct": 0.0047798045,
+     "entry_open": 100.06,
+     "sessions": 3,
+     "ret_now": -0.003597841295222892,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "IX",
+     "rank_ra": 2,
+     "score": 0.0060577733,
+     "atr_pct": 0.017440487,
+     "entry_open": 36.22,
+     "sessions": 3,
+     "ret_now": 0.01849806736609616,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "BHP",
+     "rank_ra": 6,
+     "score": 0.007643329,
+     "atr_pct": 0.023648206,
+     "entry_open": 83.88,
+     "sessions": 3,
+     "ret_now": -0.00703385789222688,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "INTC",
+     "rank_ra": 9,
+     "score": 0.017149666,
+     "atr_pct": 0.055299506,
+     "entry_open": 99.535,
+     "sessions": 3,
+     "ret_now": -0.09730245642236401,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "FDX",
+     "rank_ra": 10,
+     "score": 0.0058902395,
+     "atr_pct": 0.019772243,
+     "entry_open": 290.03,
+     "sessions": 3,
+     "ret_now": 0.012136675516326134,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "AMZN",
+     "rank_ra": 53,
+     "score": 0.0053003356,
+     "atr_pct": 0.022034854,
+     "entry_open": 258.01,
+     "sessions": 3,
+     "ret_now": -0.03104530832138286,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "CURB",
+     "rank_ra": 99,
+     "score": 0.0048079216,
+     "atr_pct": 0.023050442,
+     "entry_open": 26.87,
+     "sessions": 3,
+     "ret_now": -0.013025679196129514,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 560,
+     "score": 0.0016203877,
+     "atr_pct": 0.020174744,
+     "entry_open": 46.41,
+     "sessions": 3,
+     "ret_now": -0.05709976298211594,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "CHEF",
+     "rank_ra": 612,
+     "score": 0.00252134,
+     "atr_pct": 0.03641508,
+     "entry_open": 107.79,
+     "sessions": 3,
+     "ret_now": 0.05362278504499485,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "EE",
+     "rank_ra": 889,
+     "score": 0.0005293101,
+     "atr_pct": 0.035544388,
+     "entry_open": 34.99,
+     "sessions": 3,
+     "ret_now": -0.051157473563875344,
+     "spy_now": -0.008251039501039559
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.06473253,
+     "entry_open": 1427.375,
+     "sessions": 3,
+     "ret_now": -0.08972764690428237,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "CLYM",
+     "atr_pct": 0.07646146,
+     "entry_open": 10.19,
+     "sessions": 3,
+     "ret_now": -0.036310107948969494,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.007983687,
+     "entry_open": 82.44,
+     "sessions": 3,
+     "ret_now": -0.0007278020378457262,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "ACA",
+     "atr_pct": 0.0032494236,
+     "entry_open": 147.19,
+     "sessions": 3,
+     "ret_now": -0.0008832121747400778,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "MATX",
+     "atr_pct": 0.028268073,
+     "entry_open": 234.14,
+     "sessions": 3,
+     "ret_now": 0.0036303066541385487,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "CLMT",
+     "atr_pct": 0.037411157,
+     "entry_open": 58.75,
+     "sessions": 3,
+     "ret_now": -0.017021276595744705,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "BZH",
+     "atr_pct": 0.0028178748,
+     "entry_open": 33.44,
+     "sessions": 3,
+     "ret_now": 0.0002990430622011875,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.0026208095,
+     "entry_open": 103.86,
+     "sessions": 3,
+     "ret_now": 0.0016368187945310364,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0019374131,
+     "entry_open": 61.02,
+     "sessions": 3,
+     "ret_now": 0.0006555227794164953,
+     "spy_now": -0.008251039501039559
+    },
+    {
+     "symbol": "TBBB",
+     "atr_pct": 0.029799534,
+     "entry_open": 56.03,
+     "sessions": 3,
+     "ret_now": 0.029448509726931915,
+     "spy_now": -0.008251039501039559
+    }
+   ]
+  },
+  {
+   "as_of": "2026-10-14",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "ACA",
+     "rank_ra": 1,
+     "score": 0.008420724,
+     "atr_pct": 0.0031523567,
+     "entry_open": 147.0,
+     "sessions": 2,
+     "ret_now": 0.00040816326530612734,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "SMFG",
+     "rank_ra": 8,
+     "score": 0.009684688,
+     "atr_pct": 0.022072142,
+     "entry_open": 24.49,
+     "sessions": 2,
+     "ret_now": 0.010616578195181692,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "LNTH",
+     "rank_ra": 21,
+     "score": 0.003910727,
+     "atr_pct": 0.004664279,
+     "entry_open": 100.05,
+     "sessions": 2,
+     "ret_now": -0.0034982508745626806,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "FDX",
+     "rank_ra": 29,
+     "score": 0.0074414858,
+     "atr_pct": 0.01981721,
+     "entry_open": 292.4,
+     "sessions": 2,
+     "ret_now": 0.003932968536251913,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 34,
+     "score": 0.007750649,
+     "atr_pct": 0.020893332,
+     "entry_open": 44.75,
+     "sessions": 2,
+     "ret_now": -0.022122905027933015,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "EGP",
+     "rank_ra": 55,
+     "score": 0.005815988,
+     "atr_pct": 0.017104063,
+     "entry_open": 195.57,
+     "sessions": 2,
+     "ret_now": 0.004090606943805364,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "AMZN",
+     "rank_ra": 94,
+     "score": 0.007015643,
+     "atr_pct": 0.022788389,
+     "entry_open": 250.89,
+     "sessions": 2,
+     "ret_now": -0.0035473713579655675,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "INTC",
+     "rank_ra": 104,
+     "score": 0.01731907,
+     "atr_pct": 0.057549387,
+     "entry_open": 93.61,
+     "sessions": 2,
+     "ret_now": -0.040166648862301146,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "HAFN",
+     "rank_ra": 474,
+     "score": 0.005427987,
+     "atr_pct": 0.035085905,
+     "entry_open": 10.08,
+     "sessions": 2,
+     "ret_now": -0.00694444444444442,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "AEP",
+     "rank_ra": 672,
+     "score": 0.0015606162,
+     "atr_pct": 0.015478203,
+     "entry_open": 128.14,
+     "sessions": 2,
+     "ret_now": -0.007803964413922171,
+     "spy_now": -0.011065186125759574
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.06757982,
+     "entry_open": 1313.655,
+     "sessions": 2,
+     "ret_now": -0.01092752663370522,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "ERAS",
+     "atr_pct": 0.067822196,
+     "entry_open": 14.71,
+     "sessions": 2,
+     "ret_now": -0.0897348742352142,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.008028074,
+     "entry_open": 81.83,
+     "sessions": 2,
+     "ret_now": 0.006721251374801396,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "ACA",
+     "atr_pct": 0.0031523567,
+     "entry_open": 147.0,
+     "sessions": 2,
+     "ret_now": 0.00040816326530612734,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "MATX",
+     "atr_pct": 0.02806864,
+     "entry_open": 233.31,
+     "sessions": 2,
+     "ret_now": 0.007200720072007227,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "CLMT",
+     "atr_pct": 0.03758282,
+     "entry_open": 57.5,
+     "sessions": 2,
+     "ret_now": 0.004347826086956497,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "BZH",
+     "atr_pct": 0.0032057874,
+     "entry_open": 33.41,
+     "sessions": 2,
+     "ret_now": 0.0011972463334333217,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.0025416864,
+     "entry_open": 104.1,
+     "sessions": 2,
+     "ret_now": -0.0006724303554274114,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0018686616,
+     "entry_open": 61.06,
+     "sessions": 2,
+     "ret_now": 0.0,
+     "spy_now": -0.011065186125759574
+    },
+    {
+     "symbol": "TBBB",
+     "atr_pct": 0.029239217,
+     "entry_open": 56.34,
+     "sessions": 2,
+     "ret_now": 0.023784167554135482,
+     "spy_now": -0.011065186125759574
+    }
+   ]
+  },
+  {
+   "as_of": "2026-10-15",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "BRK-A",
+     "rank_ra": 1,
+     "score": 0.005370468,
+     "atr_pct": 0.010749887,
+     "entry_open": 793671.0,
+     "sessions": 1,
+     "ret_now": 0.005454401130947195,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "ACA",
+     "rank_ra": 3,
+     "score": 0.004767398,
+     "atr_pct": 0.0030982436,
+     "entry_open": 147.29,
+     "sessions": 1,
+     "ret_now": -0.0015615452508656036,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "LNTH",
+     "rank_ra": 8,
+     "score": 0.0042208284,
+     "atr_pct": 0.004495854,
+     "entry_open": 100.09,
+     "sessions": 1,
+     "ret_now": -0.003896493156159475,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "CSX",
+     "rank_ra": 16,
+     "score": 0.0062173433,
+     "atr_pct": 0.015661802,
+     "entry_open": 48.94,
+     "sessions": 1,
+     "ret_now": -0.005312627707396822,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "EGP",
+     "rank_ra": 51,
+     "score": 0.005985666,
+     "atr_pct": 0.017657539,
+     "entry_open": 195.68,
+     "sessions": 1,
+     "ret_now": 0.0035261651676206096,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "AEP",
+     "rank_ra": 161,
+     "score": 0.004462048,
+     "atr_pct": 0.01697611,
+     "entry_open": 125.11,
+     "sessions": 1,
+     "ret_now": 0.01622572136519862,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "AAPL",
+     "rank_ra": 165,
+     "score": 0.0050858497,
+     "atr_pct": 0.019436846,
+     "entry_open": 346.085,
+     "sessions": 1,
+     "ret_now": -0.007584841874106019,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "AMZN",
+     "rank_ra": 177,
+     "score": 0.0059028137,
+     "atr_pct": 0.023052782,
+     "entry_open": 255.095,
+     "sessions": 1,
+     "ret_now": -0.01997295125345455,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "BWLP",
+     "rank_ra": 313,
+     "score": 0.006644609,
+     "atr_pct": 0.034101132,
+     "entry_open": 25.15,
+     "sessions": 1,
+     "ret_now": -0.017892644135188873,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 746,
+     "score": 0.0017547952,
+     "atr_pct": 0.022916928,
+     "entry_open": 44.99,
+     "sessions": 1,
+     "ret_now": -0.027339408757501737,
+     "spy_now": 0.0
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.069656566,
+     "entry_open": 1348.82,
+     "sessions": 1,
+     "ret_now": -0.03671357186281343,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "CLYM",
+     "atr_pct": 0.070393056,
+     "entry_open": 10.89,
+     "sessions": 1,
+     "ret_now": -0.09825528007346196,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.008656033,
+     "entry_open": 83.03,
+     "sessions": 1,
+     "ret_now": -0.007828495724437001,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "CLMT",
+     "atr_pct": 0.036300298,
+     "entry_open": 58.33,
+     "sessions": 1,
+     "ret_now": -0.009943425338590717,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "ACA",
+     "atr_pct": 0.0030982436,
+     "entry_open": 147.29,
+     "sessions": 1,
+     "ret_now": -0.0015615452508656036,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "MATX",
+     "atr_pct": 0.028191818,
+     "entry_open": 240.0,
+     "sessions": 1,
+     "ret_now": -0.020874999999999977,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "VSTS",
+     "atr_pct": 0.036722787,
+     "entry_open": 14.49,
+     "sessions": 1,
+     "ret_now": -0.04209799861973773,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.002475533,
+     "entry_open": 104.15,
+     "sessions": 1,
+     "ret_now": -0.0011521843494959327,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0018294181,
+     "entry_open": 61.01,
+     "sessions": 1,
+     "ret_now": 0.0008195377806916593,
+     "spy_now": 0.0
+    },
+    {
+     "symbol": "TBBB",
+     "atr_pct": 0.0284962,
+     "entry_open": 57.0,
+     "sessions": 1,
+     "ret_now": 0.011929824561403457,
+     "spy_now": 0.0
+    }
+   ]
+  },
+  {
+   "as_of": "2026-10-16",
+   "champion": "xgb_A",
+   "picks": [
+    {
+     "symbol": "ACA",
+     "rank_ra": 1,
+     "score": 0.0056171645,
+     "atr_pct": 0.0030945379
+    },
+    {
+     "symbol": "LNTH",
+     "rank_ra": 2,
+     "score": 0.0054118545,
+     "atr_pct": 0.004677621
+    },
+    {
+     "symbol": "IRDM",
+     "rank_ra": 6,
+     "score": 0.010402014,
+     "atr_pct": 0.024212303
+    },
+    {
+     "symbol": "CSX",
+     "rank_ra": 8,
+     "score": 0.0066694613,
+     "atr_pct": 0.015815314
+    },
+    {
+     "symbol": "BWIN",
+     "rank_ra": 10,
+     "score": 0.0041191964,
+     "atr_pct": 0.010342482
+    },
+    {
+     "symbol": "BRX",
+     "rank_ra": 13,
+     "score": 0.00568025,
+     "atr_pct": 0.01614333
+    },
+    {
+     "symbol": "SLAB",
+     "rank_ra": 113,
+     "score": 0.0023966606,
+     "atr_pct": 0.0044606375
+    },
+    {
+     "symbol": "AMZN",
+     "rank_ra": 203,
+     "score": 0.004949156,
+     "atr_pct": 0.02379658
+    },
+    {
+     "symbol": "LPG",
+     "rank_ra": 431,
+     "score": 0.006105302,
+     "atr_pct": 0.041109964
+    },
+    {
+     "symbol": "ETR",
+     "rank_ra": 485,
+     "score": 0.0024685457,
+     "atr_pct": 0.01839054
+    }
+   ],
+   "mom121": [
+    {
+     "symbol": "SNDK",
+     "atr_pct": 0.07485942
+    },
+    {
+     "symbol": "GSAT",
+     "atr_pct": 0.008910345
+    },
+    {
+     "symbol": "LNTH",
+     "atr_pct": 0.004677621
+    },
+    {
+     "symbol": "CLMT",
+     "atr_pct": 0.036961887
+    },
+    {
+     "symbol": "ACA",
+     "atr_pct": 0.0030945379
+    },
+    {
+     "symbol": "MATX",
+     "atr_pct": 0.029307533
+    },
+    {
+     "symbol": "VSTS",
+     "atr_pct": 0.0392878
+    },
+    {
+     "symbol": "SAFT",
+     "atr_pct": 0.0024147695
+    },
+    {
+     "symbol": "ENLT",
+     "atr_pct": 0.03532269
+    },
+    {
+     "symbol": "LXP",
+     "atr_pct": 0.0017850909
     }
    ]
   }

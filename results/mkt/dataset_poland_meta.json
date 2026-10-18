@@ -2,13 +2,13 @@
  "market": "Poland",
  "ccy": "PLN",
  "minor_unit": 1.0,
- "built": "2026-10-10 10:08",
- "rows": 16401,
- "matured21_rows": 15760,
+ "built": "2026-10-17 10:08",
+ "rows": 16558,
+ "matured21_rows": 15910,
  "symbols": 43,
- "cohorts": 725,
+ "cohorts": 730,
  "first_fdate": "2016-10-03",
- "last_fdate": "2026-10-09",
+ "last_fdate": "2026-10-16",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 925,
   "2024": 1055,
   "2025": 3154,
-  "2026": 6119
+  "2026": 6276
  },
  "eligible_names_per_date_usd5m": {
   "median": 12.0,
   "p10": 8.0,
-  "last": 22
+  "last": 23
  },
  "r21_mean_by_year": {
   "2016": 0.04288984835147858,
@@ -156,7 +156,7 @@
   "2023": 0.010339450091123581,
   "2024": 0.006798957474529743,
   "2025": 0.027729839086532593,
-  "2026": 0.026708947494626045
+  "2026": 0.02697397582232952
  },
  "index": "GPW:WIG20",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "c5f6ae5",
+ "code_hash": "894e0dd",
  "builder_md5": "1f14c5f869",
  "secs": 2
 }

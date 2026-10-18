@@ -2,13 +2,13 @@
  "market": "Taiwan",
  "ccy": "TWD",
  "minor_unit": 1.0,
- "built": "2026-10-10 10:07",
- "rows": 226456,
- "matured21_rows": 217290,
- "symbols": 700,
- "cohorts": 714,
+ "built": "2026-10-17 10:07",
+ "rows": 228677,
+ "matured21_rows": 219467,
+ "symbols": 703,
+ "cohorts": 719,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-10-08",
+ "last_fdate": "2026-10-16",
  "features": [
   "r_1d",
   "r_2d",
@@ -135,15 +135,15 @@
   "2020": 11088,
   "2021": 15267,
   "2022": 13011,
-  "2023": 14560,
-  "2024": 17633,
+  "2023": 14572,
+  "2024": 17634,
   "2025": 43235,
-  "2026": 85793
+  "2026": 88001
  },
  "eligible_names_per_date_usd5m": {
-  "median": 232.0,
+  "median": 234.0,
   "p10": 93.0,
-  "last": 329
+  "last": 342
  },
  "r21_mean_by_year": {
   "2016": -0.0020775948651134968,
@@ -153,10 +153,10 @@
   "2020": 0.01818862371146679,
   "2021": 0.020580096170306206,
   "2022": -0.01493381429463625,
-  "2023": 0.02298603393137455,
-  "2024": 0.009195727296173573,
+  "2023": 0.022927315905690193,
+  "2024": 0.009194315411150455,
   "2025": 0.023171449080109596,
-  "2026": 0.05076770856976509
+  "2026": 0.051224999129772186
  },
  "index": "TWSE:TAIEX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-13",
- "code_hash": "c5f6ae5",
+ "code_hash": "894e0dd",
  "builder_md5": "1f14c5f869",
- "secs": 10
+ "secs": 9
 }

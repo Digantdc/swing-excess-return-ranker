@@ -2,13 +2,13 @@
  "market": "Singapore",
  "ccy": "SGD",
  "minor_unit": 1.0,
- "built": "2026-10-10 10:07",
- "rows": 24926,
- "matured21_rows": 24098,
+ "built": "2026-10-17 10:07",
+ "rows": 25121,
+ "matured21_rows": 24297,
  "symbols": 70,
- "cohorts": 727,
+ "cohorts": 732,
  "first_fdate": "2016-10-05",
- "last_fdate": "2026-10-09",
+ "last_fdate": "2026-10-16",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 1474,
   "2024": 1483,
   "2025": 4211,
-  "2026": 8381
+  "2026": 8576
  },
  "eligible_names_per_date_usd5m": {
   "median": 26.0,
   "p10": 22.0,
-  "last": 32
+  "last": 33
  },
  "r21_mean_by_year": {
   "2016": 0.011358627118170261,
@@ -156,7 +156,7 @@
   "2023": -0.0028217253275215626,
   "2024": 0.001385050592944026,
   "2025": 0.01986650377511978,
-  "2026": 0.010974985547363758
+  "2026": 0.009298479184508324
  },
  "index": "TVC:STI",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "c5f6ae5",
+ "code_hash": "894e0dd",
  "builder_md5": "1f14c5f869",
  "secs": 3
 }
