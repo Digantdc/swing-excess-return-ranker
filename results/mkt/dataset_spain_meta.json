@@ -2,13 +2,13 @@
  "market": "Spain",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-10-17 10:07",
- "rows": 29393,
- "matured21_rows": 28529,
+ "built": "2026-10-24 10:08",
+ "rows": 29588,
+ "matured21_rows": 28739,
  "symbols": 69,
- "cohorts": 733,
+ "cohorts": 738,
  "first_fdate": "2016-12-23",
- "last_fdate": "2026-10-16",
+ "last_fdate": "2026-10-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 1855,
   "2024": 1836,
   "2025": 4870,
-  "2026": 8958
+  "2026": 9153
  },
  "eligible_names_per_date_usd5m": {
   "median": 31.0,
@@ -156,7 +156,7 @@
   "2023": 0.005577677395194769,
   "2024": 0.009824031963944435,
   "2025": 0.023994911462068558,
-  "2026": 0.006743393838405609
+  "2026": 0.00608869269490242
  },
  "index": "BME:IBC",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "894e0dd",
+ "code_hash": "1dc70cf",
  "builder_md5": "1f14c5f869",
  "secs": 2
 }

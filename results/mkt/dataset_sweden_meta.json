@@ -2,13 +2,13 @@
  "market": "Sweden",
  "ccy": "SEK",
  "minor_unit": 1.0,
- "built": "2026-10-17 10:08",
- "rows": 55142,
- "matured21_rows": 53238,
+ "built": "2026-10-24 10:08",
+ "rows": 55605,
+ "matured21_rows": 53700,
  "symbols": 155,
- "cohorts": 730,
+ "cohorts": 735,
  "first_fdate": "2016-10-21",
- "last_fdate": "2026-10-16",
+ "last_fdate": "2026-10-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 3368,
   "2024": 3537,
   "2025": 9557,
-  "2026": 18601
+  "2026": 19064
  },
  "eligible_names_per_date_usd5m": {
   "median": 43.0,
@@ -156,7 +156,7 @@
   "2023": -0.00018127910152543336,
   "2024": 0.01442000176757574,
   "2025": -7.878485484980047e-05,
-  "2026": 0.008027536794543266
+  "2026": 0.00784266833215952
  },
  "index": "OMXSTO:OMXS30",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-11",
- "code_hash": "894e0dd",
+ "code_hash": "1dc70cf",
  "builder_md5": "1f14c5f869",
  "secs": 3
 }

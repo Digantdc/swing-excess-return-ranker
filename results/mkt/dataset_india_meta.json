@@ -2,13 +2,13 @@
  "market": "India",
  "ccy": "INR",
  "minor_unit": 1.0,
- "built": "2026-10-17 10:06",
- "rows": 251194,
- "matured21_rows": 240412,
- "symbols": 914,
- "cohorts": 731,
+ "built": "2026-10-24 10:06",
+ "rows": 253183,
+ "matured21_rows": 242479,
+ "symbols": 916,
+ "cohorts": 735,
  "first_fdate": "2016-07-25",
- "last_fdate": "2026-10-16",
+ "last_fdate": "2026-10-23",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 15819,
   "2024": 23729,
   "2025": 52246,
-  "2026": 94537
+  "2026": 96526
  },
  "eligible_names_per_date_usd5m": {
   "median": 249.0,
   "p10": 116.0,
-  "last": 309
+  "last": 296
  },
  "r21_mean_by_year": {
   "2016": 0.004346368368715048,
@@ -156,7 +156,7 @@
   "2023": 0.03606808930635452,
   "2024": 0.012380734086036682,
   "2025": -0.005171552300453186,
-  "2026": 0.011821091175079346
+  "2026": 0.009894246235489845
  },
  "index": "NSE:NIFTY",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-14",
- "code_hash": "894e0dd",
+ "code_hash": "1dc70cf",
  "builder_md5": "1f14c5f869",
  "secs": 12
 }

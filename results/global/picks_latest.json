@@ -1,18 +1,18 @@
 {
  "Australia": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "NOT FIT",
   "use": "none",
-  "n_eligible": 130,
+  "n_eligible": 128,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9795249815441043
+  "seed_rho": 0.9758716492148009
  },
  "Canada": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
@@ -21,114 +21,114 @@
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9590069563366516
+  "seed_rho": 0.9755066991023659
  },
  "China": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "NOT FIT",
   "use": "none",
-  "n_eligible": 3422,
+  "n_eligible": 3423,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9687999398623606
+  "seed_rho": 0.9636067195910721
  },
  "Hong Kong": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "COVERED",
   "validation": "NOT FIT",
   "use": "none",
-  "n_eligible": 239,
+  "n_eligible": 234,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9502451269171678
+  "seed_rho": 0.9734653169027258
  },
  "India": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "LIST",
   "gate_status": "COVERED",
   "validation": "FIT WITH CONDITIONS",
   "use": "list",
-  "n_eligible": 309,
+  "n_eligible": 296,
   "picks": [
-   "MOTHERSON.NS",
-   "IOLCP.NS",
-   "TFCILTD.NS",
-   "MOREPENLAB.NS",
    "ASHOKLEY.NS",
-   "SHADOWFAX.NS",
+   "SAMMAANCAP.NS",
+   "VEDL.NS",
    "ADANIPOWER.NS",
-   "IOC.NS",
-   "WELSPUNLIV.NS",
-   "NAZARA.NS"
+   "MOREPENLAB.NS",
+   "MOTHERSON.NS",
+   "VBL.NS",
+   "APOLLO.NS",
+   "PFOCUS.NS",
+   "MRPL.NS"
   ],
   "challenger_picks": [
-   "MOREPENLAB.NS",
    "IOLCP.NS",
-   "LLOYDSENGG.NS",
-   "TFCILTD.NS",
-   "SHADOWFAX.NS",
-   "BELRISE.NS",
+   "EDELWEISS.NS",
+   "ASHOKLEY.NS",
+   "MOREPENLAB.NS",
+   "EMIL.NS",
    "ADANIPOWER.NS",
-   "WELSPUNLIV.NS",
-   "IOC.NS",
-   "NAZARA.NS"
+   "PFOCUS.NS",
+   "APOLLO.NS",
+   "BALRAMCHIN.NS",
+   "MRPL.NS"
   ],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9715228799927432
+  "seed_rho": 0.9593111199910958
  },
  "Japan": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
   "use": "ranking-only",
-  "n_eligible": 643,
+  "n_eligible": 648,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9600607201582193
+  "seed_rho": 0.9724159342620293
  },
  "Korea": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "LIST",
   "gate_status": "COVERED",
   "validation": "FIT WITH CONDITIONS",
   "use": "list",
-  "n_eligible": 275,
+  "n_eligible": 271,
   "picks": [
    "034220.KS",
-   "090710.KS",
-   "018880.KS",
+   "006340.KS",
    "006800.KS",
+   "032820.KS",
    "093370.KS",
-   "141080.KS",
-   "015760.KS",
+   "475150.KS",
    "035720.KS",
+   "141080.KS",
    "122640.KS",
    "267250.KS"
   ],
   "challenger_picks": [
-   "069540.KS",
-   "090710.KS",
-   "100790.KS",
    "093370.KS",
-   "018880.KS",
+   "069540.KS",
+   "033160.KS",
+   "032820.KS",
+   "006800.KS",
+   "475150.KS",
    "141080.KS",
-   "122640.KS",
-   "015760.KS",
    "035720.KS",
-   "267250.KS"
+   "267250.KS",
+   "122640.KS"
   ],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9598295342033261
+  "seed_rho": 0.978575727417691
  },
  "Singapore": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "NOT FIT",
   "gate_status": "NOT FIT",
   "validation": "NOT FIT",
@@ -137,22 +137,22 @@
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9672739541160594
+  "seed_rho": 0.9833333333333334
  },
  "Taiwan": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-22",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "NOT FIT",
   "use": "none",
-  "n_eligible": 342,
+  "n_eligible": 337,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9451848270984439
+  "seed_rho": 0.9622590293220615
  },
  "UK": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "SIGNAL-ONLY",
   "validation": "FIT WITH CONDITIONS \u2014 ranking only",
@@ -161,15 +161,15 @@
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
-  "seed_rho": 0.9632813829595683
+  "seed_rho": 0.9575403943341163
  },
  "Europe": {
-  "as_of": "2026-10-16",
+  "as_of": "2026-10-23",
   "status": "SIGNAL-ONLY",
   "gate_status": "n/a (gates are per market)",
   "validation": "NOT FIT",
   "use": "none",
-  "n_eligible": 377,
+  "n_eligible": 379,
   "picks": [],
   "challenger_picks": [],
   "source_cfg": "G_pooled",
