@@ -1,5 +1,5 @@
 #!/bin/zsh
-# M-022 daily shadow scoring: runs after the M-021 job (09:05 SGT) has refreshed the shared panel. Rebuilds the weekly dataset
+# M-022 daily shadow scoring: refreshes the shared panel (M-021 step, its own job retired 2026-10-26). Rebuilds the weekly dataset
 # (~6 min), scores the last session, monitors, refreshes the platform feed. monitor runs on every exit path.
 set -uo pipefail
 PY="${PYTHON:-/Library/Frameworks/Python.framework/Versions/3.13/bin/python3}"; DIR="$(cd "$(dirname "$0")/.." && pwd)"; cd "$DIR"
@@ -8,6 +8,9 @@ export PYTHONWARNINGS=ignore; ts() { date '+%F %H:%M:%S'; }; RC=0
 finish() { "$PY" code/monitor_m022.py || echo "$(ts) monitor FAILED"; "$PY" "$DASH/pipeline/engine_models.py" >/dev/null 2>&1 || echo "$(ts) WARN engine"; echo "$(ts) end rc=$RC"; }
 trap finish EXIT
 echo "$(ts) start"
+# data/panel.parquet links to the M-021 panel. M-021's daily job used to extend it each night; that job was retired
+# 2026-10-26 (D-007) and the panel froze at 2026-10-23, so M-022 now runs the same idempotent refresh step itself.
+"$PY" "$DIR/../swing-odds-model/code/refresh_panel.py" || echo "$(ts) WARN refresh_panel failed — scoring the panel as it stands"
 HAVE=$("$PY" -c "import pandas as pd; d=pd.read_parquet('data/panel.parquet', columns=['date']); print(str(d.date.max().date()))")
 DONE=$("$PY" -c "import json,os; print(json.load(open('results/scores_meta.json')).get('as_of','') if os.path.exists('results/scores_meta.json') else '')")
 if [ "$DONE" = "$HAVE" ] && [ "${FORCE_RUN:-0}" != "1" ]; then echo "$(ts) already scored $HAVE"; exit 0; fi
