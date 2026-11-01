@@ -2,13 +2,13 @@
  "market": "Korea",
  "ccy": "KRW",
  "minor_unit": 1.0,
- "built": "2026-10-24 10:07",
- "rows": 233902,
- "matured21_rows": 225711,
+ "built": "2026-10-30 09:37",
+ "rows": 235455,
+ "matured21_rows": 227204,
  "symbols": 582,
- "cohorts": 728,
+ "cohorts": 732,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-10-23",
+ "last_fdate": "2026-10-29",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 14797,
   "2024": 15690,
   "2025": 39088,
-  "2026": 83084
+  "2026": 84637
  },
  "eligible_names_per_date_usd5m": {
   "median": 220.0,
-  "p10": 121.0,
-  "last": 271
+  "p10": 121.10000000000001,
+  "last": 269
  },
  "r21_mean_by_year": {
   "2016": -0.026875033974647522,
@@ -156,7 +156,7 @@
   "2023": 0.02045232243835926,
   "2024": 0.004441231023520231,
   "2025": 0.053599607199430466,
-  "2026": 0.015430978499352932
+  "2026": 0.012682161293923855
  },
  "index": "KRX:KOSPI",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-14",
- "code_hash": "1dc70cf",
+ "code_hash": "9d95a84",
  "builder_md5": "1f14c5f869",
  "secs": 8
 }
