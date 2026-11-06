@@ -16,13 +16,16 @@ COST = 0.0025; SEED = 7; H = 21; BIG7 = ["China", "Japan", "India", "Hong Kong",
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 META = json.load(open(os.path.join(ROOT, "results", "global", "dataset_global_meta.json"))); FEATS = META["features"]
 _D = {}
-def load():
-    if "d" not in _D:
+def load(since=None):
+    """Every row by default (walk-forward, refits). since=<date>: only rows with fdate >= since (the daily scorer needs just the latest sessions)."""
+    key = "d" if since is None else f"d_since_{pd.Timestamp(since).date()}"
+    if key not in _D:
         cols = ["fdate", "symbol", "sector", "market", "mkt_code", "fyear", "daily", "y21", "r_o1_c21", "ew_ret_21", "idx_ret_21", "mae_21", "matured_21", "atr_pct14", "beta_63", "dv20_usd", "close_usd", "r_12_1", "resid_mom_6_1"] + FEATS
-        d = pd.read_parquet(DS, columns=cols).sort_values(["market", "fdate", "symbol"]).reset_index(drop=True)
+        flt = None if since is None else [("fdate", ">=", pd.Timestamp(since))]
+        d = pd.read_parquet(DS, columns=cols, filters=flt).sort_values(["market", "fdate", "symbol"]).reset_index(drop=True)
         d["floored"] = np.where(d.market == "US", (d.dv20_usd >= 1e7) & (d.close_usd >= 5), (d.dv20_usd >= 5e6) & (d.close_usd >= 1))
-        d["f_mkt_code"] = (d.mkt_code / 30.0).astype("float32"); _D["d"] = d; log(f"loaded {len(d):,} rows, {d.market.nunique()} markets")
-    return _D["d"]
+        d["f_mkt_code"] = (d.mkt_code / 30.0).astype("float32"); _D[key] = d; log(f"loaded {len(d):,} rows, {d.market.nunique()} markets" + ("" if since is None else f" (fdate >= {pd.Timestamp(since).date()})"))
+    return _D[key]
 def boot(per, nb=400, key=None):
     """month-block bootstrap of the mean of a Series indexed by fdate (blocks = calendar months; rows from several markets share a block)."""
     per = per.dropna()

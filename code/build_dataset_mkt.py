@@ -12,6 +12,10 @@ import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); DASH = os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data")
 MARKET = os.environ.get("MARKET", "Singapore"); STEP = int(os.environ.get("STEP", 5))
 FIRST_FDATE = "2016-07-01"; DAILY_FROM = "2025-09-01"; HORIZONS = (10, 21, 42); HMAX = 42
+# TAIL=n (daily runs): build only the last n sessions, from the last n+LOOKBACK bars, into data/mkt/tail/ (China: ~1 GB instead of ~13 GB).
+# The longest window is 504 bars (sessions since the 52-week high, capped at 252, on a 252-bar high). px_ath, hist_days and the grid's
+# thin-date filter look back to the panel start, so they come from one narrow full-history read of closes. Unset = full build (weekly refit).
+TAIL = int(os.environ.get("TAIL", 0)); LOOKBACK = 600
 t0 = time.time()
 def log(m): print(f"[{time.time()-t0:7.1f}s] {MARKET}: {m}", flush=True)
 # listing currency per region (the dashboard's markets.py table); UK quotes in PENCE (÷100 -> GBP)
@@ -22,12 +26,22 @@ assert MARKET in CCY, f"unknown market {MARKET}"
 ccy = CCY[MARKET]; unit = MINOR_UNIT.get(MARKET, 1.0)
 LABEL = "US_dash" if MARKET == "US" else MARKET   # the survivor-only US view (V-S1a) never masquerades as the deep-panel US rows
 SLUG = LABEL.lower().replace(" ", "_"); OUT = os.path.join(ROOT, "data", "mkt", f"dataset_{SLUG}.parquet")
+if TAIL: os.makedirs(os.path.join(ROOT, "data", "mkt", "tail"), exist_ok=True); OUT = os.path.join(ROOT, "data", "mkt", "tail", f"dataset_{SLUG}.parquet")
 
 # ---------------------------------------------------------------- universe + panel
 uni = pd.read_csv(os.path.join(DASH, "universe.csv")); u = uni[uni.region == MARKET]
 u = u[~(u.sector.isin(["ETF"]) | u.lists.fillna("").str.contains("ETF", case=False))]
 syms_all = sorted(u.symbol.unique()); sector_map = dict(zip(u.symbol, u.sector))
-px = pd.read_parquet(os.path.join(DASH, "ohlcv.parquet"), filters=[("symbol", "in", syms_all)])
+PANEL = os.path.join(DASH, "ohlcv.parquet")
+if TAIL:
+    cf = pd.read_parquet(PANEL, columns=["symbol", "date", "close", "volume"], filters=[("symbol", "in", syms_all)]).drop_duplicates(["symbol", "date"], keep="last")
+    CF = cf.pivot(index="date", columns="symbol", values="close").astype("float32"); VF = cf.pivot(index="date", columns="symbol", values="volume").astype("float32"); del cf; CF[CF <= 0] = np.nan
+    cntf = CF.notna().sum(axis=1); KEEP = cntf >= 0.5 * cntf.rolling(21, center=True, min_periods=5).median(); CF = CF[KEEP]; VF = VF[KEEP]
+    # running totals from the panel start (the EW index and OBV are float32 cumulative series, so they must start where the full build starts)
+    RF = CF.pct_change(fill_method=None); EWR_F = RF.clip(-0.5, 0.5).mean(axis=1); EWR_F[RF.notna().sum(axis=1) < 30] = np.nan; EWI_F = (1 + EWR_F.fillna(0)).cumprod()
+    OBV_F = (np.sign(RF.fillna(0)) * VF.fillna(0)).cumsum(); del RF, VF
+    px = pd.read_parquet(PANEL, filters=[("symbol", "in", syms_all), ("date", ">=", CF.index[max(0, len(CF) - TAIL - LOOKBACK)])])
+else: px = pd.read_parquet(PANEL, filters=[("symbol", "in", syms_all)])
 px = px.drop_duplicates(["symbol", "date"], keep="last").sort_values(["symbol", "date"])
 log(f"universe {len(syms_all)} names; panel rows {len(px):,} syms {px.symbol.nunique()} {px.date.min().date()}..{px.date.max().date()}")
 def wide(col): return px.pivot(index="date", columns="symbol", values=col).astype("float32")
@@ -35,6 +49,7 @@ C = wide("close"); O = wide("open"); H = wide("high"); L = wide("low"); V = wide
 for M in (C, O, H, L): M[M <= 0] = np.nan
 del px
 cnt = C.notna().sum(axis=1); med = cnt.rolling(21, center=True, min_periods=5).median(); keep = cnt >= 0.5 * med
+if TAIL: keep = KEEP.reindex(C.index).fillna(False).astype(bool)          # the full-history filter, not one recomputed on the cut window
 C, O, H, L, V = C[keep], O[keep], H[keep], L[keep], V[keep]
 idx = C.index; syms = C.columns
 log(f"grid {len(idx)} dates x {len(syms)} syms")
@@ -55,6 +70,9 @@ if os.path.exists(ip):
 # ---------------------------------------------------------------- formation dates
 pos = np.arange(len(idx)); d0 = idx.searchsorted(pd.Timestamp(FIRST_FDATE)); d2 = idx.searchsorted(pd.Timestamp(DAILY_FROM))
 fpos = np.concatenate([pos[d0:d2:STEP], pos[d2:]]); fdates = idx[fpos]
+if TAIL:
+    fdates = idx[-TAIL:]
+    assert fdates[0] >= pd.Timestamp(DAILY_FROM), "TAIL reaches back before the daily era (every session is a formation date only from DAILY_FROM)"
 log(f"formation dates {len(fdates)} ({fdates[0].date()}..{fdates[-1].date()}); daily from {DAILY_FROM}")
 S = {}; DICT = {}
 def samp(name, M, definition, sign, lag="0 (bar close)"):
@@ -72,7 +90,7 @@ samp("px_sma20", C / SMA20 - 1, "close vs 20-day SMA", "?"); samp("px_sma50", C 
 samp("sma50_slope", SMA50 / SMA50.shift(10) - 1, "10-day slope of SMA50", "+"); samp("sma200_slope", SMA200 / SMA200.shift(21) - 1, "21-day slope of SMA200", "+")
 H52 = H.rolling(252, min_periods=126).max(); L52 = L.rolling(252, min_periods=126).min()
 samp("px_52wh", C / H52 - 1, "close vs 52-week high", "?"); samp("px_52wl", C / L52 - 1, "close vs 52-week low", "?"); samp("rng52w_pos", (C - L52) / (H52 - L52), "position inside the 52-week range", "?")
-samp("px_ath", C / C.cummax() - 1, "close vs all-time high within the panel (10y panel: 'ATH' = panel high)", "?")
+samp("px_ath", C / (CF.cummax().reindex(index=idx, columns=syms) if TAIL else C.cummax()) - 1, "close vs all-time high within the panel (10y panel: 'ATH' = panel high)", "?")
 samp("px_20dh", C / H.rolling(20, min_periods=15).max() - 1, "close vs 20-day high", "?")
 def days_since(flag, n=252):
     cntv = np.zeros(flag.shape[1], dtype="float32"); vals = flag.values; res = np.empty(vals.shape, dtype="float32")
@@ -91,6 +109,7 @@ samp("skew_63", R.rolling(63, min_periods=40).skew(), "skew of daily returns, 63
 RV21 = LR.rolling(21, min_periods=15).std(); samp("volvol_63", RV21.rolling(63, min_periods=40).std() / RV21.rolling(63, min_periods=40).mean(), "vol of vol", "?")
 log("vol done")
 EWR = R.clip(-0.5, 0.5).mean(axis=1); EWR[R.notna().sum(axis=1) < 30] = np.nan; EWI = (1 + EWR.fillna(0)).cumprod()
+if TAIL: EWR = EWR_F.reindex(idx); EWI = EWI_F.reindex(idx)
 ewr_w = pd.DataFrame(np.repeat(EWR.values[:, None], len(syms), axis=1), index=idx, columns=syms, dtype="float32")
 cov = (R * ewr_w).rolling(63, min_periods=40).mean() - R.rolling(63, min_periods=40).mean() * ewr_w.rolling(63, min_periods=40).mean(); var = ewr_w.rolling(63, min_periods=40).var(); BETA = cov / var
 samp("beta_63", BETA, "beta vs the market's equal-weight index, 63 sessions", "?")
@@ -108,7 +127,7 @@ DV20 = DV.rolling(20, min_periods=15).median()
 samp("log_dv20", np.log(DV20.clip(lower=1)), "log 20-day median LOCAL-currency volume value (size/liquidity proxy; ranked within market)", "?")
 samp("rvol5", V.rolling(5, min_periods=4).mean() / V.rolling(60, min_periods=40).mean(), "5/60-day volume ratio", "+"); samp("dv_ratio_5_60", DV.rolling(5, min_periods=4).mean() / DV.rolling(60, min_periods=40).mean(), "5/60-day value ratio", "?")
 upv = V.where(R > 0, 0.0); dnv = V.where(R < 0, 0.0); samp("updown_vol_20", upv.rolling(20, min_periods=15).sum() / dnv.rolling(20, min_periods=15).sum().replace(0, np.nan), "up/down volume, 20", "+")
-OBV = (np.sign(R.fillna(0)) * V.fillna(0)).cumsum(); samp("obv_slope_20", (OBV - OBV.shift(20)) / V.rolling(20, min_periods=15).sum().replace(0, np.nan), "OBV slope 20", "+")
+OBV = OBV_F.reindex(index=idx, columns=syms) if TAIL else (np.sign(R.fillna(0)) * V.fillna(0)).cumsum(); samp("obv_slope_20", (OBV - OBV.shift(20)) / V.rolling(20, min_periods=15).sum().replace(0, np.nan), "OBV slope 20", "+")
 samp("amihud_21", (R.abs() / DV.replace(0, np.nan)).rolling(21, min_periods=15).mean() * 1e6, "Amihud illiquidity (local ccy; ranked within market)", "?")
 vz = (V - V.rolling(63, min_periods=40).mean()) / V.rolling(63, min_periods=40).std(); samp("n_3sig_vol_21", (vz > 3).astype("float32").rolling(21, min_periods=15).sum(), "3-sigma volume days in 21", "?"); samp("vol_z_1d", vz, "volume z-score", "?")
 samp("days_since_maxvol_63", days_since(V >= V.rolling(63, min_periods=40).max() - 1e-6, 63), "sessions since the 63-day volume max", "?")
@@ -117,7 +136,7 @@ ON = np.log(O / prevC); ID = np.log(C / O)
 samp("overnight_21", ON.rolling(21, min_periods=15).sum(), "overnight log returns, 21", "+"); samp("intraday_21", ID.rolling(21, min_periods=15).sum(), "intraday log returns, 21", "-"); samp("overnight_63", ON.rolling(63, min_periods=40).sum(), "overnight log returns, 63", "+")
 samp("resid_mom_6_1", (C.shift(21) / C.shift(126) - 1) - BETA * pd.DataFrame(np.repeat((EWI.shift(21) / EWI.shift(126) - 1).values[:, None], len(syms), axis=1), index=idx, columns=syms), "residual 6-1 momentum vs EW index", "+")
 samp("max_dd_63", C / C.rolling(63, min_periods=40).max() - 1, "drawdown from the 63-day high", "?")
-samp("log_price", np.log(C), "log close (local currency; ranked within market)", "?"); samp("hist_days", C.notna().astype("float32").cumsum(), "sessions of history", "?")
+samp("log_price", np.log(C), "log close (local currency; ranked within market)", "?"); samp("hist_days", (CF.notna().astype("float32").cumsum().reindex(index=idx, columns=syms) if TAIL else C.notna().astype("float32").cumsum()),"sessions of history", "?")
 samp("dv20_med", DV20, "20-day median local value traded (eligibility)", "n/a")
 def xrank(M): return M.rank(axis=1, pct=True).astype("float32")
 S["rs_1w"] = xrank(S["r_5d"]); S["rs_1m"] = xrank(S["r_21d"]); S["rs_3m"] = xrank(S["r_63d"]); S["rs_6m"] = xrank(S["r_126d"]); S["accel"] = (S["rs_1m"] - S["rs_6m"]) * 100
@@ -170,6 +189,7 @@ for n in HORIZONS:
     ds[f"y{n}"] = (ds[f"r_o1_c{n}"] - ds.groupby("fdate")[f"r_o1_c{n}"].transform("mean")).astype("float32")
     ds[f"y{n}_c0"] = (ds[f"r_c0_c{n}"] - ds.groupby("fdate")[f"r_c0_c{n}"].transform("mean")).astype("float32")
 ds.to_parquet(OUT, index=False)
+if TAIL: log(f"tail done: {ds.shape} -> {OUT}"); sys.exit(0)          # the meta + feature dictionary describe the full build only
 m = ds[ds.matured_21 == 1]; per_date = ds[ds.dv20_usd >= 5e6].groupby("fdate").size()
 meta = {"market": LABEL, "ccy": ccy, "minor_unit": unit, "built": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ds)), "matured21_rows": int(len(m)), "symbols": int(ds.symbol.nunique()), "cohorts": int(ds.fdate.nunique()),
         "first_fdate": str(ds.fdate.min().date()), "last_fdate": str(ds.fdate.max().date()), "features": [k for k in S if k != "dv20_med"] + list(regf.columns), "n_features": len(S) - 1 + len(regf.columns),

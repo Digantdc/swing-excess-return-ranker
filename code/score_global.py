@@ -26,7 +26,18 @@ ch = json.load(open(os.path.join(OUTD, "champion.json"))); champ = ch["champion"
 VAL = json.load(open(os.path.join(OUTD, "validation_status.json"))) if os.path.exists(os.path.join(OUTD, "validation_status.json")) else {"markets": {}, "blocs": {}}
 def val_of(mk, bloc=False): return (VAL["blocs"] if bloc else VAL["markets"]).get(mk, {"rating": "not rated", "use": "none"})
 if not champ: raise SystemExit("no global champion — nothing to score")
-d = G.load(); C = G.configs(); needed = sorted(set([champ] + list(override.values())))
+C = G.configs(); needed = sorted(set([champ] + list(override.values())))
+# A daily run scores only each market's latest complete session, so it reads just the last RECENT_DAYS of rows (the daily job points DS at
+# data/dataset_global_tail.parquet). A refit (weekly, or when a model file is missing) trains on every row of the full dataset.
+RECENT_DAYS = 35
+if REFIT or not all(os.path.exists(os.path.join(MOD, f"global_{n}_s{s}.ubj")) for n in needed for s in SEEDS):
+    FULL_DS = os.path.join(ROOT, "data", "dataset_global.parquet")
+    if os.path.abspath(G.DS) != FULL_DS: log(f"refit: training on {FULL_DS}, not {G.DS}"); G.DS = FULL_DS
+    d = G.load()
+else:
+    d = G.load(since=pd.read_parquet(G.DS, columns=["fdate"]).fdate.max() - pd.Timedelta(days=RECENT_DAYS))
+    gone = sorted(set(G.META["markets"]) - {"US"} - set(d.market.unique()))
+    if gone: log(f"no rows in the last {RECENT_DAYS} days for {gone}: reading every row of {G.DS}"); d = G.load()
 def fit_or_load(cfg_name):
     cfg = C[cfg_name]; feats = cfg.get("feats", G.FEATS); trm = cfg.get("train_markets"); boosters = []; meta_p = os.path.join(MOD, f"global_{cfg_name}_meta.json")
     from xgboost import XGBRegressor
