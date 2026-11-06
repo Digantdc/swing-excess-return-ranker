@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""M-022 v2 — production scorer for the non-US blocs (SPEC §4.2/§4.3).   python3 code/score_global.py [--refit] [--quick]
+"""M-022 v2 — production scorer for the non-US blocs (SPEC §4.2/§4.3).   python3 code/score_global.py [--refit] [--quick] [--fit-only]
 Reads results/global/champion.json (champion config, per-market overrides, per-market status). Boosters are refit weekly (--refit, or when
-missing) on every matured weekly row allowed by the config's training filter (3 seeds, saved as models/global_<cfg>_s<seed>.ubj); daily runs
+missing; --fit-only = refit and stop, the weekly job run_global_refit.sh) on every matured weekly row allowed by the config's training filter (3 seeds, saved as models/global_<cfg>_s<seed>.ubj); daily runs
 load them and score each market's LAST COMPLETE session (a session counts as complete once the market's local clock is 30 min past its close).
 Lists per bloc: each covered market = top-10 by score/ATR14, one per sector, production floor USD 5M/day and close >= USD 1 (US is scored by
 score_m022.py, not here); the 11 continental-European markets form ONE "Europe" list (<= 3 per country). SIGNAL-ONLY / NOT FIT markets are
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import wf_global as G
 ROOT = G.ROOT; TV = os.path.dirname(ROOT); OUTD = os.path.join(ROOT, "results", "global"); MOD = os.path.join(ROOT, "models"); os.makedirs(MOD, exist_ok=True)
-REFIT = "--refit" in sys.argv; QUICK = "--quick" in sys.argv; SEEDS = [7] if QUICK else [7, 11, 23]; t0 = time.time()
+REFIT = "--refit" in sys.argv; QUICK = "--quick" in sys.argv; FIT_ONLY = "--fit-only" in sys.argv; SEEDS = [7] if QUICK else [7, 11, 23]; t0 = time.time()
 def log(m): print(f"[{time.time()-t0:5.0f}s] {m}", flush=True)
 CLOSE = {"China": ("Asia/Shanghai", 15, 0), "Japan": ("Asia/Tokyo", 15, 30), "India": ("Asia/Kolkata", 15, 30), "Hong Kong": ("Asia/Hong_Kong", 16, 0), "Taiwan": ("Asia/Taipei", 13, 30), "Korea": ("Asia/Seoul", 15, 30), "Canada": ("America/Toronto", 16, 0),
          "Australia": ("Australia/Sydney", 16, 0), "UK": ("Europe/London", 16, 30), "Singapore": ("Asia/Singapore", 17, 0), "Germany": ("Europe/Berlin", 17, 30), "France": ("Europe/Paris", 17, 30), "Switzerland": ("Europe/Zurich", 17, 30), "Netherlands": ("Europe/Amsterdam", 17, 30),
@@ -53,7 +53,8 @@ def fit_or_load(cfg_name):
         m.fit(d[feats].iloc[itr], np.clip(d.y21.values[itr], -0.5, 0.5), sample_weight=w); m.save_model(os.path.join(MOD, f"global_{cfg_name}_s{s}.ubj")); boosters.append(m)
     meta = {"config": cfg_name, "train_through": str(cutoff.date()), "n_train": int(len(itr)), "seeds": SEEDS, "fitted": time.strftime("%Y-%m-%d %H:%M"), "quick": QUICK}; json.dump(meta, open(meta_p, "w"), indent=1); return boosters, feats, meta
 models = {n: fit_or_load(n) for n in needed}
-uni = pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv")); names = dict(zip(uni.symbol, uni.name))
+if FIT_ONLY: log("fit-only: models saved; the next daily run scores with them"); raise SystemExit(0)
+uni =pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv")); names = dict(zip(uni.symbol, uni.name))
 from scipy.stats import spearmanr
 rows = []; blocs = {}; asof = {}
 for mk in [m for m in d.market.unique() if m != "US"]:

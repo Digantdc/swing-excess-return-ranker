@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template. Install:  sed -e "s|@ROOT@|$PWD|g" -e "s|@HOME@|$HOME|g" launchd/com.digant.m022.global.refit.plist > ~/Library/LaunchAgents/com.digant.m022.global.refit.plist
+     then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.digant.m022.global.refit.plist   (run from the project root)
+     Weekly full rebuild + refit, Sunday 02:30 SGT (the Mac is idle; the full build peaks ~13 GB). Times are SGT (see sp500-dashboard ops/launchd_tz_sync.py). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.digant.m022.global.refit</string>
+  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>@ROOT@/code/run_global_refit.sh</string></array>
+  <key>WorkingDirectory</key><string>@ROOT@</string>
+  <key>StandardOutPath</key><string>@ROOT@/state/global_refit.log</string>
+  <key>StandardErrorPath</key><string>@ROOT@/state/global_refit.log</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>2</integer><key>Minute</key><integer>30</integer></dict>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>HOME</key><string>@HOME@</string></dict>
+</dict>
+</plist>

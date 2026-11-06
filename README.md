@@ -61,7 +61,7 @@ results/      walk-forward results, backtests, calibration, dataset metadata, da
 validation/   independent validation evidence + validation/v3_code (re-implementation); wf_preds/ and global_preds/ not in git
 docs/         development and validation documents, change memo, benchmark protocol, dated notes
 models/       fitted boosters (not in git; refit by the scorers)
-launchd/      plist templates for the two daily jobs
+launchd/      plist templates for the scheduled jobs
 probe/        the feasibility probe (SPEC §2)
 MODEL_CARD.json   platform card (schema v3) read by model-risk-platform
 SPEC.md, PROJECT_STATE.md   the pre-registered protocol and the running log
@@ -74,7 +74,8 @@ monitor:
 | job (launchd label) | time (SGT) | script | does |
 |---|---|---|---|
 | `com.digant.m022.daily` | 09:40, 11:40 | `code/run_daily_m022.sh` | rebuild the US datasets, score the last session, `monitor_m022.py`, refresh the platform feed |
-| `com.digant.m022.global` | 10:05, 12:05 | `code/run_global_daily.sh` | rebuild the 21 market datasets + the global set, refit on Mondays, score each market's last complete session, `monitor_global.py` |
+| `com.digant.m022.global` | 10:05, 12:05 | `code/run_global_daily.sh` | build the last 30 sessions of the 21 market datasets (~4 GB peak), score each market's last complete session, `monitor_global.py` |
+| `com.digant.m022.global.refit` | Sun 02:30 | `code/run_global_refit.sh` | full ten-year rebuild of the 21 market datasets + the global set (~13 GB peak, hence at night), refit the boosters; scores nothing |
 
 ## Replicate in 9 steps
 
@@ -99,7 +100,7 @@ Needs Python 3.13 and three sibling checkouts that hold the inputs (or env vars 
    `python3 code/build_global.py` → `python3 code/wf_global.py <configs>` (list in `code/run_global_wf.sh`) →
    `python3 code/pick_champion_global.py --write` → `python3 code/score_global.py --refit` → `python3 code/monitor_global.py`.
    Publication per market follows `results/global/validation_status.json` (the independent rating).
-8. Schedule: install the two templates in `launchd/` (the `sed` + `launchctl bootstrap` lines are at the top of each file).
+8. Schedule: install the templates in `launchd/` (the `sed` + `launchctl bootstrap` lines are at the top of each file).
 9. Refresh the data manifest: `python3 code/make_data_manifest.py`.
 
 ## Data sources and licensing
