@@ -1,47 +1,47 @@
 {
- "as_of": "2026-10-29",
- "scored": 2856,
- "eligible": 2206,
+ "as_of": "2026-11-06",
+ "scored": 2852,
+ "eligible": 2205,
  "picks": [
-  "SLAB",
-  "CBZ",
-  "ITGR",
   "IRDM",
-  "LIN",
-  "CBL",
-  "AMZN",
-  "AAMI",
-  "TXNM",
-  "CHEF"
+  "OGN",
+  "RSKD",
+  "SSL",
+  "PAYS",
+  "GEO",
+  "LIND",
+  "GO",
+  "PEB",
+  "XIFR"
  ],
  "bench_mom121_picks": [
-  "SNDK",
   "OGN",
-  "GSAT",
+  "SLAB",
+  "IRDM",
+  "CZR",
   "SAFT",
-  "ZIM",
-  "VSTS",
+  "UTZ",
   "SSL",
-  "FET",
-  "CBL",
-  "TBBB"
+  "DAC",
+  "CMBT",
+  "PEB"
  ],
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1966548,
- "train_through": "2026-09-29",
+ "train_rows": 1969419,
+ "train_through": "2026-10-06",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.9609350360378842,
+ "seed_rank_rho": 0.9505223597924081,
  "regime": {
-  "ew_r_63d": -0.006881058216094971,
-  "breadth_200": 0.49316808581352234,
-  "vix": 17.200000762939453
+  "ew_r_63d": -0.07239741086959839,
+  "breadth_200": 0.443170964717865,
+  "vix": 25.639999389648438
  },
- "ts": "2026-10-30 11:20",
+ "ts": "2026-11-07 08:13",
  "quick": false
 }

@@ -2,13 +2,13 @@
  "market": "UK",
  "ccy": "GBP",
  "minor_unit": 100.0,
- "built": "2026-10-30 09:37",
- "rows": 140415,
- "matured21_rows": 135630,
+ "built": "2026-11-08 02:32",
+ "rows": 141738,
+ "matured21_rows": 136985,
  "symbols": 309,
- "cohorts": 743,
+ "cohorts": 749,
  "first_fdate": "2016-10-24",
- "last_fdate": "2026-10-29",
+ "last_fdate": "2026-11-06",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 8138,
   "2024": 8784,
   "2025": 24129,
-  "2026": 46868
+  "2026": 48191
  },
  "eligible_names_per_date_usd5m": {
   "median": 128.0,
   "p10": 109.0,
-  "last": 148
+  "last": 147
  },
  "r21_mean_by_year": {
   "2016": 0.035674966871738434,
@@ -153,10 +153,10 @@
   "2020": 0.003585478523746133,
   "2021": 0.005964893382042646,
   "2022": -0.010070697404444218,
-  "2023": -0.0030808746814727783,
+  "2023": -0.003080874215811491,
   "2024": 0.0015824699075892568,
   "2025": 0.014796004630625248,
-  "2026": 0.005530745256692171
+  "2026": 0.006552625447511673
  },
  "index": "FTSE:UKX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "9d95a84",
- "builder_md5": "1f14c5f869",
+ "code_hash": "8056cb4",
+ "builder_md5": "d254a12dee",
  "secs": 6
 }

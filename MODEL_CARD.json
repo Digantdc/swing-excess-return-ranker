@@ -2247,7 +2247,7 @@
  "monitoring": {
   "psi_max": 0.0004,
   "status": "ok",
-  "as_of": "2026-10-15",
+  "as_of": "2026-10-29",
   "source": "web/data/model_monitor.json"
  },
  "explain": {
@@ -2255,68 +2255,68 @@
   "as_of": "2026-09-17",
   "scope": "global G_pooled boosters (non-US SHADOW lists, 22 markets)",
   "fit": "models/global_G_pooled_s*.ubj (trained through 2026-08-14)",
-  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-10-15)",
+  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-10-29)",
   "note": "US list not explained: the champion xgb_A is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
   "features": [
    {
     "name": "f_log_price",
-    "importance": 0.002252,
-    "share_pct": 11.6,
+    "importance": 0.002535,
+    "share_pct": 12.3,
     "direction": "\u2212"
    },
    {
     "name": "f_beta_63",
-    "importance": 0.001148,
-    "share_pct": 5.9,
+    "importance": 0.001537,
+    "share_pct": 7.4,
     "direction": "+"
    },
    {
     "name": "f_idio_vol_63",
-    "importance": 0.000982,
-    "share_pct": 5.1,
+    "importance": 0.000964,
+    "share_pct": 4.7,
     "direction": "\u2212"
    },
    {
     "name": "f_amihud_21",
-    "importance": 0.000783,
-    "share_pct": 4.0,
+    "importance": 0.000748,
+    "share_pct": 3.6,
     "direction": "+"
    },
    {
-    "name": "f_days_since_52wh",
-    "importance": 0.00072,
-    "share_pct": 3.7,
-    "direction": "\u2212"
-   },
-   {
     "name": "f_hist_days",
-    "importance": 0.000693,
+    "importance": 0.000742,
     "share_pct": 3.6,
     "direction": "\u2212"
    },
    {
+    "name": "f_days_since_52wh",
+    "importance": 0.000717,
+    "share_pct": 3.5,
+    "direction": "\u2212"
+   },
+   {
     "name": "f_sec_breadth_50",
-    "importance": 0.000615,
-    "share_pct": 3.2,
+    "importance": 0.000599,
+    "share_pct": 2.9,
     "direction": "~"
+   },
+   {
+    "name": "f_px_sma50",
+    "importance": 0.000577,
+    "share_pct": 2.8,
+    "direction": "\u2212"
    },
    {
     "name": "f_px_52wl",
     "importance": 0.000552,
-    "share_pct": 2.9,
-    "direction": "+"
-   },
-   {
-    "name": "f_sma200_slope",
-    "importance": 0.000527,
     "share_pct": 2.7,
     "direction": "+"
    },
    {
-    "name": "f_r_12_1",
-    "importance": 0.000499,
+    "name": "f_breadth_200",
+    "importance": 0.000531,
     "share_pct": 2.6,
-    "direction": "+"
+    "direction": "~"
    }
   ]
  }
