@@ -2,13 +2,13 @@
  "market": "UK",
  "ccy": "GBP",
  "minor_unit": 100.0,
- "built": "2026-11-08 02:32",
- "rows": 141738,
- "matured21_rows": 136985,
- "symbols": 309,
- "cohorts": 749,
+ "built": "2026-11-22 02:32",
+ "rows": 143926,
+ "matured21_rows": 139221,
+ "symbols": 312,
+ "cohorts": 759,
  "first_fdate": "2016-10-24",
- "last_fdate": "2026-11-06",
+ "last_fdate": "2026-11-20",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 8138,
   "2024": 8784,
   "2025": 24129,
-  "2026": 48191
+  "2026": 50379
  },
  "eligible_names_per_date_usd5m": {
-  "median": 128.0,
+  "median": 129.0,
   "p10": 109.0,
-  "last": 147
+  "last": 146
  },
  "r21_mean_by_year": {
   "2016": 0.035674966871738434,
@@ -156,7 +156,7 @@
   "2023": -0.003080874215811491,
   "2024": 0.0015824699075892568,
   "2025": 0.014796004630625248,
-  "2026": 0.006552625447511673
+  "2026": 0.0067966775968670845
  },
  "index": "FTSE:UKX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "8056cb4",
+ "code_hash": "a451226",
  "builder_md5": "d254a12dee",
  "secs": 6
 }

@@ -1,47 +1,47 @@
 {
- "as_of": "2026-11-06",
- "scored": 2852,
- "eligible": 2205,
+ "as_of": "2026-11-20",
+ "scored": 2851,
+ "eligible": 2209,
  "picks": [
-  "IRDM",
-  "OGN",
-  "RSKD",
-  "SSL",
+  "BFLY",
+  "BB",
   "PAYS",
-  "GEO",
-  "LIND",
-  "GO",
-  "PEB",
-  "XIFR"
+  "RDW",
+  "ENLT",
+  "DFH",
+  "ATEX",
+  "ALM",
+  "PBF",
+  "COMP"
  ],
  "bench_mom121_picks": [
-  "OGN",
+  "HZO",
+  "LNTH",
   "SLAB",
   "IRDM",
-  "CZR",
-  "SAFT",
-  "UTZ",
-  "SSL",
-  "DAC",
-  "CMBT",
-  "PEB"
+  "ARX",
+  "PEB",
+  "MATX",
+  "EQNR",
+  "TBBB",
+  "SSL"
  ],
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1969419,
- "train_through": "2026-10-06",
+ "train_rows": 1975457,
+ "train_through": "2026-10-20",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.9505223597924081,
+ "seed_rank_rho": 0.9204978602669492,
  "regime": {
-  "ew_r_63d": -0.07239741086959839,
-  "breadth_200": 0.443170964717865,
-  "vix": 25.639999389648438
+  "ew_r_63d": -0.14849478006362915,
+  "breadth_200": 0.33698806166648865,
+  "vix": 35.88999938964844
  },
- "ts": "2026-11-07 08:13",
+ "ts": "2026-11-21 09:32",
  "quick": false
 }

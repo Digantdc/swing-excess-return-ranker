@@ -2,13 +2,13 @@
  "market": "Norway",
  "ccy": "NOK",
  "minor_unit": 1.0,
- "built": "2026-11-08 02:33",
- "rows": 25883,
- "matured21_rows": 24968,
+ "built": "2026-11-22 02:33",
+ "rows": 26324,
+ "matured21_rows": 25390,
  "symbols": 78,
- "cohorts": 746,
+ "cohorts": 756,
  "first_fdate": "2016-09-30",
- "last_fdate": "2026-11-06",
+ "last_fdate": "2026-11-20",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 1469,
   "2024": 1480,
   "2025": 4247,
-  "2026": 9585
+  "2026": 10026
  },
  "eligible_names_per_date_usd5m": {
   "median": 20.0,
   "p10": 16.0,
-  "last": 31
+  "last": 29
  },
  "r21_mean_by_year": {
   "2016": 0.03284117206931114,
@@ -156,7 +156,7 @@
   "2023": -0.004870299715548754,
   "2024": 0.00816388800740242,
   "2025": 0.012042149901390076,
-  "2026": 0.011718027293682098
+  "2026": 0.01047908328473568
  },
  "index": "OSL:OBX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-12",
- "code_hash": "8056cb4",
+ "code_hash": "a451226",
  "builder_md5": "d254a12dee",
  "secs": 2
 }
