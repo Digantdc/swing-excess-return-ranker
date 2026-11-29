@@ -2,13 +2,13 @@
  "market": "Finland",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-11-22 02:33",
- "rows": 15516,
- "matured21_rows": 15058,
+ "built": "2026-11-29 02:33",
+ "rows": 15621,
+ "matured21_rows": 15171,
  "symbols": 37,
- "cohorts": 754,
+ "cohorts": 759,
  "first_fdate": "2016-10-21",
- "last_fdate": "2026-11-20",
+ "last_fdate": "2026-11-27",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,7 +138,7 @@
   "2023": 943,
   "2024": 989,
   "2025": 2482,
-  "2026": 5112
+  "2026": 5217
  },
  "eligible_names_per_date_usd5m": {
   "median": 16.0,
@@ -156,7 +156,7 @@
   "2023": -0.005814095493406057,
   "2024": -0.0017421826487407088,
   "2025": 0.02719113975763321,
-  "2026": -0.001357345376163721
+  "2026": -0.002604380017146468
  },
  "index": "OMXHEX:OMXH25",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "a451226",
+ "code_hash": "48fa2d8",
  "builder_md5": "d254a12dee",
  "secs": 1
 }

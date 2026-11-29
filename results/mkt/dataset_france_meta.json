@@ -2,13 +2,13 @@
  "market": "France",
  "ccy": "EUR",
  "minor_unit": 1.0,
- "built": "2026-11-22 02:32",
- "rows": 76559,
- "matured21_rows": 74414,
+ "built": "2026-11-29 02:32",
+ "rows": 77062,
+ "matured21_rows": 74935,
  "symbols": 141,
- "cohorts": 760,
+ "cohorts": 765,
  "first_fdate": "2016-12-16",
- "last_fdate": "2026-11-20",
+ "last_fdate": "2026-11-27",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 4846,
   "2024": 4770,
   "2025": 11919,
-  "2026": 24344
+  "2026": 24847
  },
  "eligible_names_per_date_usd5m": {
   "median": 80.0,
   "p10": 74.0,
-  "last": 74
+  "last": 73
  },
  "r21_mean_by_year": {
   "2016": 0.007478524465113878,
@@ -156,7 +156,7 @@
   "2023": -0.0004268168704584241,
   "2024": -0.0034422073513269424,
   "2025": 0.010158900171518326,
-  "2026": 0.0033642936032265425
+  "2026": 0.003279411233961582
  },
  "index": "EURONEXT:PX1",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "a451226",
+ "code_hash": "48fa2d8",
  "builder_md5": "d254a12dee",
  "secs": 4
 }

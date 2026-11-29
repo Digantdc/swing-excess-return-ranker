@@ -1,12 +1,12 @@
 {
  "config": "G_pooled",
- "train_through": "2026-10-16",
- "n_train": 4735541,
+ "train_through": "2026-10-23",
+ "n_train": 4746177,
  "seeds": [
   7,
   11,
   23
  ],
- "fitted": "2026-11-22 02:44",
+ "fitted": "2026-11-29 02:44",
  "quick": false
 }
