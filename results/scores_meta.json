@@ -1,47 +1,47 @@
 {
- "as_of": "2026-11-27",
- "scored": 2858,
- "eligible": 2209,
+ "as_of": "2026-12-03",
+ "scored": 2851,
+ "eligible": 2202,
  "picks": [
   "BWIN",
   "CCC",
-  "OGN",
-  "HZO",
-  "GEO",
-  "KRG",
-  "TBBB",
-  "LIN",
-  "CNK",
-  "LNT"
+  "ADT",
+  "JHX",
+  "LINE",
+  "MRVI",
+  "CPB",
+  "KMT",
+  "QNST",
+  "NAT"
  ],
  "bench_mom121_picks": [
-  "HZO",
   "MRNA",
   "SLAB",
   "IRDM",
-  "ARX",
   "SSL",
-  "FET",
+  "LIND",
+  "SAFT",
+  "EQNR",
   "PEB",
-  "MATX",
-  "TBBB"
+  "TBBB",
+  "MATX"
  ],
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1978316,
- "train_through": "2026-10-27",
+ "train_rows": 1981157,
+ "train_through": "2026-11-03",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.8926434816570484,
+ "seed_rank_rho": 0.9286177633724719,
  "regime": {
-  "ew_r_63d": -0.08515894412994385,
-  "breadth_200": 0.43631085753440857,
-  "vix": 23.809999465942383
+  "ew_r_63d": -0.0721207857131958,
+  "breadth_200": 0.42580646276474,
+  "vix": 18.459999084472656
  },
- "ts": "2026-11-28 10:12",
+ "ts": "2026-12-04 07:25",
  "quick": false
 }

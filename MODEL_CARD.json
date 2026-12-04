@@ -2245,78 +2245,78 @@
  },
  "outputs_note": "The table above is the US production list (results/scores_today.csv). The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). On 2026-09-17 only India and Korea published a list; both are SHADOW, unhaircut for survivorship, and never a book.",
  "monitoring": {
-  "psi_max": 0.0004,
+  "psi_max": 0.0027,
   "status": "ok",
-  "as_of": "2026-11-25",
+  "as_of": "2026-11-27",
   "source": "web/data/model_monitor.json"
  },
  "explain": {
   "method": "mean |TreeSHAP| (xgboost pred_contribs) of the 3-seed mean of the saved boosters; direction = sign of the Spearman correlation between the input rank and its SHAP value",
-  "as_of": "2026-11-22",
+  "as_of": "2026-11-29",
   "scope": "global G_pooled boosters (non-US SHADOW lists, 22 markets)",
-  "fit": "models/global_G_pooled_s*.ubj (trained through 2026-10-16)",
-  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-11-20)",
+  "fit": "models/global_G_pooled_s*.ubj (trained through 2026-10-23)",
+  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-11-27)",
   "note": "US list not explained: the champion xgb_A is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
   "features": [
    {
     "name": "f_log_price",
-    "importance": 0.002556,
-    "share_pct": 10.4,
+    "importance": 0.002629,
+    "share_pct": 9.1,
     "direction": "\u2212"
    },
    {
-    "name": "f_idio_vol_63",
-    "importance": 0.001441,
-    "share_pct": 5.9,
-    "direction": "\u2212"
+    "name": "f_ew_r_63d",
+    "importance": 0.002374,
+    "share_pct": 8.2,
+    "direction": "~"
    },
    {
     "name": "f_beta_63",
-    "importance": 0.001358,
+    "importance": 0.001598,
     "share_pct": 5.5,
     "direction": "+"
    },
    {
-    "name": "f_ew_r_63d",
-    "importance": 0.001304,
-    "share_pct": 5.3,
-    "direction": "~"
-   },
-   {
     "name": "f_px_sma50",
-    "importance": 0.001196,
-    "share_pct": 4.9,
+    "importance": 0.001475,
+    "share_pct": 5.1,
     "direction": "\u2212"
    },
    {
-    "name": "f_amihud_21",
-    "importance": 0.000763,
-    "share_pct": 3.1,
-    "direction": "+"
-   },
-   {
-    "name": "f_hist_days",
-    "importance": 0.000732,
-    "share_pct": 3.0,
+    "name": "f_idio_vol_63",
+    "importance": 0.001437,
+    "share_pct": 5.0,
     "direction": "\u2212"
    },
    {
     "name": "f_n_names",
-    "importance": 0.000726,
-    "share_pct": 3.0,
+    "importance": 0.000989,
+    "share_pct": 3.4,
     "direction": "\u2212"
+   },
+   {
+    "name": "f_hist_days",
+    "importance": 0.000913,
+    "share_pct": 3.2,
+    "direction": "\u2212"
+   },
+   {
+    "name": "f_amihud_21",
+    "importance": 0.000787,
+    "share_pct": 2.7,
+    "direction": "+"
    },
    {
     "name": "f_breadth_200",
-    "importance": 0.000692,
-    "share_pct": 2.8,
+    "importance": 0.000773,
+    "share_pct": 2.7,
     "direction": "~"
    },
    {
-    "name": "f_sec_breadth_50",
-    "importance": 0.000691,
-    "share_pct": 2.8,
-    "direction": "\u2212"
+    "name": "f_ew_dd_252",
+    "importance": 0.00076,
+    "share_pct": 2.6,
+    "direction": "~"
    }
   ]
  }
