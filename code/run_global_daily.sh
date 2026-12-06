@@ -11,6 +11,21 @@ finish() { "$PY" code/monitor_global.py || echo "$(ts) monitor global FAILED"; "
 trap finish EXIT
 echo "$(ts) start global"
 [ -f results/global/champion.json ] || { echo "$(ts) no champion.json — global scoring not enabled"; exit 0; }
+
+# Hard gate: do not touch the shared panel until the close job has finished this
+# session (close_session_<date>.done). serial_job's 120-min run-anyway used to let
+# this script start mid-write. SKIP_CLOSE_GATE=1 bypasses (emergency only).
+if [ "${SKIP_CLOSE_GATE:-0}" != "1" ]; then
+  "$PY" "$DIR/code/wait_for_close.py" --cockpit-dir "$DASH" || {
+    _gate_rc=$?
+    if [ "$_gate_rc" -eq 2 ]; then
+      echo "$(ts) SKIP: close job has not finished this session before the deadline — not scoring a partial panel"
+      exit 0
+    fi
+    echo "$(ts) close gate failed rc=$_gate_rc"
+    RC=1; exit 1
+  }
+fi
 HAVE=$("$PY" -c "import pandas as pd; d=pd.read_parquet('$DASH/data/ohlcv.parquet', columns=['date']); print(str(d.date.max().date()))")
 DONE=$("$PY" -c "import json,os; m=json.load(open('results/global/scores_meta.json')) if os.path.exists('results/global/scores_meta.json') else {}; print(m.get('panel_date',''))")
 if [ "$DONE" = "$HAVE" ] && [ "${FORCE_RUN:-0}" != "1" ]; then echo "$(ts) already scored panel $HAVE"; exit 0; fi

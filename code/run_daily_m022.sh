@@ -8,6 +8,21 @@ export PYTHONWARNINGS=ignore; ts() { date '+%F %H:%M:%S'; }; RC=0
 finish() { "$PY" code/monitor_m022.py || echo "$(ts) monitor FAILED"; "$PY" "$DASH/pipeline/engine_models.py" >/dev/null 2>&1 || echo "$(ts) WARN engine"; echo "$(ts) end rc=$RC"; }
 trap finish EXIT
 echo "$(ts) start"
+
+# Hard gate: do not touch the shared panel until the close job has finished this
+# session (close_session_<date>.done). serial_job's 120-min run-anyway used to let
+# this script start mid-write. SKIP_CLOSE_GATE=1 bypasses (emergency only).
+if [ "${SKIP_CLOSE_GATE:-0}" != "1" ]; then
+  "$PY" "$DIR/code/wait_for_close.py" --cockpit-dir "$DASH" || {
+    _gate_rc=$?
+    if [ "$_gate_rc" -eq 2 ]; then
+      echo "$(ts) SKIP: close job has not finished this session before the deadline — not scoring a partial panel"
+      exit 0
+    fi
+    echo "$(ts) close gate failed rc=$_gate_rc"
+    RC=1; exit 1
+  }
+fi
 # data/panel.parquet links to the M-021 panel. M-021's daily job used to extend it each night; that job was retired
 # 2026-10-26 (D-007) and the panel froze at 2026-10-23, so M-022 now runs the same idempotent refresh step itself.
 "$PY" "$DIR/../swing-odds-model/code/refresh_panel.py" || echo "$(ts) WARN refresh_panel failed — scoring the panel as it stands"
