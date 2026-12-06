@@ -2,13 +2,13 @@
  "market": "Taiwan",
  "ccy": "TWD",
  "minor_unit": 1.0,
- "built": "2026-11-29 02:32",
- "rows": 241109,
- "matured21_rows": 232005,
+ "built": "2026-12-06 02:32",
+ "rows": 243254,
+ "matured21_rows": 234203,
  "symbols": 712,
- "cohorts": 747,
+ "cohorts": 752,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-11-27",
+ "last_fdate": "2026-12-04",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 14573,
   "2024": 17662,
   "2025": 43124,
-  "2026": 100369
+  "2026": 102514
  },
  "eligible_names_per_date_usd5m": {
-  "median": 238.0,
-  "p10": 94.0,
-  "last": 307
+  "median": 239.0,
+  "p10": 94.10000000000001,
+  "last": 301
  },
  "r21_mean_by_year": {
   "2016": -0.002530846279114485,
@@ -156,7 +156,7 @@
   "2023": 0.022916849702596664,
   "2024": 0.009007355198264122,
   "2025": 0.02275810018181801,
-  "2026": 0.023983631283044815
+  "2026": 0.021548455581068993
  },
  "index": "TWSE:TAIEX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-13",
- "code_hash": "48fa2d8",
+ "code_hash": "fd67341",
  "builder_md5": "d254a12dee",
  "secs": 9
 }

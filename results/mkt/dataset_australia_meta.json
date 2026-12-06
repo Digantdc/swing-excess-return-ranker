@@ -2,13 +2,13 @@
  "market": "Australia",
  "ccy": "AUD",
  "minor_unit": 1.0,
- "built": "2026-11-29 02:32",
- "rows": 122747,
- "matured21_rows": 118617,
+ "built": "2026-12-06 02:32",
+ "rows": 123715,
+ "matured21_rows": 119597,
  "symbols": 276,
- "cohorts": 782,
+ "cohorts": 787,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-11-27",
+ "last_fdate": "2026-12-04",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 7105,
   "2024": 7718,
   "2025": 21636,
-  "2026": 46097
+  "2026": 47065
  },
  "eligible_names_per_date_usd5m": {
   "median": 111.0,
   "p10": 80.0,
-  "last": 124
+  "last": 128
  },
  "r21_mean_by_year": {
   "2016": 0.031012477353215218,
@@ -156,7 +156,7 @@
   "2023": 0.0019922268111258745,
   "2024": 0.0059289345517754555,
   "2025": 0.011643309146165848,
-  "2026": -0.010096348822116852
+  "2026": -0.009305695071816444
  },
  "index": "ASX:XJO",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "48fa2d8",
+ "code_hash": "fd67341",
  "builder_md5": "d254a12dee",
  "secs": 5
 }

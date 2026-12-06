@@ -2,13 +2,13 @@
  "market": "Japan",
  "ccy": "JPY",
  "minor_unit": 1.0,
- "built": "2026-11-29 02:31",
- "rows": 629343,
- "matured21_rows": 607732,
+ "built": "2026-12-06 02:31",
+ "rows": 634394,
+ "matured21_rows": 612755,
  "symbols": 1372,
- "cohorts": 749,
+ "cohorts": 754,
  "first_fdate": "2016-07-01",
- "last_fdate": "2026-11-27",
+ "last_fdate": "2026-12-04",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 37024,
   "2024": 38884,
   "2025": 99019,
-  "2026": 217101
+  "2026": 222152
  },
  "eligible_names_per_date_usd5m": {
-  "median": 546.0,
-  "p10": 473.8,
-  "last": 675
+  "median": 546.5,
+  "p10": 474.0,
+  "last": 650
  },
  "r21_mean_by_year": {
   "2016": 0.02334306761622429,
@@ -156,7 +156,7 @@
   "2023": 0.01915404014289379,
   "2024": 0.004991370718926191,
   "2025": 0.02664273791015148,
-  "2026": 0.008778797462582588
+  "2026": 0.0079205222427845
  },
  "index": "TVC:NI225",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "48fa2d8",
+ "code_hash": "fd67341",
  "builder_md5": "d254a12dee",
  "secs": 20
 }
