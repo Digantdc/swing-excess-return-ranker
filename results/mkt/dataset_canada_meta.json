@@ -2,13 +2,13 @@
  "market": "Canada",
  "ccy": "CAD",
  "minor_unit": 1.0,
- "built": "2026-12-06 02:32",
- "rows": 163912,
- "matured21_rows": 158105,
- "symbols": 359,
- "cohorts": 769,
+ "built": "2026-12-13 02:32",
+ "rows": 165233,
+ "matured21_rows": 159437,
+ "symbols": 362,
+ "cohorts": 774,
  "first_fdate": "2016-09-07",
- "last_fdate": "2026-12-04",
+ "last_fdate": "2026-12-11",
  "features": [
   "r_1d",
   "r_2d",
@@ -130,7 +130,7 @@
  "rows_by_year": {
   "2016": 2119,
   "2017": 7664,
-  "2018": 8117,
+  "2018": 8146,
   "2019": 8159,
   "2020": 9003,
   "2021": 10187,
@@ -138,17 +138,17 @@
   "2023": 9364,
   "2024": 9733,
   "2025": 26913,
-  "2026": 62538
+  "2026": 63830
  },
  "eligible_names_per_date_usd5m": {
   "median": 147.0,
   "p10": 104.0,
-  "last": 194
+  "last": 192
  },
  "r21_mean_by_year": {
   "2016": 0.01794585958123207,
   "2017": 0.006020177621394396,
-  "2018": -0.006882902700453997,
+  "2018": -0.0073082828894257545,
   "2019": 0.01363051775842905,
   "2020": 0.02035721391439438,
   "2021": 0.014103210531175137,
@@ -156,7 +156,7 @@
   "2023": 0.0016383945476263762,
   "2024": 0.01514853909611702,
   "2025": 0.03722304478287697,
-  "2026": 0.0013390086824074388
+  "2026": 0.0007657220703549683
  },
  "index": "TSX:TSX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "fd67341",
+ "code_hash": "ff9dd30",
  "builder_md5": "d254a12dee",
  "secs": 8
 }

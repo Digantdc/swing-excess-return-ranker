@@ -2,13 +2,13 @@
  "market": "UK",
  "ccy": "GBP",
  "minor_unit": 100.0,
- "built": "2026-12-06 02:32",
- "rows": 146856,
- "matured21_rows": 142211,
+ "built": "2026-12-13 02:32",
+ "rows": 147895,
+ "matured21_rows": 143313,
  "symbols": 314,
- "cohorts": 769,
+ "cohorts": 774,
  "first_fdate": "2016-10-24",
- "last_fdate": "2026-12-04",
+ "last_fdate": "2026-12-11",
  "features": [
   "r_1d",
   "r_2d",
@@ -138,12 +138,12 @@
   "2023": 8143,
   "2024": 8792,
   "2025": 24216,
-  "2026": 52848
+  "2026": 53887
  },
  "eligible_names_per_date_usd5m": {
   "median": 129.0,
   "p10": 110.0,
-  "last": 142
+  "last": 141
  },
  "r21_mean_by_year": {
   "2016": 0.035674966871738434,
@@ -156,7 +156,7 @@
   "2023": -0.0031047447118908167,
   "2024": 0.0015592267736792564,
   "2025": 0.014749547466635704,
-  "2026": 0.005374040454626083
+  "2026": 0.004849097225815058
  },
  "index": "FTSE:UKX",
  "step_days": 5,
@@ -164,7 +164,7 @@
  "survivorship": "survivor-only (today's listings; no delistings) \u2014 relative-ranking claims only",
  "source_panel": "sp500-dashboard/data/ohlcv.parquet (TradingView websocket seed, splits-adjusted)",
  "fx_pit_from": "2019-06-17",
- "code_hash": "fd67341",
+ "code_hash": "ff9dd30",
  "builder_md5": "d254a12dee",
  "secs": 6
 }

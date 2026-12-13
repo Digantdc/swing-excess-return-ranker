@@ -1,47 +1,47 @@
 {
- "as_of": "2026-12-04",
- "scored": 2843,
- "eligible": 2191,
+ "as_of": "2026-12-11",
+ "scored": 2825,
+ "eligible": 2170,
  "picks": [
-  "BWIN",
-  "JHX",
-  "GME",
-  "BWLP",
-  "FA",
-  "MRVI",
-  "MDU",
-  "CARG",
-  "GEO",
-  "GO"
+  "ARX",
+  "IRDM",
+  "BILL",
+  "HAFN",
+  "SSL",
+  "AVAH",
+  "SG",
+  "PCG",
+  "EPC",
+  "GEO"
  ],
  "bench_mom121_picks": [
   "MRNA",
-  "SLAB",
-  "IRDM",
   "LIND",
-  "ARX",
-  "SSL",
-  "TBBB",
+  "IRDM",
+  "SLAB",
+  "BWIN",
   "PEB",
-  "EQNR",
-  "TTC"
+  "TBBB",
+  "ECO",
+  "SSL",
+  "GEO"
  ],
  "champion": "xgb_A",
  "kind": "xgb_reg",
  "n_feats": 94,
- "train_rows": 1981164,
- "train_through": "2026-11-03",
+ "train_rows": 1984013,
+ "train_through": "2026-11-10",
  "seed_ensemble": [
   7,
   11,
   23
  ],
- "seed_rank_rho": 0.9102895842628533,
+ "seed_rank_rho": 0.8676122927251928,
  "regime": {
-  "ew_r_63d": -0.07893610000610352,
-  "breadth_200": 0.4233623743057251,
-  "vix": 21.670000076293945
+  "ew_r_63d": -0.09282904863357544,
+  "breadth_200": 0.3424878716468811,
+  "vix": 23.25
  },
- "ts": "2026-12-06 08:00",
+ "ts": "2026-12-12 10:05",
  "quick": false
 }
