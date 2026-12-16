@@ -12,6 +12,9 @@ ROOT = W.ROOT; OUTD = os.path.join(ROOT, "validation", "retrain_2026q4"); os.mak
 RES = os.path.join(ROOT, "results", "retrain_2026q4.json")
 log = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 CH = json.load(open(os.path.join(ROOT, "results", "champion.json"))); FEATS = CH["feats"]
+EARN = ["earn_covered", "days_since_earn", "exp_days_to_earn", "earn_window", "earn_recent"]     # C6c: inputs derived from the 8-K symbol map
+TAG = ""
+if os.environ.get("DROP_EARN"): FEATS = [f for f in FEATS if f not in EARN]; TAG = "_noearn"      # docs/prereg/C6_2026-12-16.md
 EVC = ["fdate", "symbol", "sector", "daily", "y21", "r_o1_c21", "spy_ret_21", "atr_pct14", "beta_63", "log_dv20", "mae_21", "matured_21", "r_12_1"]
 
 def load(with_feats=True):
@@ -30,7 +33,7 @@ def folds(d):
     return out
 
 def fit(seed):
-    p_out = os.path.join(OUTD, f"xgb_A_s{seed}.parquet")
+    p_out = os.path.join(OUTD, f"xgb_A{TAG}_s{seed}.parquet")
     if os.path.exists(p_out): log(f"seed {seed} done already"); return
     d = load(); log(f"loaded {d.shape}"); X = W.rank_transform(d, FEATS); log("ranked")
     mat = (d.matured_21 == 1) & d.y21.notna(); train_from = pd.Timestamp(CH.get("train_from", "1900-01-01")); preds = np.full(len(d), np.nan, "float32")
@@ -42,7 +45,7 @@ def fit(seed):
     k = ~np.isnan(preds)
     pd.DataFrame({"fdate": d.fdate[k].values, "symbol": d.symbol[k].values, "pred": preds[k]}).to_parquet(p_out, index=False)
     with open(os.path.join(ROOT, "results", "trial_ledger.jsonl"), "a") as f:
-        f.write(json.dumps({"config": f"xgb_A_retrain2026q4_s{seed}", "cfg": {"kind": "xgb_reg", "seed": seed, "prereg": "docs/prereg/RETRAIN_2026-12-16.md"}, "n_feats": len(FEATS), "label": "y21", "ts": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+        f.write(json.dumps({"config": f"xgb_A{TAG}_retrain2026q4_s{seed}", "cfg": {"kind": "xgb_reg", "seed": seed, "prereg": "docs/prereg/RETRAIN_2026-12-16.md"}, "n_feats": len(FEATS), "label": "y21", "ts": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
     log(f"seed {seed} saved {k.sum():,} preds")
 
 def boot_diff(per, nb=2000):
@@ -101,6 +104,20 @@ def evaluate():
                    "R3_forward_beats_mom121": bool(fw["paired_p_ens_minus_mom121_pct"]["ci"][0] > 0)}
     json.dump(res, open(RES, "w"), indent=1, default=float); log(json.dumps(res["bars"])); log(f"wrote {RES}")
 
+def evaluate_noearn():
+    d = load(with_feats=False); ev = d[d.y21.notna() & (d.log_dv20 >= W.FLOOR) & (d.daily == 0) & (d.fdate < W.ACCEPT_FROM)].copy()
+    for nm, f in (("a", "xgb_A_s7"), ("b", "xgb_A_noearn_s7")):
+        ev = ev.merge(pd.read_parquet(os.path.join(OUTD, f + ".parquet")).rename(columns={"pred": nm}), on=["fdate", "symbol"], how="left")
+    ev = ev[ev.a.notna() & ev.b.notna()].assign(y=lambda x: x.y21, raw=lambda x: x.r_o1_c21, spy=lambda x: x.spy_ret_21, mae=lambda x: x.mae_21)
+    ic = {c: ev.groupby("fdate")[[c, "y"]].apply(lambda g: spearmanr(g[c], g.y).correlation).dropna() for c in ("a", "b")}
+    dic = (ic["b"] - ic["a"]).dropna()
+    la = prod_list(ev, "a").groupby("fdate").y.mean(); lb = prod_list(ev, "b").groupby("fdate").y.mean(); both = la.index.intersection(lb.index); dx = lb[both] - la[both]
+    res = json.load(open(RES)) if os.path.exists(RES) else {}
+    res["c6c_noearn"] = {"prereg": "docs/prereg/C6_2026-12-16.md", "rows": int(len(ev)), "ic_with": float(ic["a"].mean()), "ic_without": float(ic["b"].mean()), "d_ic": float(dic.mean()), "d_ic_ci": W.boot(dic, 2000),
+                         "ra10_with_pct": float(la.mean() * 100), "ra10_without_pct": float(lb.mean() * 100), "d_ra10_pct": float(dx.mean() * 100), "d_ra10_ci_pct": [x * 100 for x in W.boot(dx, 2000)], "dates": int(len(both))}
+    json.dump(res, open(RES, "w"), indent=1, default=float); log(json.dumps(res["c6c_noearn"]))
+
 if __name__ == "__main__":
     if sys.argv[1] == "fit": fit(int(sys.argv[2]))
+    elif sys.argv[1] == "noearn": evaluate_noearn()
     else: evaluate()
