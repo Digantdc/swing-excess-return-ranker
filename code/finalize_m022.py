@@ -7,6 +7,14 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TV = os.path.dirname(ROOT); RES = os.path.join(ROOT, "results")
 sys.path.insert(0, os.path.join(ROOT, "code")); import wf_m022 as W
 cfg_name = sys.argv[1]; REG = "--register" in sys.argv; NOSCORE = "--no-score" in sys.argv
+_cur = os.path.join(ROOT, "MODEL_CARD.json")
+if os.path.exists(_cur) and json.load(open(_cur)).get("version") != "v1" and "--force-v1" not in sys.argv:   # the card now holds the v2 global blocks, which this v1 writer would drop
+    sys.exit("finalize_m022.py writes the v1 card; the live card is newer. Edit the card in place, or pass --force-v1.")
+def _cond_status(conds):
+    """Merge validation/condition_status.json (closure records: {id: {status, evidence, date}}) over the validator's synthesis, so a
+    regenerated card keeps conditions that were closed with evidence (REVAL-2 2026-12-16; the synthesis file itself is the validator's)."""
+    p = os.path.join(ROOT, "validation", "condition_status.json"); st = json.load(open(p)) if os.path.exists(p) else {}
+    return [dict(c, **{k: v for k, v in st.get(c.get("id"), {}).items() if k in ("status", "evidence", "closed")}) for c in conds]
 def _obs_list(o):
     if isinstance(o, list): return [x for x in o if isinstance(x, dict)]
     if isinstance(o, dict):
@@ -46,7 +54,7 @@ card = {
    "used_for": ["25% momentum sleeve — swing candidates (rank use)", "Model Hub · Outputs"],
    "perf": [["Rank IC (WF 2016–25)", f"{S['ic_mean']:+.4f} [{S['ic_ci'][0]:+.4f}, {S['ic_ci'][1]:+.4f}]"], ["Champion − 12-1 momentum, per entry", "−0.25pp [−1.77, +1.11]; −6.5pp/yr book"], ["Book vs SPY 2021–26", "+0.3%/yr vs +14.9%/yr (NOT FIT as a book)"]],
    "surface": {"tab": "Model Hub", "face": "Outputs"}},
- "status": f"research — {status_use}; independent validation pending" if not syn else f"validated — {syn.get('rating_signal', syn.get('rating_capability', 'see report'))}", "owner": "Digant", "created": "2026-09-09", "version": "v1",
+ "status": f"research — {status_use}; independent validation pending" if not syn else f"research — {syn.get('rating_signal', syn.get('rating_capability', 'see report'))} — pre-registered S1, S3, S4 not met (not a validated signal)", "owner": "Digant", "created": "2026-09-09", "version": "v1",
  "versions": [{"v": "v1", "date": "2026-09-09", "summary": f"champion {cfg_name}; S1 {'pass' if gates['S1_ic'] else 'fail'} / S2 {'pass' if gates['S2_excess'] else 'fail'} / S3 {'pass' if gates['S3_book'] else 'fail'} / S5 {'pass' if gates['S5_accept_same_sign'] else 'fail'}", "metrics": {"ic": S["ic_mean"], "ra_excess_pct": RA["excess_mean_pct"], "vs_spy_pct": RA["vs_spy_pct"]}}],
  "classification": {"class": "model", "subtype": "ml", "tests": {"estimates_unknown": True, "theory_assumptions": True, "decision_use": True, "fitted_to_data": True}, "rationale": "Fitted learner estimating 21-session excess returns; output changes which names enter the swing book; consumed as ranks.", "feeds": [], "review_as_model": False, "override": None},
  "frequency": {"scoring": "weekly", "scoring_note": "code/score_m022.py after the settled-close refresh; the list is for the next session (close entry preferred)", "data_refresh": "daily", "retrain": "quarterly", "revalidation": "12m", "monitoring": "weekly freshness/coverage/overlap + settled 21-session outcomes"},
@@ -76,7 +84,7 @@ card = {
                             {"label": "Acceptance 2025-09→2026-07", "value": pct(A.get("sel", {}).get("top10_ra_sector", {}).get("excess_mean_pct")), "vs": f"IC {A.get('screen', {}).get('ic_mean', float('nan')):+.4f}"},
                             {"label": "CSCV PBO", "value": f"{pbo.get('pbo', float('nan')):.2f}", "vs": f"{len(wf)} configurations"}],
                "caveats": ["Chosen after the fact; does not beat 12-1 momentum (C1/C3)", "Book lost to its own universe since 2021 (C4)"]}},
- "validation": ({"date": syn["date"], "validator": syn.get("validator", "independent lane V2"), "rating": syn.get("rating_signal", syn.get("rating_capability")), "rating_book": syn.get("rating_book", syn.get("rating_profit_ranker")), "reliance": syn.get("reliance"), "conditions": syn.get("conditions", []),
+ "validation": ({"date": syn["date"], "validator": syn.get("validator", "independent lane V2"), "rating": syn.get("rating_signal", syn.get("rating_capability")), "rating_book": syn.get("rating_book", syn.get("rating_profit_ranker")), "reliance": syn.get("reliance"), "conditions": _cond_status(syn.get("conditions", [])),
                  "sections": syn.get("sections", {}), "observations": [{"id": o.get("id"), "severity": o.get("severity"), "title": (o.get("observation") or o.get("title") or "")[:160], "remediation": (o.get("recommendation") or "")[:200], "status": o.get("status", "open")} for o in _obs_list(J(os.path.join(ROOT, "validation", "observations.json")))],
                  "counts": syn.get("counts", {}), "summary": {"verdict": (syn.get("top_findings") or ["see report"])[0][:240], "top_findings": syn.get("top_findings", [])[:3], "may_use": syn.get("may_use", []), "must_not": syn.get("must_not", [])}} if syn else
                 {"date": "2026-09-09", "validator": "pending — independent Lane V2", "rating": "PENDING", "reliance": "none yet", "conditions": [], "sections": {}, "observations": [], "counts": {"High": 0, "Medium": 0, "Low": 0},

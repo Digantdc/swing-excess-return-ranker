@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Apply the PRE-REGISTERED champion rule (SPEC §3 / champion_rule) to results/walkforward_m022.json and print the ranking.
+"""Apply the champion rule (results/champion.json champion_rule) — NOT pre-registered: it was written after the walk-forward results were
+seen and drops S1's 0.03 threshold (validation V-01 / condition C1) to results/walkforward_m022.json and print the ranking.
 Eligible: label y21 configs (the horizon variants are sensitivities), IC CI lower bound > 0 and IC > 0 in >= 7/10 years.
 Champion: highest pooled floored top10_ra_sector mean excess; differences < 0.3pp resolved by parsimony (fewer features, linear before trees)."""
 import json, os, sys
@@ -16,6 +17,6 @@ el = [x for x in rows if x[14]]
 if el:
     best = el[0]; ties = [x for x in el if best[7] - x[7] < 0.3]
     ties.sort(key=lambda x: (0 if x[3] == "ridge" else 1, x[2])); champ = ties[0]
-    print(f"\nCHAMPION by the pre-registered rule: {champ[0]} (ra excess {champ[7]:+.2f}%; ties within 0.3pp: {[t[0] for t in ties]})")
+    print(f"\nCHAMPION by the after-the-fact rule (V-01/C1; not pre-registered): {champ[0]} (ra excess {champ[7]:+.2f}%; ties within 0.3pp: {[t[0] for t in ties]})")
     if "--write" in sys.argv: open(os.path.join(ROOT, "state", "CHAMPION"), "w").write(champ[0])
 else: print("\nno configuration meets the eligibility conditions")

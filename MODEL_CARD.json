@@ -54,7 +54,7 @@
  "horizon_sessions": 21,
  "benchmark": "SPY (India/Korea shadow: local index)",
  "target_return": null,
- "status": "validated (US list) \u2014 FIT WITH CONDITIONS; non-US blocs in SHADOW",
+ "status": "research (US list) \u2014 FIT WITH CONDITIONS; registered tests S1, S3, S4 not met; non-US blocs in SHADOW",
  "owner": "Digant",
  "created": "2026-09-09",
  "version": "v2",
@@ -120,11 +120,12 @@
  "cadence": {
   "retrain_months": 3,
   "revalidate_months": 12,
-  "last_retrain": "2026-09-09",
-  "next_retrain": "2026-12-09",
+  "last_retrain": "2026-12-16",
+  "next_retrain": "2027-03-16",
   "last_validation": "2026-09-17",
   "next_validation": "2027-09-17",
-  "overdue": false
+  "overdue": false,
+  "note": "The live scorer refits on every matured row at each nightly run (train_through in results/scores_meta.json). The quarterly retrain is the re-check on fixed folds: done 2026-12-16, docs/prereg/RETRAIN_2026-12-16.md."
  },
  "links": {
   "code": "code/",
@@ -235,6 +236,26 @@
     [
      "Acceptance window (ra top-10)",
      "+0.28% excess, +0.86% vs SPY"
+    ],
+    [
+     "Against 12-1 momentum, per entry (2016-25)",
+     "\u22120.25 pp [\u22121.77, +1.11]: no proven gain over the simple rule"
+    ],
+    [
+     "Latest 15 months, never trained on (top-10 excess / entry)",
+     "\u22120.27% [\u22121.97, +1.45]; vs 12-1 momentum +1.46 pp [\u22121.59, +4.05]"
+    ],
+    [
+     "Hedged 50-name book, 2016-25, net",
+     "Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257% \u2014 not fit as a book"
+    ],
+    [
+     "Deflated Sharpe over all 193 cells tried",
+     "0.79 per entry, 0.73 as a book (needs 0.95)"
+    ],
+    [
+     "Change of random seed",
+     "4.7 of 10 picks change (rank agreement 0.92)"
     ]
    ],
    "standard": [
@@ -702,56 +723,64 @@
     "text": "Withdraw the word 'pre-registered' from the champion-selection rule in champion.json, DEV section 7 and the card, and re-state the champion as chosen after the fact from 30 configurations on a criterion that drops S1's 0.03 threshold (V-01).",
     "owner": "Digant",
     "due": "2026-09-16",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "'Chosen after the fact' now stands in champion.json, DEV section 7, the card and pick_champion.py (applied in September, commit 306cb40; last leftover wording removed 2026-12-16)."
    },
    {
     "id": "C2",
     "text": "Correct the card and DEV: status must not say 'validated signal' (0 of 30 configurations pass S1 and S2 together; the champion fails S1, S3 and S4); add S4 with the champion's own book-level DSR (0.75-0.85, not xgbrank_AEF's 1.00); fix the inputs description and top-feature table to the champion's actual 94 block-A features; re-state materiality at $336k (V-02, V-03, V-07, V-10).",
     "owner": "Digant",
     "due": "2026-09-16",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "Status no longer says 'validated': it names the registered tests that are not met (S1, S3, S4). Book-level deflated Sharpe, the 94 real inputs and the materiality basis are on the card."
    },
    {
     "id": "C3",
     "text": "Publish the paired benchmark result \u2014 champion minus 12-1 momentum = \u22120.25pp/entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level \u2014 in the card headline and in the vendor pack, and stop claiming value over the single-feature ladder until the model beats it with a CI above it, which is the rule BENCHMARK_PROTOCOL section 4 imposes on outside vendors (V-04).",
     "owner": "Digant",
     "due": "2026-09-30",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "The paired result against 12-1 momentum (-0.25 pp per entry [-1.77, +1.11]; -6.5 pp a year as a book) is now in the card headline."
    },
    {
     "id": "C4",
     "text": "Replace the 'the model beats its universe, the universe lagged SPY' reconciliation with the two-period split: 2016-2020 book +28.6%/yr vs SPY +16.0% and EW +15.2%; 2021-2026 book +0.28%/yr vs SPY +14.9% and EW +9.7% \u2014 the book lost to its own pond by 9.4pp/yr in the recent half (V-05).",
     "owner": "Digant",
     "due": "2026-09-16",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "Two-period split on the card: 2016-20 book +28.6% a year vs SPY +16.0%; 2021-26 +0.28% vs SPY +14.9%."
    },
    {
     "id": "C5",
     "text": "Mark the live daily output as shadow/unvalidated on the platform surface until C1-C4 are closed; keep picks_log.json accumulating settled vintages, and add settled-vintage rank IC, a PSI panel and a rolling comparison against bench_mom121 to monitor_m022.py (V-14, V-18).",
     "owner": "Digant",
     "due": "2026-09-16",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "monitor_m022.py + monitor_c5.py now report settled-pick rank IC (+0.054 [-0.042, +0.091], 11 vintages), input drift and a rolling comparison with 12-1 momentum. The shadow label was needed only until C1-C4 closed."
    },
    {
     "id": "C6",
     "text": "Before any economic claim is re-quoted: rebuild the EDGAR CIK-to-symbol map from historical filings (it matches 0% of delisted names, so earn_covered/fund_covered encode survival) or drop those flags; quantify the true attrition of the floored universe against the 2.3% of names the panel lets die; add a one-session lag to XBRL filed dates (V-06, V-13).",
     "owner": "Digant",
     "due": "2026-12-09",
-    "status": "open"
+    "status": "open \u2014 earnings-input test still running",
+    "evidence": "Done: attrition measured (panel 0.12% a year, true figure up to 1.65%); company-number map now matches 216 of 230 names that died (was 0%); filing dates lagged one business day. Found: removing the five earnings inputs cuts the list's excess by 0.55 pp [-0.98, -0.15], and those inputs are blank for every name that later died. The corrected-input refit (docs/prereg/C6e_2026-12-16.md) decides it."
    },
    {
     "id": "C7",
     "text": "Ship the 3-seed ensemble specified in SPEC \u2014 a seed change swaps 3 of the 10 picks (rank rho 0.919) \u2014 and report the seed spread beside the headline (V-09).",
     "owner": "Digant",
     "due": "2026-09-30",
-    "status": "open"
+    "status": "closed 2026-12-16",
+    "evidence": "Live since 2026-09: mean of seeds 7, 11, 23. Seed spread: rank agreement 0.92, but 4.7 of the 10 picks change from one seed to another; stated in the card headline."
    },
    {
     "id": "U1-v2a",
     "text": "F-V3-05: recompute CSCV PBO and the deflated Sharpe over the combined v1 + v2 ledger (7\u20139 US configurations x 5 rules and 18 global configurations were added and neither was recomputed); the card's S4 numbers are stale until then.",
     "owner": "Digant",
     "due": "2026-12-17",
-    "status": "open"
+    "status": "closed 2026-12-16 \u2014 measured, result adverse",
+    "evidence": "All 193 US rule and model cells: overfitting probability 0.13 (passes), deflated Sharpe 0.79 per entry and 0.73 as a book (needs 0.95: fails). Global: 0.03 and 0.06. results/pbo_v2_combined.json"
    },
    {
     "id": "U1-v2b",
@@ -827,35 +856,35 @@
     "severity": "High",
     "title": "The champion-selection rule ('best pooled floored top10_ra_sector mean excess among configurations with IC CI > 0 and IC > 0 in >= 7/10 years; ties < 0.3pp reso",
     "remediation": "Remove the word 'pre-registered' from the champion rule everywhere it appears. Either (a) re-state the champion as 'chosen after the fact from 30 configurations, on a criterion that relaxes S1' and de",
-    "status": "open"
+    "status": "closed 2026-12-16 (C1)"
    },
    {
     "id": "V-02",
     "severity": "High",
     "title": "No configuration of the 30 passes S1 and S2 together. S1 is passed by four (xgb_AEF_y42 0.0432, xgb_AEF_from2011 0.0331, xgb_AEF_from2009 0.0311, xgb_AEF_deep6 ",
     "remediation": "Change the status to 'research - pre-registered criteria not met (S1, S3, S4 fail; S2, S5 pass); ranking power measured but below the registered threshold'. Report the S1-and-S2 crosstab (0 of 30) in ",
-    "status": "open"
+    "status": "closed 2026-12-16 \u2014 disclosed in the status and gates (C2)"
    },
    {
     "id": "V-03",
     "severity": "High",
     "title": "S4 (deflated-Sharpe probability >= 0.9 and CSCV PBO <= 0.3) is missing from the gates dictionary in results/walkforward_m022.json, results/champion.json and the",
     "remediation": "Add S4 to the gates dictionary with the champion's own book-level DSR. Fix c2_calib_pbo.py to use an effective sample size (entries / overlap, ~121) or the daily book series. State both deflation thre",
-    "status": "open"
+    "status": "closed 2026-12-16 \u2014 recomputed over all 193 cells: fails at 0.79 / 0.73 (C2, U1-v2a)"
    },
    {
     "id": "V-04",
     "severity": "High",
     "title": "The champion does not beat the best single-feature benchmark. On the pre-registered production selection, paired month-block bootstrap over the same 486 dates: ",
     "remediation": "State the paired result in the card's headline block and in the vendor pack. Do not claim value over 12-1 momentum. Before the next version, test whether the model adds anything conditional on the mom",
-    "status": "open"
+    "status": "closed 2026-12-16 \u2014 disclosed in the headline (C3)"
    },
    {
     "id": "V-05",
     "severity": "High",
     "title": "The developer's central reconciliation - 'the model beats its universe; the book loses to SPY only because the universe lagged SPY by 6.7pp' - is a full-decade ",
     "remediation": "Replace the reconciliation paragraph in DEV section 10 and the card caveats with the two-period split, including the vs-equal-weight comparison. Quote the champion CAGR against the daily-rebalanced eq",
-    "status": "open"
+    "status": "closed 2026-12-16 \u2014 split disclosed (C4)"
    },
    {
     "id": "V-06",
@@ -1055,8 +1084,8 @@
     "Publish a Europe bloc list (SIGNAL-ONLY, no picks), a list for Denmark, Finland, Norway or Poland (no measurable IC), or any cross-market comparison of two markets' ICs \u2014 the ranks and labels are within-market by construction."
    ]
   },
-  "open_high": 9,
-  "open_medium": 11,
+  "open_high": 4,
+  "open_medium": 12,
   "open_low": 5,
   "oldest_open_days": 0,
   "rating_global": "NOT FIT as a bloc-publishing system. India and Korea: FIT WITH CONDITIONS \u2014 SHADOW list. Japan, Canada, France, Switzerland, Italy, UK: FIT WITH CONDITIONS \u2014 ranking only, no list. Hong Kong, Germany, China, Taiwan, Australia, Netherlands, Spain, Sweden, Singapore: NOT FIT. Denmark, Finland, Norway, Poland: NOT MEASURABLE. Europe bloc: NOT FIT (SIGNAL-ONLY, no picks). No non-US bloc is validated.",
@@ -1149,7 +1178,8 @@
     "rating": "NOT FIT",
     "use": "none"
    }
-  }
+  },
+  "rating_book_note": "Hedged 50-name book, 2016\u20132025, net of 25 bp: Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257%. NOT FIT as a book, long-only or S&P-hedged. The picks still beat the hedged average stock by 12.3 points a year [+0.4, +24.2]."
  },
  "artifacts": {
   "walkforward": "results/walkforward_m022.json",
@@ -1171,7 +1201,11 @@
   "global_validation_status": "results/global/validation_status.json",
   "global_trial_ledger": "results/global/trial_ledger.jsonl",
   "global_scores_meta": "results/global/scores_meta.json",
-  "global_picks_log": "results/global/picks_log.jsonl"
+  "global_picks_log": "results/global/picks_log.jsonl",
+  "retrain_2026q4": "results/retrain_2026q4.json",
+  "pbo_dsr_combined": "results/pbo_v2_combined.json",
+  "attrition": "results/c6_attrition.json",
+  "condition_status": "validation/condition_status.json"
  },
  "panels": {
   "lift_bands": "results/lift_bands_xgb_A.json",

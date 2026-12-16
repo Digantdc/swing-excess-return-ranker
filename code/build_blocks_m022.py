@@ -73,6 +73,7 @@ TAGS = ["NetIncomeLoss", "NetCashProvidedByUsedInOperatingActivities", "Revenues
         "ShareBasedCompensation", "ResearchAndDevelopmentExpense", "LongTermDebt", "IncreaseDecreaseInInventories", "IncreaseDecreaseInAccountsReceivable"]
 w = pd.read_parquet(os.path.join(GM, "sec_facts_wide.parquet"), columns=["symbol", "tag", "start", "end", "val", "filed"]); w = w[w.symbol.isin(syms) & w.tag.isin(TAGS)].copy()
 w["start"] = pd.to_datetime(w.start); w["end"] = pd.to_datetime(w.end); w["filed"] = pd.to_datetime(w.filed); w["dur"] = (w.end - w.start).dt.days
+w["filed"] = pd.to_datetime(np.busday_offset(w["filed"].values.astype("datetime64[D]"), 1, roll="backward"))      # C6/V-13 (2026-12-16): a fact filed on day t is used from the next session (filed carries no time of day)
 w = w.sort_values("filed").drop_duplicates(["symbol", "tag", "start", "end"], keep="first")      # first filing of each fact = point in time
 Q = w[(w.dur >= 80) & (w.dur <= 100)]; A = w[(w.dur >= 350) & (w.dur <= 380)]; I = w[w.start.isna()]
 def series(df, tag, fn=None, by_end=True):

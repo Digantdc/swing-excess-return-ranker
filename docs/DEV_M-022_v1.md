@@ -1,6 +1,6 @@
 # Model Development Document — Swing Excess-Return Ranker (M-022), version 1
 
-Owner/developer: Digant (built with Claude) · date 2026-09-09 · tier 2 · status: validated · champion `xgb_A` · data snapshot `data/panel.parquet` ending 2026-09-08, dataset built 2026-09-09 15:36 (code hash e0fc2a7) · files: `code/build_dataset_m022.py`, `code/build_blocks_m022.py`, `code/wf_m022.py`, `code/score_m022.py`, `code/finalize_m022.py`, lanes `code/f2_*.py`, `code/b2_*.py`, `code/c2_calib_pbo.py`.
+Owner/developer: Digant (built with Claude) · date 2026-09-09 · tier 2 · status: FIT WITH CONDITIONS as a ranked candidate list; NOT FIT as a book; pre-registered S1, S3 and S4 not met (not a validated signal) · champion `xgb_A` · data snapshot `data/panel.parquet` ending 2026-09-08, dataset built 2026-09-09 15:36 (code hash e0fc2a7) · files: `code/build_dataset_m022.py`, `code/build_blocks_m022.py`, `code/wf_m022.py`, `code/score_m022.py`, `code/finalize_m022.py`, lanes `code/f2_*.py`, `code/b2_*.py`, `code/c2_calib_pbo.py`.
 
 ## 1–2. Purpose, decision, business need, materiality
 **Owner's ask.** Turn M-021 into a high-performing model that picks the top 5–10 stocks for swing trading; I may choose the
