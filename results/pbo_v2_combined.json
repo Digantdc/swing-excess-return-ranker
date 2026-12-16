@@ -1,0 +1,104 @@
+{
+ "prereg": "docs/prereg/U1v2a_2026-12-16.md",
+ "ts": "2026-12-16 16:12",
+ "us": {
+  "cells": 193,
+  "dates": 486,
+  "missing_configs": [],
+  "excluded_low_coverage": [
+   "rule_m011_mom|top10_ra_margin",
+   "xgb_AEF_from2016|top10_ra_margin"
+  ],
+  "pbo_S16": 0.13224553224553223,
+  "splits_S16": 12870,
+  "pbo_S8": 0.12857142857142856,
+  "splits_S8": 70,
+  "pbo_production_rule_only_S16": 0.040637140637140634,
+  "production_rule_configs": 39,
+  "best_cell_in_sample_full": "xgbrank_AEF|top5_ra_sector",
+  "champion_mean_net_pct": 1.806322455406189,
+  "trial_sr_std_per_entry": 0.04377352596090536
+ },
+ "global": {
+  "configs": 11,
+  "dates": 1625,
+  "pbo_S16": 0.028282828282828285,
+  "pbo_S8": 0.02857142857142857,
+  "best_in_sample_full": "G_pooled_mkcat",
+  "ic_mean": {
+   "G_bench_random": 0.0002,
+   "G_bench_atr": -0.0273,
+   "G_bench_rev1m": 0.0157,
+   "G_bench_mom121": 0.0211,
+   "G_bench_resid": 0.0088,
+   "G_ridge_pooled": 0.019,
+   "G_transfer_US": 0.0196,
+   "G_pooled": 0.0433,
+   "G_pooled_exUS": 0.0354,
+   "G_pooled_hl4": 0.0415,
+   "G_pooled_mkcat": 0.0448
+  }
+ },
+ "dsr_us_per_entry": {
+  "primary_T_eff": {
+   "sr": 0.19299892379231529,
+   "sr0_expected_max": 0.12182082501817043,
+   "T": 486,
+   "T_used": 115.71428571428571,
+   "M": 211,
+   "dsr": 0.7929549254183718
+  },
+  "primary_T": {
+   "sr": 0.19299892379231529,
+   "sr0_expected_max": 0.12182082501817043,
+   "T": 486,
+   "T_used": 486.0,
+   "M": 211,
+   "dsr": 0.9534552559606295
+  },
+  "with_grid_T_eff": {
+   "sr": 0.19299892379231529,
+   "sr0_expected_max": 0.16230461787620432,
+   "T": 486,
+   "T_used": 115.71428571428571,
+   "M": 5412,
+   "dsr": 0.6376539460959612
+  }
+ },
+ "dsr_us_book_daily": {
+  "primary": {
+   "sr": 0.03584248571057833,
+   "sr0_expected_max": 0.023788046195625502,
+   "T": 2553,
+   "T_used": 2553.0,
+   "M": 211,
+   "dsr": 0.7289684657715906
+  },
+  "with_grid": {
+   "sr": 0.03584248571057833,
+   "sr0_expected_max": 0.03169334756374052,
+   "T": 2553,
+   "T_used": 2553.0,
+   "M": 5412,
+   "dsr": 0.5831105287292253
+  },
+  "books": 30,
+  "sr_ann": 0.5690932880745613
+ },
+ "dsr_global_ic_series": {
+  "sr": 0.31522501250987695,
+  "sr0_expected_max": 0.3997250536206898,
+  "T": 1625,
+  "T_used": 386.9047619047619,
+  "M": 211,
+  "dsr": 0.056863135484702135
+ },
+ "S4": {
+  "pbo_us": 0.13224553224553223,
+  "dsr_us_entry": 0.7929549254183718,
+  "dsr_us_book": 0.7289684657715906,
+  "pass": false,
+  "pbo_global": 0.028282828282828285,
+  "dsr_global_ic": 0.056863135484702135
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "C1": {
+  "status": "closed 2026-12-16",
+  "evidence": "'Chosen after the fact' now stands in champion.json, DEV section 7, the card and pick_champion.py (applied in September, commit 306cb40; last leftover wording removed 2026-12-16).",
+  "closed": "2026-12-16"
+ },
+ "C2": {
+  "status": "closed 2026-12-16",
+  "evidence": "Status no longer says 'validated': it names the registered tests that are not met (S1, S3, S4). Book-level deflated Sharpe, the 94 real inputs and the materiality basis are on the card.",
+  "closed": "2026-12-16"
+ },
+ "C3": {
+  "status": "closed 2026-12-16",
+  "evidence": "The paired result against 12-1 momentum (-0.25 pp per entry [-1.77, +1.11]; -6.5 pp a year as a book) is now in the card headline.",
+  "closed": "2026-12-16"
+ },
+ "C4": {
+  "status": "closed 2026-12-16",
+  "evidence": "Two-period split on the card: 2016-20 book +28.6% a year vs SPY +16.0%; 2021-26 +0.28% vs SPY +14.9%.",
+  "closed": "2026-12-16"
+ },
+ "C5": {
+  "status": "closed 2026-12-16",
+  "evidence": "monitor_m022.py + monitor_c5.py now report settled-pick rank IC (+0.054 [-0.042, +0.091], 11 vintages), input drift and a rolling comparison with 12-1 momentum. The shadow label was needed only until C1-C4 closed.",
+  "closed": "2026-12-16"
+ },
+ "C7": {
+  "status": "closed 2026-12-16",
+  "evidence": "Live since 2026-09: mean of seeds 7, 11, 23. Seed spread: rank agreement 0.92, but 4.7 of the 10 picks change from one seed to another; stated in the card headline.",
+  "closed": "2026-12-16"
+ },
+ "U1-v2a": {
+  "status": "closed 2026-12-16 — measured, result adverse",
+  "evidence": "All 193 US rule and model cells: overfitting probability 0.13 (passes), deflated Sharpe 0.79 per entry and 0.73 as a book (needs 0.95: fails). Global: 0.03 and 0.06. results/pbo_v2_combined.json",
+  "closed": "2026-12-16"
+ },
+ "C6": {
+  "status": "open — earnings-input test still running",
+  "evidence": "Done: attrition measured (panel 0.12% a year, true figure up to 1.65%); company-number map now matches 216 of 230 names that died (was 0%); filing dates lagged one business day. Found: removing the five earnings inputs cuts the list's excess by 0.55 pp [-0.98, -0.15], and those inputs are blank for every name that later died. The corrected-input refit (docs/prereg/C6e_2026-12-16.md) decides it."
+ }
+}

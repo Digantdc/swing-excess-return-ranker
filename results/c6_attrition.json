@@ -1,0 +1,150 @@
+{
+ "prereg": "docs/prereg/C6_2026-12-16.md",
+ "ts": "2026-12-16 20:35",
+ "summary": {
+  "floored_names_2016_25": 2662,
+  "floored_names_that_die_in_panel": 58,
+  "share_die_pct": 2.18,
+  "mean_annual_panel_attrition_pct": 0.12,
+  "mean_annual_true_attrition_lower_pct": 0.09,
+  "mean_annual_true_attrition_upper_pct": 1.65,
+  "register_delistings_common": 2724,
+  "recovered_tv": 96,
+  "recovered_floor_eligible": 6,
+  "in_panel": 0,
+  "panel_deaths_in_year": 22
+ },
+ "by_year": {
+  "2016": {
+   "floored_names": 1392,
+   "panel_deaths_in_year": 0,
+   "panel_attrition_pct": 0.0,
+   "register_delistings_common": 352,
+   "recovered_tv": 2,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": 0.0
+  },
+  "2017": {
+   "floored_names": 1500,
+   "panel_deaths_in_year": 0,
+   "panel_attrition_pct": 0.0,
+   "register_delistings_common": 310,
+   "recovered_tv": 3,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": 0.0
+  },
+  "2018": {
+   "floored_names": 1615,
+   "panel_deaths_in_year": 13,
+   "panel_attrition_pct": 0.8,
+   "register_delistings_common": 265,
+   "recovered_tv": 9,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": 0.0
+  },
+  "2019": {
+   "floored_names": 1621,
+   "panel_deaths_in_year": 2,
+   "panel_attrition_pct": 0.12,
+   "register_delistings_common": 279,
+   "recovered_tv": 3,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": 0.0
+  },
+  "2020": {
+   "floored_names": 1787,
+   "panel_deaths_in_year": 0,
+   "panel_attrition_pct": 0.0,
+   "register_delistings_common": 238,
+   "recovered_tv": 0,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": null
+  },
+  "2021": {
+   "floored_names": 2058,
+   "panel_deaths_in_year": 0,
+   "panel_attrition_pct": 0.0,
+   "register_delistings_common": 228,
+   "recovered_tv": 0,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": null
+  },
+  "2022": {
+   "floored_names": 2062,
+   "panel_deaths_in_year": 1,
+   "panel_attrition_pct": 0.05,
+   "register_delistings_common": 240,
+   "recovered_tv": 4,
+   "recovered_floor_eligible": 1,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.05,
+   "true_floored_attrition_upper_pct": 2.91
+  },
+  "2023": {
+   "floored_names": 2027,
+   "panel_deaths_in_year": 2,
+   "panel_attrition_pct": 0.1,
+   "register_delistings_common": 298,
+   "recovered_tv": 27,
+   "recovered_floor_eligible": 1,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.05,
+   "true_floored_attrition_upper_pct": 0.54
+  },
+  "2024": {
+   "floored_names": 2190,
+   "panel_deaths_in_year": 1,
+   "panel_attrition_pct": 0.05,
+   "register_delistings_common": 243,
+   "recovered_tv": 16,
+   "recovered_floor_eligible": 0,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.0,
+   "true_floored_attrition_upper_pct": 0.0
+  },
+  "2025": {
+   "floored_names": 2271,
+   "panel_deaths_in_year": 3,
+   "panel_attrition_pct": 0.13,
+   "register_delistings_common": 271,
+   "recovered_tv": 32,
+   "recovered_floor_eligible": 4,
+   "in_panel": 0,
+   "true_floored_attrition_lower_pct": 0.18,
+   "true_floored_attrition_upper_pct": 1.49
+  }
+ },
+ "cik_map": {
+  "dying_panel_names": 230,
+  "old_map_covered": 0,
+  "old_share_pct": 0.0,
+  "cik_found": 216,
+  "cik_src": {
+   "register": 216
+  },
+  "new_map_covered": 183,
+  "new_share_pct": 79.6,
+  "survivor_names": 3120,
+  "survivor_old_share_pct": 82.5,
+  "dataset_earn_covered_rate_dying_vs_surv": [
+   0.0,
+   0.829454243183136
+  ]
+ },
+ "notes": [
+  "true attrition lower = register delistings recovered in the TradingView store whose median $ volume in the last 252 sessions was >= $10M, over the floored names of that year; upper = all register common-stock delistings x the floor-eligible share of the recovered",
+  "register = EDGAR Form 25 filings 2016-2025 (NYSE/NASDAQ), common/ordinary shares only"
+ ]
+}
