@@ -8,8 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GM = os.path
 log = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 CUT = pd.Timestamp("2026-06-01"); FLOOR = 1e7
 
-px = pd.read_parquet(os.path.join(ROOT, "data", "panel.parquet"), columns=["symbol", "date", "close", "volume"])
-last_real = px[px.volume > 0].groupby("symbol").date.max(); first = px.groupby("symbol").date.min(); psyms = set(last_real.index)
+import pyarrow.parquet as pq
+px = pq.read_table(os.path.join(ROOT, "data", "panel.parquet"), columns=["symbol", "date", "volume"], read_dictionary=["symbol"]).to_pandas()
+last_real = px[px.volume > 0].groupby("symbol", observed=True).date.max(); first = px.groupby("symbol", observed=True).date.min(); last_real.index = last_real.index.astype(str); first.index = first.index.astype(str); psyms = set(last_real.index)
 del px; log(f"panel symbols {len(psyms)}; dying (last real bar < {CUT.date()}): {(last_real < CUT).sum()}")
 base = lambda s: re.split(r"[~.]", s)[0]
 
