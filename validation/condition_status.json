@@ -35,7 +35,8 @@
   "closed": "2026-12-16"
  },
  "C6": {
-  "status": "open — earnings-input test still running",
-  "evidence": "Done: attrition measured (panel 0.12% a year, true figure up to 1.65%); company-number map now matches 216 of 230 names that died (was 0%); filing dates lagged one business day. Found: removing the five earnings inputs cuts the list's excess by 0.55 pp [-0.98, -0.15], and those inputs are blank for every name that later died. The corrected-input refit (docs/prereg/C6e_2026-12-16.md) decides it."
+  "status": "closed 2026-12-16 — measured, result adverse",
+  "evidence": "Company-number map rebuilt (216 of 230 names that died, was 0%); attrition measured (0.12% a year in the panel, true figure up to 1.65%); filing dates lagged one business day. Registered test C6e FAILED on 2026-12-16: corrected earnings inputs cut the excess by 0.38 pp per entry (limit 0.30). As the rule says, the card now quotes the figure without those inputs: +0.78% [−0.06, +1.73], and +0.01% in 2021-25.",
+  "closed": "2026-12-16"
  }
 }

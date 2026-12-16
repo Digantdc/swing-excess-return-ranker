@@ -198,7 +198,7 @@
    "Rank IC +0.024 is a real but small signal; the top-10 is a noisy basket (share of negative trades \u2248 0.50, 5th percentile -19.62%).",
    "Under the pre-registered production rule the champion does NOT beat the 12-1 momentum benchmark: paired difference \u22120.25pp per entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level (validation C3).",
    "Two-period split (validation C4): 2016\u20132020 book +28.6%/yr vs SPY +16.0% and its own EW universe +15.2%; 2021\u20132026 book +0.28%/yr vs SPY +14.9% and EW +9.7% \u2014 since 2021 the selection lost to its own pond by 9.4pp/yr; the 'pond lagged SPY' reconciliation is withdrawn.",
-   "Survivorship (validation V-06): ~95% of the decade is survivor-only; the EDGAR symbol map matches 0% of delisted names, so the coverage flags encode 2026 listing status \u2014 economics must not be re-quoted until the map is rebuilt (C6).",
+   "Survivorship (validation V-06): about 95% of the decade is survivor-only. The five earnings-date inputs were blank for every name that later died. With them rebuilt for 138 of those names the list's excess falls 0.38 pp per entry [\u22120.85, +0.06] to +0.95% [+0.13, +1.83] (registered limit: 0.30 pp, so the test failed); without them it is +0.78% [\u22120.06, +1.73], the figure now quoted. The served fit still uses these inputs. Names that never entered the panel are still missing (true attrition up to 1.65% a year against 0.12%), so every figure is an upper bound.",
    "Signal decays in recent years (Lane F2: linear-score IC 0.033 in 2016\u201321 \u2192 0.017 in 2022\u201325).",
    "XBRL fundamentals exist only from 2009; several ratios have < 50% coverage; missingness is informative and kept native.",
    "Non-US survivorship is NOT MEASURABLE (validation F-V3-01, High): both pre-registered estimators are structurally underpowered, the panel's own dying-name cohort implies a haircut of order 1\u20132.6pp per entry, and the \u2248 0 estimate must not be published. Every non-US per-entry figure on this card is an UNHAIRCUT upper bound on relative ranking quality; no absolute-return claim is made.",
@@ -222,8 +222,12 @@
      "+0.0244 [+0.0067, +0.0435], 9/10 years > 0"
     ],
     [
-     "Risk-adjusted top-10 excess / entry",
-     "+1.05% [+0.32%, +1.94%], median -0.00%"
+     "Top-10 excess per entry, without the earnings inputs (2016-25)",
+     "+0.78% [\u22120.06%, +1.73%]: not proven. Replaces +1.05%, which leaned on a survival flag"
+    ],
+    [
+     "The same list by half",
+     "2016-20 +1.49% [+0.27, +2.97]; 2021-25 +0.01% [\u22121.12, +1.04]"
     ],
     [
      "Risk-adjusted top-10 vs SPY / entry",
@@ -286,15 +290,15 @@
     },
     {
      "key": "excess_h",
-     "value": 0.74,
+     "value": 0.78,
      "unit": "pp",
      "ci": [
-      -0.09,
-      1.8
+      -0.06,
+      1.73
      ],
-     "vs": "12-1 momentum +1.24",
-     "window": "WF 2016\u201325 \u00b7 US top-10 \u00b7 gross",
-     "source": "docs/DEV_M-022_v1.md \u00a77; results/walkforward_m022_v2.json (configs.xgb_A.pooled.rules.top10_ra_sector.vs_spy_pct)",
+     "vs": "liquid US universe",
+     "window": "WF 2016\u201325 \u00b7 US top-10 \u00b7 gross \u00b7 without the five earnings inputs",
+     "source": "results/c6e_cikfix.json (lists.noearn); rule in docs/prereg/C6e_2026-12-16.md",
      "measurable": true,
      "reason": null
     },
@@ -672,7 +676,7 @@
    ]
   },
   "summary": {
-   "verdict": "US unchanged: real ranking power (IC +0.024) and a positive risk-adjusted top-10, no book. v2 adds a pooled 22-market model (non-US IC +0.047, unhaircut) whose lists stay SHADOW \u2014 only India and Korea are cleared to publish one.",
+   "verdict": "US: real ranking power (IC +0.024), but the top-10 gain is not proven once the earnings inputs are removed (+0.78% per entry [\u22120.06, +1.73]; +0.01% in 2021\u201325), and no book. v2 adds a pooled 22-market model (non-US IC +0.047, unhaircut) whose lists stay SHADOW \u2014 only India and Korea are cleared to publish one.",
    "evidence": [
     {
      "label": "US rank IC, walk-forward 2016\u201325",
@@ -680,8 +684,8 @@
      "vs": "12-1 momentum +0.0071 \u00b7 random +0.0002"
     },
     {
-     "label": "US risk-adjusted top-10 excess per entry",
-     "value": "+1.05%",
+     "label": "US top-10 excess per entry, without the earnings inputs",
+     "value": "+0.78% [\u22120.06, +1.73]",
      "vs": "12-1 momentum +1.30% \u00b7 ATR rank -0.32%"
     },
     {
@@ -763,8 +767,9 @@
     "text": "Before any economic claim is re-quoted: rebuild the EDGAR CIK-to-symbol map from historical filings (it matches 0% of delisted names, so earn_covered/fund_covered encode survival) or drop those flags; quantify the true attrition of the floored universe against the 2.3% of names the panel lets die; add a one-session lag to XBRL filed dates (V-06, V-13).",
     "owner": "Digant",
     "due": "2026-12-09",
-    "status": "open \u2014 earnings-input test still running",
-    "evidence": "Done: attrition measured (panel 0.12% a year, true figure up to 1.65%); company-number map now matches 216 of 230 names that died (was 0%); filing dates lagged one business day. Found: removing the five earnings inputs cuts the list's excess by 0.55 pp [-0.98, -0.15], and those inputs are blank for every name that later died. The corrected-input refit (docs/prereg/C6e_2026-12-16.md) decides it."
+    "status": "closed 2026-12-16 \u2014 measured, result adverse",
+    "evidence": "Company-number map rebuilt (216 of 230 names that died, was 0%); attrition measured (0.12% a year in the panel, true figure up to 1.65%); filing dates lagged one business day. Registered test C6e FAILED on 2026-12-16: corrected earnings inputs cut the excess by 0.38 pp per entry (limit 0.30). As the rule says, the card now quotes the figure without those inputs: +0.78% [\u22120.06, +1.73], and +0.01% in 2021-25.",
+    "closed": "2026-12-16"
    },
    {
     "id": "C7",
@@ -891,7 +896,7 @@
     "severity": "High",
     "title": "The universe is close to survivor-only across the whole test decade, not only pre-2017 as disclosed. Of 3,351 panel symbols only 184 stop trading before 2026-06",
     "remediation": "Quantify the true attrition of the floored universe and state the recovery rate achieved (about 1 in 15 of expected attrition). Rebuild the EDGAR CIK-to-symbol map from historical filings rather than ",
-    "status": "open"
+    "status": "open \u2014 map rebuilt and attrition measured 2026-12-16 (C6); names that never entered the panel are still missing"
    },
    {
     "id": "V-07",
