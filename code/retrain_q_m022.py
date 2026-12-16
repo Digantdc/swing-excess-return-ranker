@@ -15,6 +15,22 @@ CH = json.load(open(os.path.join(ROOT, "results", "champion.json"))); FEATS = CH
 EARN = ["earn_covered", "days_since_earn", "exp_days_to_earn", "earn_window", "earn_recent"]     # C6c: inputs derived from the 8-K symbol map
 TAG = ""
 if os.environ.get("DROP_EARN"): FEATS = [f for f in FEATS if f not in EARN]; TAG = "_noearn"      # docs/prereg/C6_2026-12-16.md
+if os.environ.get("CIK_FIX"): TAG = "_cikfix"                                                      # docs/prereg/C6e_2026-12-16.md
+
+def fix_earn(d):
+    """C6e: the five earnings inputs recomputed (builder formulas) for the names that died and have a CIK in results/cik_map_dying.json."""
+    from earn_dying import earn_dates_dying
+    ed = earn_dates_dying(ROOT); n = 0
+    for s, idx in d.groupby("symbol").indices.items():
+        e = ed.get(s)
+        if e is None or len(e) == 0: continue
+        fd = d.fdate.values[idx].astype("datetime64[ns]"); k = np.searchsorted(e, fd, side="right") - 1; ok = k >= 0
+        v = np.full(len(idx), np.nan, "float32"); v[ok] = (fd[ok] - e[k[ok]]).astype("timedelta64[D]").astype("float32"); v[v > 400] = np.nan
+        na = np.isnan(v); ix = d.index[idx]
+        d.loc[ix, "days_since_earn"] = v; d.loc[ix, "exp_days_to_earn"] = np.where(v <= 120, 91 - v, np.nan).astype("float32")
+        d.loc[ix, "earn_window"] = np.where(na, np.nan, (v >= 77) & (v <= 100)).astype("float32"); d.loc[ix, "earn_recent"] = np.where(na, np.nan, v <= 5).astype("float32")
+        d.loc[ix, "earn_covered"] = (~na).astype("float32"); n += 1
+    log(f"earnings inputs rebuilt for {n} names that died"); return d
 EVC = ["fdate", "symbol", "sector", "daily", "y21", "r_o1_c21", "spy_ret_21", "atr_pct14", "beta_63", "log_dv20", "mae_21", "matured_21", "r_12_1"]
 
 def load(with_feats=True):
@@ -38,6 +54,7 @@ def fit(seed):
     p_out = os.path.join(OUTD, f"xgb_A{TAG}_s{seed}.parquet")
     if os.path.exists(p_out): log(f"seed {seed} done already"); return
     d = load(); log(f"loaded {d.shape}")
+    if TAG == "_cikfix": d = fix_earn(d)
     X = pd.DataFrame(index=d.index)            # memory: rank one column at a time (identical to W.rank_transform, which ranks columns independently)
     for f in FEATS: X[f] = W.rank_transform(d[["fdate", f]], [f])[f].values; d.drop(columns=f, inplace=True)
     import gc; gc.collect(); log("ranked")
@@ -109,6 +126,20 @@ def evaluate():
                    "R3_forward_beats_mom121": bool(fw["paired_p_ens_minus_mom121_pct"]["ci"][0] > 0)}
     json.dump(res, open(RES, "w"), indent=1, default=float); log(json.dumps(res["bars"])); log(f"wrote {RES}")
 
+def evaluate_cikfix():
+    d = load(with_feats=False); ev = d[d.y21.notna() & (d.log_dv20 >= W.FLOOR) & (d.daily == 0) & (d.fdate < W.ACCEPT_FROM)].copy()
+    for nm, f in (("as_is", "xgb_A_s7"), ("cikfix", "xgb_A_cikfix_s7"), ("noearn", "xgb_A_noearn_s7")):
+        ev = ev.merge(pd.read_parquet(os.path.join(OUTD, f + ".parquet")).rename(columns={"pred": nm}), on=["fdate", "symbol"], how="left")
+    cols = ["as_is", "cikfix", "noearn"]; ev = ev[ev[cols].notna().all(axis=1)]; univ = ev.groupby("fdate").y21.mean(); ev["y"] = ev.y21
+    L = {c: prod_list(ev, c).groupby("fdate").y.mean() for c in cols}; pc = lambda x: [float(x.mean() * 100)] + [v * 100 for v in W.boot(x, 2000)]
+    out = {"prereg": "docs/prereg/C6e_2026-12-16.md", "ts": time.strftime("%Y-%m-%d %H:%M"), "rows": int(len(ev)), "dates": int(len(univ)), "universe_y_mean_pct": float(univ.mean() * 100), "lists": {}}
+    for c in cols:
+        x = L[c]; ic = ev.groupby("fdate")[[c, "y"]].apply(lambda g: spearmanr(g[c], g.y).correlation).dropna()
+        out["lists"][c] = {"excess_pct_ci": pc(x), "h1_2016_20": pc(x[x.index.year <= 2020]), "h2_2021_25": pc(x[x.index.year >= 2021]), "ic_ci": [float(ic.mean())] + W.boot(ic, 2000)}
+    out["paired_cikfix_minus_as_is"] = pc(L["cikfix"] - L["as_is"]); out["paired_cikfix_minus_noearn"] = pc(L["cikfix"] - L["noearn"])
+    a = out["lists"]["cikfix"]["excess_pct_ci"]; out["PASS"] = bool(a[1] > 0 and out["paired_cikfix_minus_as_is"][0] >= -0.30)
+    json.dump(out, open(os.path.join(ROOT, "results", "c6e_cikfix.json"), "w"), indent=1, default=float); log(json.dumps(out))
+
 def evaluate_noearn():
     d = load(with_feats=False); ev = d[d.y21.notna() & (d.log_dv20 >= W.FLOOR) & (d.daily == 0) & (d.fdate < W.ACCEPT_FROM)].copy()
     for nm, f in (("a", "xgb_A_s7"), ("b", "xgb_A_noearn_s7")):
@@ -125,4 +156,5 @@ def evaluate_noearn():
 if __name__ == "__main__":
     if sys.argv[1] == "fit": fit(int(sys.argv[2]))
     elif sys.argv[1] == "noearn": evaluate_noearn()
+    elif sys.argv[1] == "cikfix": evaluate_cikfix()
     else: evaluate()

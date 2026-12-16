@@ -76,6 +76,8 @@ cmap = {"dying_panel_names": int(len(r)), "old_map_covered": int(r.old_covered.s
         "cik_found": int(r.cik.notna().sum()), "cik_src": r.src.value_counts().to_dict(), "new_map_covered": int(r.new_covered.sum()), "new_share_pct": round(100 * r.new_covered.mean(), 1),
         "survivor_names": len(surv), "survivor_old_share_pct": round(100 * np.mean([s in old_syms for s in surv]), 1),
         "dataset_earn_covered_rate_dying_vs_surv": [float(ds[ds.lr < CUT].earn_covered.mean()), float(ds[ds.lr >= CUT].earn_covered.mean())]}
+json.dump({x["symbol"]: {"cik": int(x["cik"]), "first": str(pd.Timestamp(first[x["symbol"]]).date()), "last": str(pd.Timestamp(last_real[x["symbol"]]).date())} for x in rows if x["cik"]},
+          open(os.path.join(ROOT, "results", "cik_map_dying.json"), "w"), indent=0)      # C6e: used by build_dataset_m022.py and retrain_q_m022.py
 out = {"prereg": "docs/prereg/C6_2026-12-16.md", "ts": time.strftime("%Y-%m-%d %H:%M"), "summary": summary, "by_year": by_year, "cik_map": cmap,
        "notes": ["true attrition lower = register delistings recovered in the TradingView store whose median $ volume in the last 252 sessions was >= $10M, over the floored names of that year; upper = all register common-stock delistings x the floor-eligible share of the recovered",
                  "register = EDGAR Form 25 filings 2016-2025 (NYSE/NASDAQ), common/ordinary shares only"]}
