@@ -676,7 +676,7 @@
    ]
   },
   "summary": {
-   "verdict": "US: real ranking power (IC +0.024), but the top-10 gain is not proven once the earnings inputs are removed (+0.78% per entry [\u22120.06, +1.73]; +0.01% in 2021\u201325), and no book. v2 adds a pooled 22-market model (non-US IC +0.047, unhaircut) whose lists stay SHADOW \u2014 only India and Korea are cleared to publish one.",
+   "verdict": "US ranks stocks with some skill (IC +0.024), but the top-10 gain is not proven without the earnings inputs (+0.78% per entry, about zero since 2021). No book. Non-US lists stay SHADOW: India and Korea only.",
    "evidence": [
     {
      "label": "US rank IC, walk-forward 2016\u201325",
