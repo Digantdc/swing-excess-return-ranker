@@ -18,10 +18,12 @@ if os.environ.get("DROP_EARN"): FEATS = [f for f in FEATS if f not in EARN]; TAG
 EVC = ["fdate", "symbol", "sector", "daily", "y21", "r_o1_c21", "spy_ret_21", "atr_pct14", "beta_63", "log_dv20", "mae_21", "matured_21", "r_12_1"]
 
 def load(with_feats=True):
+    import pyarrow.parquet as pq
     cols = list(dict.fromkeys(EVC + (FEATS if with_feats else [])))
-    d = pd.read_parquet(W.DS_PATH, columns=cols)
-    for c in d.columns:
-        if d[c].dtype == "float64": d[c] = d[c].astype("float32")
+    t = pq.read_table(W.DS_PATH, columns=cols); d = pd.DataFrame(index=range(t.num_rows))
+    for c in cols:                              # column by column, downcast at once (avoids a whole float64 frame)
+        v = t.column(c).to_pandas(); d[c] = v.astype("float32") if v.dtype == "float64" else v; t = t.drop([c])
+    del t
     d = d.sort_values(["fdate", "symbol"]).reset_index(drop=True); d["fyear"] = d.fdate.dt.year
     return d
 
@@ -35,7 +37,10 @@ def folds(d):
 def fit(seed):
     p_out = os.path.join(OUTD, f"xgb_A{TAG}_s{seed}.parquet")
     if os.path.exists(p_out): log(f"seed {seed} done already"); return
-    d = load(); log(f"loaded {d.shape}"); X = W.rank_transform(d, FEATS); log("ranked")
+    d = load(); log(f"loaded {d.shape}")
+    X = pd.DataFrame(index=d.index)            # memory: rank one column at a time (identical to W.rank_transform, which ranks columns independently)
+    for f in FEATS: X[f] = W.rank_transform(d[["fdate", f]], [f])[f].values; d.drop(columns=f, inplace=True)
+    import gc; gc.collect(); log("ranked")
     mat = (d.matured_21 == 1) & d.y21.notna(); train_from = pd.Timestamp(CH.get("train_from", "1900-01-01")); preds = np.full(len(d), np.nan, "float32")
     for tag, test, cutoff in folds(d):
         itr = np.where(mat & (d.fdate <= cutoff) & (d.fdate >= train_from) & (d.daily == 0))[0]; ite = np.where(test & d.y21.notna())[0]
