@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""M-022 quarterly retrain re-check (docs/prereg/RETRAIN_2026-12-16.md): refit the champion xgb_A on the rebuilt dataset
+on the identical v1 walk-forward folds, one seed per invocation (so each run is a short checkpointed chunk).
+  python3 code/retrain_q_m022.py fit <seed>     -> validation/retrain_2026q4/xgb_A_s<seed>.parquet (fdate, symbol, pred)
+  python3 code/retrain_q_m022.py eval           -> results/retrain_2026q4.json
+Reads only the needed columns, float32. Never touches the live scorer's files."""
+import json, os, sys, time
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import wf_m022 as W
+from scipy.stats import spearmanr
+ROOT = W.ROOT; OUTD = os.path.join(ROOT, "validation", "retrain_2026q4"); os.makedirs(OUTD, exist_ok=True)
+RES = os.path.join(ROOT, "results", "retrain_2026q4.json")
+log = lambda m: print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
+CH = json.load(open(os.path.join(ROOT, "results", "champion.json"))); FEATS = CH["feats"]
+EVC = ["fdate", "symbol", "sector", "daily", "y21", "r_o1_c21", "spy_ret_21", "atr_pct14", "beta_63", "log_dv20", "mae_21", "matured_21", "r_12_1"]
+
+def load(with_feats=True):
+    cols = list(dict.fromkeys(EVC + (FEATS if with_feats else [])))
+    d = pd.read_parquet(W.DS_PATH, columns=cols)
+    for c in d.columns:
+        if d[c].dtype == "float64": d[c] = d[c].astype("float32")
+    d = d.sort_values(["fdate", "symbol"]).reset_index(drop=True); d["fyear"] = d.fdate.dt.year
+    return d
+
+def folds(d):
+    out = []
+    for Y in W.OOS_YEARS:
+        out.append((str(Y), (d.fyear == Y) & (d.daily == 0) & (d.fdate < W.ACCEPT_FROM), pd.Timestamp(f"{Y}-01-01") - pd.Timedelta(days=W.PURGE_DAYS)))
+    out.append(("accept", d.fdate >= W.ACCEPT_FROM, pd.Timestamp(W.ACCEPT_FROM) - pd.Timedelta(days=W.PURGE_DAYS)))
+    return out
+
+def fit(seed):
+    p_out = os.path.join(OUTD, f"xgb_A_s{seed}.parquet")
+    if os.path.exists(p_out): log(f"seed {seed} done already"); return
+    d = load(); log(f"loaded {d.shape}"); X = W.rank_transform(d, FEATS); log("ranked")
+    mat = (d.matured_21 == 1) & d.y21.notna(); train_from = pd.Timestamp(CH.get("train_from", "1900-01-01")); preds = np.full(len(d), np.nan, "float32")
+    for tag, test, cutoff in folds(d):
+        itr = np.where(mat & (d.fdate <= cutoff) & (d.fdate >= train_from) & (d.daily == 0))[0]; ite = np.where(test & d.y21.notna())[0]
+        if len(ite) == 0: continue
+        t1 = time.time(); preds[ite] = W.fit_predict("xgb_reg", X.iloc[itr], np.clip(d.y21.values[itr], -0.5, 0.5), d.fdate.values[itr], X.iloc[ite], dict(CH, seed=seed))
+        log(f"seed {seed} fold {tag}: train {len(itr):,} test {len(ite):,} ({time.time()-t1:.0f}s)")
+    k = ~np.isnan(preds)
+    pd.DataFrame({"fdate": d.fdate[k].values, "symbol": d.symbol[k].values, "pred": preds[k]}).to_parquet(p_out, index=False)
+    with open(os.path.join(ROOT, "results", "trial_ledger.jsonl"), "a") as f:
+        f.write(json.dumps({"config": f"xgb_A_retrain2026q4_s{seed}", "cfg": {"kind": "xgb_reg", "seed": seed, "prereg": "docs/prereg/RETRAIN_2026-12-16.md"}, "n_feats": len(FEATS), "label": "y21", "ts": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+    log(f"seed {seed} saved {k.sum():,} preds")
+
+def boot_diff(per, nb=2000):
+    return W.boot(per, nb)
+
+def prod_list(f, col):
+    f = f.assign(ra=f[col] / f.atr_pct14.clip(lower=0.01)).sort_values(["fdate", "ra"], ascending=[True, False])
+    return f.groupby("fdate", group_keys=False).apply(lambda g: g.drop_duplicates("sector").head(10))
+
+def evaluate():
+    d = load(with_feats=False)
+    ev = d[d.y21.notna() & (d.log_dv20 >= W.FLOOR)].copy()
+    seeds = [7, 11, 23]
+    for s in seeds:
+        p = pd.read_parquet(os.path.join(OUTD, f"xgb_A_s{s}.parquet")).rename(columns={"pred": f"p{s}"}); ev = ev.merge(p, on=["fdate", "symbol"], how="left")
+    old = pd.read_parquet(os.path.join(ROOT, "validation", "wf_preds", "xgb_A.parquet")).rename(columns={"pred": "p_old"}); ev = ev.merge(old, on=["fdate", "symbol"], how="left")
+    ev["p_ens"] = ev[[f"p{s}" for s in seeds]].mean(axis=1); ev["p_mom"] = ev.r_12_1
+    ev["y"] = ev.y21; ev["raw"] = ev.r_o1_c21; ev["spy"] = ev.spy_ret_21; ev["mae"] = ev.mae_21
+    ev = ev[ev.p7.notna()]
+    wf = ev[(ev.fdate < W.ACCEPT_FROM) & (ev.daily == 0)]; acc = ev[ev.fdate >= W.ACCEPT_FROM]
+    res = {"prereg": "docs/prereg/RETRAIN_2026-12-16.md", "dataset_built": json.load(open(os.path.join(ROOT, "results", "dataset_meta.json"))).get("built"), "ts": time.strftime("%Y-%m-%d %H:%M"),
+           "rows_wf": int(len(wf)), "rows_accept": int(len(acc)), "accept_dates": [str(acc.fdate.min().date()), str(acc.fdate.max().date())], "accept_n_dates": int(acc.fdate.nunique())}
+    def summ(f, col):
+        s = W.screening(f.assign(pred=f[col])); sel = W.selections(f.assign(pred=f[col]), 21)["top10_ra_sector"]
+        return {"ic": s["ic_mean"], "ic_ci": s["ic_ci"], "ic_pos_share": s["ic_pos_share"], "dates": s["dates"], "ra10_excess_pct": sel["excess_mean_pct"], "ra10_excess_ci_pct": sel["excess_ci_pct"], "ra10_vs_spy_pct": sel["vs_spy_pct"]}
+    for era, f in (("wf_2016_25", wf), ("accept_forward", acc)):
+        res[era] = {c: summ(f, c) for c in ["p7", "p11", "p23", "p_ens", "p_mom"]}
+        yr = {}
+        for c in ["p7", "p_ens", "p_mom"]:
+            ic = f.groupby("fdate")[[c, "y"]].apply(lambda g: spearmanr(g[c], g.y).correlation if len(g) > 30 else np.nan).dropna()
+            yr[c] = {str(k): round(float(v), 4) for k, v in ic.groupby(ic.index.year).mean().items()}
+        res[era]["ic_by_year"] = yr
+        # paired vs 12-1 momentum, production lists
+        for c in ["p7", "p_ens"]:
+            a = prod_list(f, c).groupby("fdate").y.mean(); b = prod_list(f, "p_mom").groupby("fdate").y.mean(); both = a.index.intersection(b.index); diff = (a[both] - b[both])
+            res[era][f"paired_{c}_minus_mom121_pct"] = {"mean": float(diff.mean() * 100), "ci": [x * 100 for x in boot_diff(diff)], "dates": int(len(diff))}
+    # before / after on shared rows (v1 saved preds vs new seed 7)
+    sh = wf[wf.p_old.notna()]
+    rho = sh.groupby("fdate")[["p_old", "p7"]].apply(lambda g: spearmanr(g.p_old, g.p7).correlation).dropna()
+    res["before_after"] = {"shared_rows": int(len(sh)), "v1_rows_wf": int(old[(old.fdate < W.ACCEPT_FROM)].shape[0]), "old": summ(sh, "p_old"), "new_s7": summ(sh, "p7"), "new_ens": summ(sh, "p_ens"),
+                           "pred_rank_rho_median": float(rho.median()), "pred_rank_rho_p10": float(rho.quantile(0.1))}
+    res["before_after"]["d_ic"] = res["before_after"]["new_s7"]["ic"] - res["before_after"]["old"]["ic"]
+    # seed spread
+    def seed_spread(f):
+        rr = []; ov = []
+        for fd, g in f.groupby("fdate"):
+            for i, j in ((7, 11), (7, 23), (11, 23)):
+                rr.append(spearmanr(g[f"p{i}"], g[f"p{j}"]).correlation)
+            tops = {s: set(prod_list(g, f"p{s}").symbol) for s in seeds}
+            ov += [len(tops[i] & tops[j]) / 10 for i, j in ((7, 11), (7, 23), (11, 23))]
+        return {"rank_rho_mean": float(np.nanmean(rr)), "rank_rho_p10": float(np.nanpercentile(rr, 10)), "top10_overlap_mean": float(np.mean(ov)), "top10_picks_swapped_mean": float(10 * (1 - np.mean(ov)))}
+    res["seed_spread"] = {"wf_2016_25_sample": seed_spread(wf[wf.fdate.isin(np.sort(wf.fdate.unique())[::4])]), "accept_forward": seed_spread(acc)}
+    ba = res["before_after"]; fw = res["accept_forward"]
+    res["bars"] = {"R1_reproduce": bool(abs(ba["d_ic"]) <= 0.005 and ba["pred_rank_rho_median"] >= 0.80),
+                   "R2_forward_excess_pos": bool(fw["p_ens"]["ra10_excess_pct"] > 0),
+                   "R3_forward_beats_mom121": bool(fw["paired_p_ens_minus_mom121_pct"]["ci"][0] > 0)}
+    json.dump(res, open(RES, "w"), indent=1, default=float); log(json.dumps(res["bars"])); log(f"wrote {RES}")
+
+if __name__ == "__main__":
+    if sys.argv[1] == "fit": fit(int(sys.argv[2]))
+    else: evaluate()
