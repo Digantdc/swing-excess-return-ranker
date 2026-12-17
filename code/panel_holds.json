@@ -1,0 +1,9 @@
+{
+ "_doc": "Symbols code/refresh_panel.py must not extend while the cockpit store's own series is wrong: a guard trip where the store agrees with the panel ('same') is held, never appended. A hold releases itself once the store is re-seeded (the trip then reads 'rescaled' and the panel is rescaled to match). Remove an entry only on the owner's word that the move is genuine. Added 2026-12-17 (data-quality audit, lane dq-m022-panel).",
+ "holds": {
+  "CTVA": {
+   "since": "2026-10-01",
+   "reason": "store's 2026-10-01 spin-off gap 77.65 -> 12.57 (-83.8%) is unadjusted; TradingView's split-adjusted history has adjusted it (pre-gap store/TV close ratio 6.665 on 2026-12-17, TV's own move that day +7.9%); the bar_repair re-seed awaits the owner's OK"
+  }
+ }
+}

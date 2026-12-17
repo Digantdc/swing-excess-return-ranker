@@ -25,7 +25,10 @@ if [ "${SKIP_CLOSE_GATE:-0}" != "1" ]; then
 fi
 # data/panel.parquet links to the M-021 panel. M-021's daily job used to extend it each night; that job was retired
 # 2026-10-26 (D-007) and the panel froze at 2026-10-23, so M-022 now runs the same idempotent refresh step itself.
-"$PY" "$DIR/../swing-odds-model/code/refresh_panel.py" || echo "$(ts) WARN refresh_panel failed — scoring the panel as it stands"
+# Since 2026-12-17 it runs its OWN copy, code/refresh_panel.py: a store-confirmed >40% move appends, a split re-seed
+# rescales the panel history, a symbol awaiting a store repair is held and logged (results/monitoring/panel_refresh.json).
+# The swing-odds-model copy skipped every >40% mover without moving its reference, freezing 51 names (09-25..12-15).
+"$PY" "$DIR/code/refresh_panel.py" || echo "$(ts) WARN refresh_panel failed — scoring the panel as it stands"
 HAVE=$("$PY" -c "import pandas as pd; d=pd.read_parquet('data/panel.parquet', columns=['date']); print(str(d.date.max().date()))")
 DONE=$("$PY" -c "import json,os; print(json.load(open('results/scores_meta.json')).get('as_of','') if os.path.exists('results/scores_meta.json') else '')")
 if [ "$DONE" = "$HAVE" ] && [ "${FORCE_RUN:-0}" != "1" ]; then echo "$(ts) already scored $HAVE"; exit 0; fi
