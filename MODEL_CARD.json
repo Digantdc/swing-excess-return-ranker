@@ -28,10 +28,14 @@
   "horizon": "21 sessions (weekly entries, overlapping tranches)",
   "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300), trained \u2265$2M/day incl. recovered delistings 2016\u2192; 21 non-US markets \u2265USD 5M/day, \u2265USD 1, survivor-only 2016\u2192",
   "used_for": [
-   "25% momentum sleeve \u2014 swing candidates (rank use)",
+   "Research only (D-024): a candidate list read beside a plain 12-1 momentum list \u2014 do not trade it alone",
    "Model Hub \u00b7 Outputs"
   ],
   "perf": [
+   [
+    "US top 10 per 21-session entry, dead-company earnings inputs fixed (D-024)",
+    "+0.78% (\u22120.06 to +1.73); unseen 15 months \u22120.27% (\u22121.97 to +1.45); live \u22123.28% after costs"
+   ],
    [
     "US rank IC (WF 2016\u201325)",
     "+0.0244 [+0.0067, +0.0435]"
@@ -54,7 +58,7 @@
  "horizon_sessions": 21,
  "benchmark": "SPY (India/Korea shadow: local index)",
  "target_return": null,
- "status": "research (US list) \u2014 FIT WITH CONDITIONS; registered tests S1, S3, S4 not met; non-US blocs in SHADOW",
+ "status": "research (US list, owner decision D-024) \u2014 do not trade alone: no proven gain over a plain 12-1 momentum list, shown beside it; decide again 2027-03-16. FIT WITH CONDITIONS; registered tests S1, S3, S4 not met; non-US blocs in SHADOW",
  "owner": "Digant",
  "created": "2026-09-09",
  "version": "v2",
@@ -1184,7 +1188,8 @@
     "use": "none"
    }
   },
-  "rating_book_note": "Hedged 50-name book, 2016\u20132025, net of 25 bp: Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257%. NOT FIT as a book, long-only or S&P-hedged. The picks still beat the hedged average stock by 12.3 points a year [+0.4, +24.2]."
+  "rating_book_note": "Hedged 50-name book, 2016\u20132025, net of 25 bp: Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257%. NOT FIT as a book, long-only or S&P-hedged. The picks still beat the hedged average stock by 12.3 points a year [+0.4, +24.2].",
+  "next_review": "2027-03-16 \u2014 D-024: decide the US research list again at the quarterly re-check, when the settled live sample has about doubled"
  },
  "artifacts": {
   "walkforward": "results/walkforward_m022.json",
@@ -2280,9 +2285,19 @@
     }
    ],
    "n_rows": 20
+  },
+  "tag": "research list \u2014 do not trade alone",
+  "banner": "Research list \u2014 do not trade it alone (D-024). Once dead-company earnings inputs are fixed its top 10 gained 0.78% per 21-session entry (range \u22120.06 to +1.73; about zero in 2021\u201325), \u22120.27% on the 15 months it never saw (\u22121.97 to +1.45), and it shows no proven gain over the plain 12-1 momentum list beside it; the live picks lost 3.28% on average after costs. Decided again on 16 March 2027.",
+  "compare": {
+   "file": "results/scores_meta.json",
+   "key": "bench_mom121_picks",
+   "as_of_key": "as_of",
+   "label": "Beside it: plain 12-1 momentum list (same universe, date and rules)",
+   "short": "12-1 momentum",
+   "note": "The same pre-registered selection applied to the 12-month return skipping the last month, over ATR: at least $10M a day, close at least $5, one name per sector, top 10, written by the scorer on the same night. The research list has not beaten this plain list (D-024); the monitor's rolling paired comparison (vs_mom121_rolling) scores both forward."
   }
  },
- "outputs_note": "The table above is the US production list (results/scores_today.csv). The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). On 2026-09-17 only India and Korea published a list; both are SHADOW, unhaircut for survivorship, and never a book.",
+ "outputs_note": "The table above is the US research list (results/scores_today.csv): do not trade it alone (owner decision D-024, 2026-12-17); the plain 12-1 momentum list for the same night (results/scores_meta.json bench_mom121_picks) is shown beside it. The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). On 2026-09-17 only India and Korea published a list; both are SHADOW, unhaircut for survivorship, and never a book.",
  "monitoring": {
   "psi_max": 0.0027,
   "status": "ok",
@@ -2358,5 +2373,16 @@
     "direction": "~"
    }
   ]
+ },
+ "research_hold": {
+  "decision": "D-024",
+  "date": "2026-12-17",
+  "by": "owner (chat, 2026-12-17)",
+  "outcome": "kept in research, shown beside a plain 12-1 momentum list, labelled do not trade alone",
+  "evidence": "Top-10 gain 0.78% per 21-session entry once the earnings inputs that were blank for every company that later died are fixed (range -0.06 to +1.73; about zero in 2021-25); -0.27% on the 15 unseen months (-1.97 to +1.45); no proven gain over plain 12-month momentum; live picks -3.28% after costs.",
+  "beside": "results/scores_meta.json bench_mom121_picks (written by code/score_m022.py on the same night)",
+  "next_review": "2027-03-16",
+  "why_then": "the quarterly re-check (cadence.next_retrain) roughly doubles the settled live sample",
+  "not_changed": "the champion, the selection rule, the nightly scorer and its logs, the monitor (including vs_mom121_rolling) and the non-US SHADOW lists"
  }
 }

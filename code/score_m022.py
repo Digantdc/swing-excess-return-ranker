@@ -42,7 +42,7 @@ def thesis(r):
     if r.ear_recent == 1: bits.append("earnings within 10 days")
     if pd.notna(r.exp_days_to_earn) and r.exp_days_to_earn <= 21: bits.append(f"next earnings expected in ~{int(r.exp_days_to_earn)}d")
     bits = [b for b in bits if b]
-    return "SHADOW — unvalidated candidate list (validation: FIT WITH CONDITIONS as one input, NOT FIT as a book; does not beat 12-1 momentum). " + s + ("; " + ", ".join(bits) if bits else "") + ". Hold 21 sessions; enter near the close."
+    return "RESEARCH — do not trade alone (D-024): no proven gain over the plain 12-1 momentum list shown beside it (validation: FIT WITH CONDITIONS as one input, NOT FIT as a book). " + s + ("; " + ", ".join(bits) if bits else "") + ". Scored as an entry near the next close, held 21 sessions."
 out["thesis"] = out.apply(thesis, axis=1)
 cols = ["symbol", "name", "sector", "pick", "rank_ra", "rank_raw", "rank_pct", "score", "score_ra", "screen", "eligible", "close", "stop_pct", "gap_veto_pct", "atr_pct14", "dvol_m", "mcap_b", "rs_1m", "rs_3m", "px_52wh", "px_sma200", "beta_63", "sue", "share_chg_yoy", "buyback_ttm", "abn_vol_ear", "exp_days_to_earn", "thesis"]
 out = out.sort_values(["pick", "rank_ra"], ascending=[False, True]); out[cols].to_csv(os.path.join(ROOT, "results", "scores_today.csv"), index=False)
