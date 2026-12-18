@@ -90,6 +90,7 @@ def psi_panel(mon, arc, sc, as_of):
 def rolling_mom(log):
     rows = []
     for v in log["vintages"]:
+        if not v.get("matured"): continue    # set by monitor_m022: 21 sessions after the list date (2026-12-18; early stop-outs alone biased this down)
         a = [p["ret"] for p in v["picks"] if p.get("settled")]; b = [p["ret"] for p in v.get("mom121", []) if p.get("settled")]
         s = [p["ret"] - (p.get("spy_now") or 0) for p in v["picks"] if p.get("settled")]
         if a: rows.append({"as_of": pd.Timestamp(v["as_of"]), "champ": np.mean(a), "mom": np.mean(b) if b else np.nan, "vs_spy": np.mean(s)})

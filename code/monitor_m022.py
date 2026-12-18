@@ -43,12 +43,14 @@ def settle(v):
         s0 = spy.reindex([b.date.iloc[0]]).iloc[0] if b.date.iloc[0] in spy.index else np.nan; s1 = spy.reindex([b.date.iloc[min(20, len(b) - 1)]]).iloc[0] if b.date.iloc[min(20, len(b) - 1)] in spy.index else np.nan
         p["entry_open"] = E; p["sessions"] = int(len(b)); p["ret_now"] = float(b.close.iloc[-1] / E - 1); p["spy_now"] = float(s1 / s0 - 1) if not (np.isnan(s0) or np.isnan(s1)) else None
         if out: p["ret"], p["exit_k"], p["stopped"], p["settled"] = float(out[0]), int(out[1]), bool(out[2]), True
-for v in log["vintages"]: settle(v)
+for v in log["vintages"]:    # matured = 21 sessions after the list date have passed; outcomes count matured lists only (2026-12-18: stop-outs settle early and winners do not, so unmatured lists biased the outcome down)
+    settle(v); v["matured"] = int((dates > np.datetime64(pd.Timestamp(v["as_of"]))).sum()) >= 21
 json.dump(log, open(log_p, "w"), indent=1)
-rows = [{"as_of": v["as_of"], **p} for v in log["vintages"] for p in v["picks"] if p.get("settled")]; outcome = {}
-rows_m = [{"as_of": v["as_of"], **p} for v in log["vintages"] for p in v.get("mom121", []) if p.get("settled")]
+rows = [{"as_of": v["as_of"], **p} for v in log["vintages"] if v.get("matured") for p in v["picks"] if p.get("settled")]; outcome = {}
+early = sum(1 for v in log["vintages"] if not v.get("matured") for p in v["picks"] if p.get("settled"))
+rows_m = [{"as_of": v["as_of"], **p} for v in log["vintages"] if v.get("matured") for p in v.get("mom121", []) if p.get("settled")]
 if rows:
-    oc = pd.DataFrame(rows); outcome = {"settled": int(len(oc)), "vintages": int(oc.as_of.nunique()), "mean_net_pct": float(oc.ret.mean() * 100), "median_pct": float(oc.ret.median() * 100), "share_pos": float((oc.ret > 0).mean()), "stopped_share": float(oc.stopped.mean()), "vs_spy_pct": float((oc.ret - oc.spy_now.fillna(0)).mean() * 100)}
+    oc = pd.DataFrame(rows); outcome = {"settled": int(len(oc)), "vintages": int(oc.as_of.nunique()), "mean_net_pct": float(oc.ret.mean() * 100), "median_pct": float(oc.ret.median() * 100), "share_pos": float((oc.ret > 0).mean()), "stopped_share": float(oc.stopped.mean()), "vs_spy_pct": float((oc.ret - oc.spy_now.fillna(0)).mean() * 100), "basis": "lists that have run their 21 sessions", "early_stopouts_excluded": int(early)}
     if rows_m:    # paired by vintage: champion picks minus the 12-1 momentum picks, same entry/hold/stop rules
         om = pd.DataFrame(rows_m); pv = oc.groupby("as_of").ret.mean(); pm = om.groupby("as_of").ret.mean(); both = pv.index.intersection(pm.index)
         outcome.update({"mom121_settled": int(len(om)), "mom121_mean_net_pct": float(om.ret.mean() * 100), "vs_mom121_pct": float((pv[both] - pm[both]).mean() * 100) if len(both) else None, "paired_vintages": int(len(both))})
@@ -58,7 +60,7 @@ try:    # C5 (REVAL-2 2026-12-16): scores archive, settled-vintage rank IC, PSI 
 except Exception as e: c5 = {"error": f"{type(e).__name__}: {e}"}
 if c5.get("settled_ic", {}).get("two_full_quarters_negative"): raise_("AMBER", "retrain_trigger", "settled-vintage rank IC negative in two consecutive full quarters — the card's retrain trigger")
 rec = {"as_of": meta["as_of"], "verdict": verdict, "alerts": alerts, "scored": meta["scored"], "eligible": meta["eligible"], "top30": top30, "overlap_prev": overlap, "rank_rho_prev": rho_prev, "note": notes.get(meta["as_of"]), "outcomes": outcome, "mom121_today": meta.get("bench_mom121_picks", []), "regime": meta.get("regime"), "champion": meta["champion"], "c5": c5, "ts": time.strftime("%Y-%m-%d %H:%M"),
-       "triggers": {"stale": "RED — do not use the list", "coverage<90%": "AMBER — inspect the panel refresh", "score rank rho vs previous session<0.5": "AMBER — inspect the panel refresh (top-30 overlap is informational: baseline 27%/day under the score/ATR rule)", "settled net return CI<0 (n>=60)": "RED — suspend + retrain", "retrain": "quarterly, or two consecutive quarters of negative walk-forward IC on settled vintages", "settled-vintage IC < 0 in two consecutive full quarters": "AMBER — retrain trigger (c5.settled_ic)", "note on the outcomes RED": "it tests the ABSOLUTE net return of the picks with an iid CI over overlapping daily vintages; the model targets excess return — read c5.vs_mom121_rolling and c5.settled_ic beside it"}}
+       "triggers": {"stale": "RED — do not use the list", "coverage<90%": "AMBER — inspect the panel refresh", "score rank rho vs previous session<0.5": "AMBER — inspect the panel refresh (top-30 overlap is informational: baseline 27%/day under the score/ATR rule)", "settled net return CI<0 (n>=60)": "RED — suspend + retrain", "retrain": "quarterly, or two consecutive quarters of negative walk-forward IC on settled vintages", "settled-vintage IC < 0 in two consecutive full quarters": "AMBER — retrain trigger (c5.settled_ic)", "note on the outcomes RED": "matured lists only since 2026-12-18; it tests the ABSOLUTE net return of the picks with an iid CI over overlapping daily vintages; the model targets excess return — read c5.vs_mom121_rolling and c5.settled_ic beside it"}}
 json.dump(rec, open(os.path.join(MON, "latest.json"), "w"), indent=1)
 with open(hist_p, "a") as f: f.write(json.dumps({k: rec[k] for k in ("as_of", "verdict", "scored", "eligible", "top30", "overlap_prev", "rank_rho_prev", "note", "outcomes", "mom121_today", "c5", "ts")}) + "\n")
 print(f"monitor {meta['as_of']}: {verdict} | scored {meta['scored']} eligible {meta['eligible']} overlap {overlap} outcomes {outcome} alerts {[a['code'] for a in alerts]}")

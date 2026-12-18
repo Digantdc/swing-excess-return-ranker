@@ -34,7 +34,7 @@
   "perf": [
    [
     "US top 10 per 21-session entry, dead-company earnings inputs fixed (D-024)",
-    "+0.78% (\u22120.06 to +1.73); unseen 15 months \u22120.27% (\u22121.97 to +1.45); live \u22123.28% after costs"
+    "+0.78% (\u22120.06 to +1.73); unseen 15 months \u22120.27% (\u22121.97 to +1.45); live (lists that ran 21 sessions) \u22122.9% after costs, 0.4\u20130.9 pt behind SPY"
    ],
    [
     "US rank IC (WF 2016\u201325)",
@@ -2287,7 +2287,7 @@
    "n_rows": 20
   },
   "tag": "research list \u2014 do not trade alone",
-  "banner": "Research list \u2014 do not trade it alone (D-024). Once dead-company earnings inputs are fixed its top 10 gained 0.78% per 21-session entry (range \u22120.06 to +1.73; about zero in 2021\u201325), \u22120.27% on the 15 months it never saw (\u22121.97 to +1.45), and it shows no proven gain over the plain 12-1 momentum list beside it; the live picks lost 3.28% on average after costs. Decided again on 16 March 2027.",
+  "banner": "Research list \u2014 do not trade it alone (D-024). Once dead-company earnings inputs are fixed its top 10 gained 0.78% per 21-session entry (range \u22120.06 to +1.73; about zero in 2021\u201325), \u22120.27% on the 15 months it never saw (\u22121.97 to +1.45), and it shows no proven gain over the plain 12-1 momentum list beside it; on the lists that have run their 21 sessions the live picks lost 2.9% after costs, 0.4 to 0.9 pt behind SPY (SPY itself fell; no measurable edge either way). Decided again on 16 March 2027.",
   "compare": {
    "file": "results/scores_meta.json",
    "key": "bench_mom121_picks",
@@ -2299,78 +2299,78 @@
  },
  "outputs_note": "The table above is the US research list (results/scores_today.csv): do not trade it alone (owner decision D-024, 2026-12-17); the plain 12-1 momentum list for the same night (results/scores_meta.json bench_mom121_picks) is shown beside it. The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). On 2026-09-17 only India and Korea published a list; both are SHADOW, unhaircut for survivorship, and never a book.",
  "monitoring": {
-  "psi_max": 0.0027,
+  "psi_max": 0.0005,
   "status": "ok",
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-16",
   "source": "web/data/model_monitor.json"
  },
  "explain": {
   "method": "mean |TreeSHAP| (xgboost pred_contribs) of the 3-seed mean of the saved boosters; direction = sign of the Spearman correlation between the input rank and its SHAP value",
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-13",
   "scope": "global G_pooled boosters (non-US SHADOW lists, 22 markets)",
-  "fit": "models/global_G_pooled_s*.ubj (trained through 2026-10-23)",
-  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-11-27)",
+  "fit": "models/global_G_pooled_s*.ubj (trained through 2026-11-12)",
+  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-12-11)",
   "note": "US list not explained: the champion xgb_A is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
   "features": [
    {
     "name": "f_log_price",
-    "importance": 0.002629,
-    "share_pct": 9.1,
-    "direction": "\u2212"
-   },
-   {
-    "name": "f_ew_r_63d",
-    "importance": 0.002374,
-    "share_pct": 8.2,
-    "direction": "~"
-   },
-   {
-    "name": "f_beta_63",
-    "importance": 0.001598,
-    "share_pct": 5.5,
-    "direction": "+"
-   },
-   {
-    "name": "f_px_sma50",
-    "importance": 0.001475,
-    "share_pct": 5.1,
+    "importance": 0.002221,
+    "share_pct": 9.0,
     "direction": "\u2212"
    },
    {
     "name": "f_idio_vol_63",
-    "importance": 0.001437,
+    "importance": 0.00161,
+    "share_pct": 6.5,
+    "direction": "\u2212"
+   },
+   {
+    "name": "f_beta_63",
+    "importance": 0.001278,
+    "share_pct": 5.2,
+    "direction": "+"
+   },
+   {
+    "name": "f_n_names",
+    "importance": 0.00123,
     "share_pct": 5.0,
     "direction": "\u2212"
    },
    {
-    "name": "f_n_names",
-    "importance": 0.000989,
-    "share_pct": 3.4,
+    "name": "f_px_sma50",
+    "importance": 0.001012,
+    "share_pct": 4.1,
     "direction": "\u2212"
    },
    {
-    "name": "f_hist_days",
-    "importance": 0.000913,
-    "share_pct": 3.2,
+    "name": "f_ew_r_63d",
+    "importance": 0.00096,
+    "share_pct": 3.9,
+    "direction": "~"
+   },
+   {
+    "name": "f_ew_vol_21",
+    "importance": 0.000812,
+    "share_pct": 3.3,
     "direction": "\u2212"
    },
    {
     "name": "f_amihud_21",
-    "importance": 0.000787,
-    "share_pct": 2.7,
+    "importance": 0.00076,
+    "share_pct": 3.1,
     "direction": "+"
    },
    {
-    "name": "f_breadth_200",
-    "importance": 0.000773,
-    "share_pct": 2.7,
-    "direction": "~"
+    "name": "f_hist_days",
+    "importance": 0.000745,
+    "share_pct": 3.0,
+    "direction": "\u2212"
    },
    {
-    "name": "f_ew_dd_252",
-    "importance": 0.00076,
-    "share_pct": 2.6,
-    "direction": "~"
+    "name": "f_sec_breadth_50",
+    "importance": 0.000742,
+    "share_pct": 3.0,
+    "direction": "\u2212"
    }
   ]
  },
@@ -2379,7 +2379,7 @@
   "date": "2026-12-17",
   "by": "owner (chat, 2026-12-17)",
   "outcome": "kept in research, shown beside a plain 12-1 momentum list, labelled do not trade alone",
-  "evidence": "Top-10 gain 0.78% per 21-session entry once the earnings inputs that were blank for every company that later died are fixed (range -0.06 to +1.73; about zero in 2021-25); -0.27% on the 15 unseen months (-1.97 to +1.45); no proven gain over plain 12-month momentum; live picks -3.28% after costs.",
+  "evidence": "Top-10 gain 0.78% per 21-session entry once the earnings inputs that were blank for every company that later died are fixed (range -0.06 to +1.73; about zero in 2021-25); -0.27% on the 15 unseen months (-1.97 to +1.45); no proven gain over plain 12-month momentum; live picks -2.9% after costs on lists that ran 21 sessions (0.4 to 0.9 pt behind SPY).",
   "beside": "results/scores_meta.json bench_mom121_picks (written by code/score_m022.py on the same night)",
   "next_review": "2027-03-16",
   "why_then": "the quarterly re-check (cadence.next_retrain) roughly doubles the settled live sample",
