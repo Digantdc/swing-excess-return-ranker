@@ -4,6 +4,7 @@ data/*.parquet
 data/mkt/
 validation/wf_preds/
 validation/retrain_2026q4/
+validation/clean_2026q4/
 validation/global_preds/
 # caches (the 77MB B2 panel-matrix cache was removed from history on 2026-09-24)
 state/b2_cache/

@@ -3,7 +3,7 @@
 of backtest overfitting and deflated Sharpe across every configuration's per-date production-selection series.
 Reads validation/wf_preds/*.parquet + dataset; writes results/calibration_m022.json, results/lift_bands_<config>.json,
 results/pbo_m022.json, results/CALIBRATION_M022.md."""
-import json, os, itertools, time
+import json, os, itertools, sys, time
 import numpy as np, pandas as pd
 from scipy.stats import norm, skew, kurtosis
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PRED = os.path.join(ROOT, "validation", "wf_preds"); RES = os.path.join(ROOT, "results")
@@ -11,6 +11,7 @@ FLOOR = float(np.log(1e7)); BINS = [0.005, 0.01, 0.02, 0.05, 0.10, 0.20, 1.0]; S
 ds = pd.read_parquet(os.path.join(ROOT, "data", "dataset_m022.parquet"), columns=["fdate", "symbol", "y21", "r_o1_c21", "spy_ret_21", "atr_pct14", "sector", "log_dv20", "daily", "matured_21"])
 ds = ds[(ds.matured_21 == 1) & ds.y21.notna()]; ds["fyear"] = ds.fdate.dt.year
 wf = json.load(open(os.path.join(RES, "walkforward_m022.json"))); cfgs = [c for c in wf if os.path.exists(os.path.join(PRED, f"{c}.parquet"))]
+ONLY = [c for c in sys.argv[1:] if c in cfgs]; cfgs = ONLY or cfgs          # named configurations: refresh their bands and calibration only, no PBO
 calib = {}; series = {}
 for c in cfgs:
     d = ds.merge(pd.read_parquet(os.path.join(PRED, f"{c}.parquet")), on=["fdate", "symbol"]); fl = d[d.log_dv20 >= FLOOR].copy()
@@ -33,7 +34,9 @@ for c in cfgs:
     json.dump({"config": c, "bands": bands}, open(os.path.join(RES, f"lift_bands_{c}.json"), "w"), indent=1)
     mono = sum(v["monotone"] for v in yrs.values()); calib[c] = {"years": yrs, "summary": {"years_monotone": mono, "n_years": len(yrs), "median_d10_d1_pct": float(np.median([v["d10_d1_pct"] for v in yrs.values()])), "min_d10_d1_pct": float(min(v["d10_d1_pct"] for v in yrs.values())), "rank_valid": bool(mono >= len(yrs) * 0.6 and min(v["d10_d1_pct"] for v in yrs.values()) > -0.5)}, "bands": bands}
     print(f"{c}: monotone {mono}/{len(yrs)} d10-d1 med {calib[c]['summary']['median_d10_d1_pct']:+.2f}% min {calib[c]['summary']['min_d10_d1_pct']:+.2f}% | top1% excess med {bands[1]['excess_median_pct']:+.2f}% min {bands[1]['excess_min_pct']:+.2f}%", flush=True)
+if ONLY: calib = {**json.load(open(os.path.join(RES, "calibration_m022.json"))), **calib}
 json.dump(calib, open(os.path.join(RES, "calibration_m022.json"), "w"), indent=1, default=str)
+if ONLY: sys.exit(0)
 S = pd.DataFrame(series).dropna(how="all"); S = S.loc[:, S.notna().mean() > 0.95].dropna(); names = list(S.columns); n = len(S); nb = 8; blocks = np.array_split(np.arange(n), nb); logits = []
 for comb in itertools.combinations(range(nb), nb // 2):
     isx = np.concatenate([blocks[i] for i in comb]); oos = np.concatenate([blocks[i] for i in range(nb) if i not in comb]); best = S.iloc[isx].mean().idxmax(); r = (S.iloc[oos].mean().rank() / (len(names) + 1))[best]; logits.append(float(np.log(r / (1 - r))))

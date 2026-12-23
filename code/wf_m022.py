@@ -18,6 +18,9 @@ DS_PATH = os.environ.get("DS", os.path.join(ROOT, "data", "dataset_m022.parquet"
 PRED_DIR = os.path.join(ROOT, "validation", "wf_preds"); os.makedirs(PRED_DIR, exist_ok=True)
 OOS_YEARS = list(range(int(os.environ.get("OOS_FROM", 2016)), 2026)); ACCEPT_FROM = "2025-09-01"; PURGE_DAYS = 90
 FLOOR = float(np.log(1e7)); COST = 0.0025; SEED = 7
+# log_price is the split-adjusted close, so an old value contains every later split; the other seven are blank for companies that later died
+# (sp500-dashboard/docs/revalidation/VARIABLES_2026-12.md). Kept in the dataset for the scorer's context columns, never a model input.
+LOOKAHEAD = ("log_price", "days_since_earn", "exp_days_to_earn", "earn_window", "earn_recent", "earn_covered", "ins_net_90", "ins_nbuy_90")
 META_COLS = {"fdate", "symbol", "sector", "daily", "entry_open", "entry_gap", "matured_21", "matured_42", "n_fwd_bars", "dv20_med", "hist_days", "n_names", "mcap_pit"}
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 _DS = {}
@@ -141,7 +144,9 @@ def configs(d):
          # ---- chain 2 (added after Lane F2, 2026-09-09 16:10, before any chain-2 result): parsimony core and the XBRL-era window
          "xgb_core31": dict(kind="xgb_reg", feats=CORE31), "xgb_core31_from2011": dict(kind="xgb_reg", feats=CORE31, train_from="2011-01-01"), "ridge_core31": dict(kind="ridge", feats=CORE31),
          "xgb_AEF_from2011": dict(kind="xgb_reg", feats=AEF, train_from="2011-01-01"), "xgbrank_core31": dict(kind="xgbrank", feats=CORE31),
-         "xgb_AEF_seed11": dict(kind="xgb_reg", feats=AEF, seed=11), "xgb_AEF_seed23": dict(kind="xgb_reg", feats=AEF, seed=23), "xgb_AEF_deep6": dict(kind="xgb_reg", feats=AEF, depth=6), "xgb_AEF_1000t": dict(kind="xgb_reg", feats=AEF, n_estimators=1000)}
+         "xgb_AEF_seed11": dict(kind="xgb_reg", feats=AEF, seed=11), "xgb_AEF_seed23": dict(kind="xgb_reg", feats=AEF, seed=23), "xgb_AEF_deep6": dict(kind="xgb_reg", feats=AEF, depth=6), "xgb_AEF_1000t": dict(kind="xgb_reg", feats=AEF, n_estimators=1000),
+         # ---- served since 2026-12-23 (VAR1): block A without the inputs that carry the future
+         "xgb_A86": dict(kind="xgb_reg", feats=[f for f in A if f not in LOOKAHEAD])}
     return C
 def main():
     d = load(); C = configs(d); names = sys.argv[1:] or list(C); res = json.load(open(OUT)) if os.path.exists(OUT) else {}

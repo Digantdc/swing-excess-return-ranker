@@ -54,7 +54,11 @@ if rows:
     if rows_m:    # paired by vintage: champion picks minus the 12-1 momentum picks, same entry/hold/stop rules
         om = pd.DataFrame(rows_m); pv = oc.groupby("as_of").ret.mean(); pm = om.groupby("as_of").ret.mean(); both = pv.index.intersection(pm.index)
         outcome.update({"mom121_settled": int(len(om)), "mom121_mean_net_pct": float(om.ret.mean() * 100), "vs_mom121_pct": float((pv[both] - pm[both]).mean() * 100) if len(both) else None, "paired_vintages": int(len(both))})
-    if len(oc) >= 60 and oc.ret.mean() + 1.96 * oc.ret.std() / np.sqrt(len(oc)) < 0: raise_("RED", "outcomes", f"settled mean net return {oc.ret.mean()*100:+.2f}% with CI below zero — suspend and retrain")
+    # every list is stamped with the fit that made it. A replaced fit's lists keep the red light on until the served fit has 60 settled picks of its own.
+    oc["fit"] = oc.as_of.map({v["as_of"]: v.get("champion") for v in log["vintages"]}); own = oc[oc.fit == meta["champion"]]; judged = own if len(own) >= 60 else oc
+    outcome["by_fit"] = {k: {"settled": int(len(g)), "vintages": int(g.as_of.nunique()), "first": g.as_of.min(), "last": g.as_of.max(), "mean_net_pct": float(g.ret.mean() * 100), "vs_spy_pct": float((g.ret - g.spy_now.fillna(0)).mean() * 100)} for k, g in oc.groupby("fit")}
+    old_fits = sorted(set(judged.fit) - {meta["champion"]})
+    if len(judged) >= 60 and judged.ret.mean() + 1.96 * judged.ret.std() / np.sqrt(len(judged)) < 0: raise_("RED", "outcomes", f"settled mean net return {judged.ret.mean()*100:+.2f}% with CI below zero — " + ("suspend and retrain" if not old_fits else f"mostly lists of the replaced fit {', '.join(old_fits)}; the served fit {meta['champion']} has {len(own)} settled picks so far"))
 try:    # C5 (REVAL-2 2026-12-16): scores archive, settled-vintage rank IC, PSI panel, rolling paired comparison with 12-1 momentum
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import monitor_c5; c5 = monitor_c5.run(MON, sc, meta, panel, dates, log)
 except Exception as e: c5 = {"error": f"{type(e).__name__}: {e}"}

@@ -44,7 +44,8 @@ def log(msg, fn="b2.log"):
 def panel_matrices():
     """Wide float32 matrices O/H/L/C indexed [symbol, session] from 2015-01 on."""
     cache = os.path.join(CACHE, "panel_mat.npz")
-    if os.path.exists(cache):
+    # A cache older than the panel mixes two split-adjustment bases: SNDK's 10-for-1 (2026-12-01) made three trades read 12x on 2026-12-23.
+    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(PANEL):
         z = np.load(cache, allow_pickle=True)
         return (list(z["syms"]), pd.DatetimeIndex(z["dates"]),
                 z["O"], z["H"], z["L"], z["C"])
