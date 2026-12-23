@@ -14,6 +14,8 @@ last = d.fdate.max(); dd = np.sort(d.loc[d.daily == 1, "fdate"].unique()); keep_
 tr = (d.matured_21 == 1) & d[lab].notna() & (d.fdate >= pd.Timestamp(cfg.get("train_from", "1900-01-01"))) & ((d.daily == 0) | d.fdate.isin(keep_daily))
 X = W.rank_transform(d, feats, by=("fdate", "sector") if cfg.get("sector_neutral") else ("fdate",))
 itr = np.where(tr)[0]; isc = np.where(d.fdate == last)[0]
+from coverage_guard import thin_last_date                               # 2026-12-23: never publish a partial session
+if not os.environ.get("ALLOW_THIN") and (msg := thin_last_date(d.fdate)): log(msg); sys.exit(3)
 log(f"champion {ch['config']} ({kind}, {len(feats)} feats) train {len(itr):,} rows through {d.fdate.iloc[itr].max().date()}; scoring {len(isc)} names at {last.date()}")
 if os.environ.get("QUICK"): cfg = dict(cfg, n_estimators=50)
 from scipy.stats import spearmanr
