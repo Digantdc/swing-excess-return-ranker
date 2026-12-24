@@ -204,7 +204,8 @@ def main(argv=None):
     else:
         end = panel.date.max()
         print("panel already current:", end.date())
-    rec.update(generated_at=time.strftime("%Y-%m-%dT%H:%M:%S"), dry_run=bool(a.dry_run), panel=os.path.realpath(a.panel),
+    rec.update(generated_at=time.strftime("%Y-%m-%dT%H:%M:%S"), dry_run=bool(a.dry_run),
+               panel=os.path.relpath(os.path.realpath(a.panel), os.path.dirname(ROOT)),   # relative: a home path stops the backup
                panel_end=str(end.date()), store_end=str(dash.date.max().date()) if len(dash) else None,
                thin_refused=[str(d.date()) for d in thin.index], holds_listed=sorted(holds),
                seconds=round(time.time() - t0, 1))
