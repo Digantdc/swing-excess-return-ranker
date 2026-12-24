@@ -12,17 +12,17 @@
   ],
   "scope": "multi-country",
   "problem": "Which liquid US names will beat the universe over the next 21 sessions \u2014 ranked weekly for a 10-name swing book held about a month? India and Korea are ranked the same way, in SHADOW.",
-  "method": "xgb_reg on within-date ranks (US: 94 block-A price/volume/regime features, weekly cohorts 2003\u2192, walk-forward 2016\u20132025); non-US: G_pooled, 86 ranks, 22 markets pooled, OOS 2019\u20132025",
-  "inputs": "94 rank-normalised price/volume/regime/structure features (block A only \u2014 the events/XBRL blocks were tested and did not improve the production selection); non-US: 86 of the same ranks, no events and no fundamentals",
+  "method": "xgb_reg on within-date ranks (US: 86 price/volume/regime features, weekly cohorts 2003\u2192, walk-forward 2016\u20132025); non-US: G_pooled, 86 ranks, 22 markets pooled, OOS 2019\u20132025",
+  "inputs": "86 rank-normalised price/volume/regime/structure features (the share-price level, five earnings-date inputs and two insider inputs were removed on 2026-12-23: they carried information from the future); non-US: 86 of the same ranks, no events and no fundamentals",
   "output": "Weekly ranked list; production pick = top-10 by score/ATR, one per sector; lift bands by rank bin (rank-valid only). Non-US output is a SHADOW list for India and Korea only \u2014 relative ranking within one market, unhaircut for survivorship, never a book.",
   "method_name": "XGBoost regressor",
-  "inputs_short": "94 price/volume ranks (86 non-US)",
+  "inputs_short": "86 price/volume ranks (86 non-US)",
   "features": [
-   "Share price level",
    "Distance from all-time high",
    "Overnight return drift (21\u201363d)",
    "12-1 momentum",
-   "Short-term reversal (2\u20135d)"
+   "Short-term reversal (2\u20135d)",
+   "Idiosyncratic volatility (63d)"
   ],
   "output_short": "Weekly top-10: US + SHADOW India/Korea",
   "horizon": "21 sessions (weekly entries, overlapping tranches)",
@@ -33,12 +33,12 @@
   ],
   "perf": [
    [
-    "US top 10 per 21-session entry, dead-company earnings inputs fixed (D-024)",
-    "+0.78% (\u22120.06 to +1.73); unseen 15 months \u22120.27% (\u22121.97 to +1.45); live (lists that ran 21 sessions) \u22122.9% after costs, 0.4\u20130.9 pt behind SPY"
+    "US top 10 per 21-session entry, without the inputs that carried the future",
+    "+0.29% (\u22120.40 to +0.95); unseen 15 months +0.56% (\u22120.54 to +1.59); live lists so far came from the old fit: \u22121.6% a pick after costs over 438 settled picks, level with SPY"
    ],
    [
     "US rank IC (WF 2016\u201325)",
-    "+0.0244 [+0.0067, +0.0435]"
+    "+0.0171 [\u22120.0038, +0.0367]"
    ],
    [
     "Non-US pooled rank IC (OOS 2019\u201325)",
@@ -58,10 +58,10 @@
  "horizon_sessions": 21,
  "benchmark": "SPY (India/Korea shadow: local index)",
  "target_return": null,
- "status": "research (US list, owner decision D-024) \u2014 do not trade alone: no proven gain over a plain 12-1 momentum list, shown beside it; decide again 2027-03-16. FIT WITH CONDITIONS; registered tests S1, S3, S4 not met; non-US blocs in SHADOW",
+ "status": "research (US list, owner decision D-024) \u2014 do not trade alone: no proven gain over a plain 12-1 momentum list or over the average stock, shown beside it; decide again 2027-03-16. FIT WITH CONDITIONS; registered tests S1 to S4 not met; non-US blocs in SHADOW",
  "owner": "Digant",
  "created": "2026-09-09",
- "version": "v2",
+ "version": "v2.1",
  "versions": [
   {
    "v": "v1",
@@ -88,6 +88,19 @@
     "global_champion": "G_pooled",
     "blocs_publishing_lists": 2,
     "fit_cutoff": "2026-08-14"
+   }
+  },
+  {
+   "v": "v2.1",
+   "date": "2026-12-23",
+   "summary": "Clean US refit: eight inputs that carried the future removed (94 \u2192 86); US figures restated; ratings unchanged. The non-US fit still reads the split-adjusted price; its refit is running. Change memo docs/CHG_M-022_2026-12-23_clean_inputs.md.",
+   "metrics": {
+    "us_ic": 0.0171,
+    "us_ra_excess_pct": 0.285,
+    "us_ra_excess_ci": [
+     -0.403,
+     0.945
+    ]
    }
   }
  ],
@@ -124,12 +137,12 @@
  "cadence": {
   "retrain_months": 3,
   "revalidate_months": 12,
-  "last_retrain": "2026-12-16",
+  "last_retrain": "2026-12-23",
   "next_retrain": "2027-03-16",
   "last_validation": "2026-09-17",
   "next_validation": "2027-09-17",
   "overdue": false,
-  "note": "The live scorer refits on every matured row at each nightly run (train_through in results/scores_meta.json). The quarterly retrain is the re-check on fixed folds: done 2026-12-16, docs/prereg/RETRAIN_2026-12-16.md."
+  "note": "The live scorer refits on every matured row at each nightly run (train_through in results/scores_meta.json). 2026-12-23: refit without the inputs that carried the future (docs/CHG_M-022_2026-12-23_clean_inputs.md). The quarterly re-check on fixed folds is next due 2027-03-16."
  },
  "links": {
   "code": "code/",
@@ -138,6 +151,7 @@
   "github": null,
   "evidence": [
    "SPEC.md",
+   "docs/CHG_M-022_2026-12-23_clean_inputs.md",
    "docs/CHG_M-022_2026-09-17.md",
    "results/US_V2_REPORT.md",
    "results/global/GLOBAL_REPORT.md",
@@ -188,7 +202,7 @@
   "use": "Weekly list; production selection = top-10 by score/ATR one per sector; hold 21 sessions; disaster stop 3\u00d7ATR; sizing is the owner's. Non-US: a per-market SHADOW candidate list, published only where the independent validation rating says `list` (today India and Korea); every other market is scored with its status attached and no picks.",
   "business_need": "M-021 showed the owner's fixed-target/ATR-stop plan is structurally unprofitable and that price features carry ~0.01 IC of direction at 10 sessions; the successor lengthens the horizon, targets the excess return and adds events/fundamentals.",
   "data_inputs": "2,546,895 name-weeks, 3,268 names, 1,397 cohorts 2003\u21922026 (weekly; daily from 2025-09); 138 features; label = 21-session return from the next open, within-date demeaned. v2 global dataset: 6,889,428 rows, 22 markets, 86 features, built 2026-09-17 05:24 (results/global/dataset_global_meta.json); non-US cohorts from 2016-07 (every 5th session; every session from 2025-09-01), survivor-only, USD floors via a PIT FX series carried back before 2020-02-25.",
-  "methodology": "xgb_reg on within-date rank inputs; expanding walk-forward with annual refits 2016\u20132025, 90-day purge/embargo, acceptance window 2025-09\u21922026-07 scored once; benchmark ladder of 10 single-feature/rule scores on identical folds; 30 configurations logged. v2 global: G_pooled \u2014 one XGBoost regressor (hyper-parameters frozen from v1) on 86 features ranked within (market, date), trained on all 22 markets including the US rows from 2003, expanding annual refits, OOS 2019\u20132025 with a 90-day purge/embargo, acceptance 2025-09\u2192 scored once, month-block bootstrap CIs; gates S1g/S2g/S5g per market plus a 60-names-a-day floor.",
+  "methodology": "Since 2026-12-23 the US fit (xgb_A86) leaves out eight inputs that carried the future; figures are the mean of three seeds on the same folds. xgb_reg on within-date rank inputs; expanding walk-forward with annual refits 2016\u20132025, 90-day purge/embargo, acceptance window 2025-09\u21922026-07 scored once; benchmark ladder of 10 single-feature/rule scores on identical folds; 30 configurations logged. v2 global: G_pooled \u2014 one XGBoost regressor (hyper-parameters frozen from v1) on 86 features ranked within (market, date), trained on all 22 markets including the US rows from 2003, expanding annual refits, OOS 2019\u20132025 with a 90-day purge/embargo, acceptance 2025-09\u2192 scored once, month-block bootstrap CIs; gates S1g/S2g/S5g per market plus a 60-names-a-day floor.",
   "how_built": "code/build_dataset_m022.py (A+X + labels) \u2192 code/build_blocks_m022.py (E+F) \u2192 code/wf_m022.py (harness) \u2192 lanes F2/B2/C2 \u2192 code/finalize_m022.py \u2192 code/score_m022.py weekly. v2: code/wf_m022_v2.py (US challengers) \u2192 results/US_V2_REPORT.md; code/build_dataset_mkt.py + code/pull_indices.py + code/build_global.py \u2192 data/dataset_global.parquet; code/wf_global.py (18 configurations) \u2192 results/walkforward_global.json; code/pick_champion_global.py \u2192 results/global/champion.json; code/score_global.py + code/monitor_global.py via code/run_global_daily.sh.",
   "assumptions": [
    "Entry at the next session (open in the walk-forward; close-entry variant measured); 0.25% round trip.",
@@ -199,10 +213,10 @@
    "Pooling across 22 markets is legitimate only because every cross-sectional feature is a within-(market, date) rank and the label is within-(market, date) demeaned \u2014 so ICs are within-market and are NOT comparable across markets."
   ],
   "limitations": [
-   "Rank IC +0.024 is a real but small signal; the top-10 is a noisy basket (share of negative trades \u2248 0.50, 5th percentile -19.62%).",
-   "Under the pre-registered production rule the champion does NOT beat the 12-1 momentum benchmark: paired difference \u22120.25pp per entry, CI [\u22121.77, +1.11]; \u22126.5pp/yr at book level (validation C3).",
-   "Two-period split (validation C4): 2016\u20132020 book +28.6%/yr vs SPY +16.0% and its own EW universe +15.2%; 2021\u20132026 book +0.28%/yr vs SPY +14.9% and EW +9.7% \u2014 since 2021 the selection lost to its own pond by 9.4pp/yr; the 'pond lagged SPY' reconciliation is withdrawn.",
-   "Survivorship (validation V-06): about 95% of the decade is survivor-only. The five earnings-date inputs were blank for every name that later died. With them rebuilt for 138 of those names the list's excess falls 0.38 pp per entry [\u22120.85, +0.06] to +0.95% [+0.13, +1.83] (registered limit: 0.30 pp, so the test failed); without them it is +0.78% [\u22120.06, +1.73], the figure now quoted. The served fit still uses these inputs. Names that never entered the panel are still missing (true attrition up to 1.65% a year against 0.12%), so every figure is an upper bound.",
+   "Rank IC +0.017 is small and its range crosses zero; the top-10 is a noisy basket (share of negative trades 0.52, 5th percentile -18.9%).",
+   "Under the pre-registered production rule the list does NOT beat the 12-1 momentum list: paired difference \u22120.91 pp [\u22122.28, +0.41] per entry; \u221212.0 pp a year at book level [\u221230.0, +3.9].",
+   "Two-period split: 2016\u20132020 book +19.7% a year vs SPY +16.6%; 2021\u20132026 book \u22121.3% a year vs SPY +14.4%. Largest fall -59%.",
+   "Future information removed on 2026-12-23. The share-price input was split-adjusted, so an old value contained every later split; five earnings-date and two insider inputs were blank for companies that later died. Without them the list's excess falls from +1.25% to +0.29% per entry (difference \u22120.97 pp [\u22121.89, \u22120.21]). Survivorship remains: about 95% of the decade is survivor-only and names that never entered the panel are missing (true attrition up to 1.65% a year against 0.12%), so every figure is an upper bound.",
    "Signal decays in recent years (Lane F2: linear-score IC 0.033 in 2016\u201321 \u2192 0.017 in 2022\u201325).",
    "XBRL fundamentals exist only from 2009; several ratios have < 50% coverage; missingness is informative and kept native.",
    "Non-US survivorship is NOT MEASURABLE (validation F-V3-01, High): both pre-registered estimators are structurally underpowered, the panel's own dying-name cohort implies a haircut of order 1\u20132.6pp per entry, and the \u2248 0 estimate must not be published. Every non-US per-entry figure on this card is an UNHAIRCUT upper bound on relative ranking quality; no absolute-return claim is made.",
@@ -223,97 +237,97 @@
    "headline": [
     [
      "Rank IC (pooled, CI)",
-     "+0.0244 [+0.0067, +0.0435], 9/10 years > 0"
+     "+0.0171 [\u22120.0038, +0.0367], 8/10 years > 0"
     ],
     [
-     "Top-10 excess per entry, without the earnings inputs (2016-25)",
-     "+0.78% [\u22120.06%, +1.73%]: not proven. Replaces +1.05%, which leaned on a survival flag"
+     "Top-10 excess per entry, without the inputs that carried the future (2016-25)",
+     "+0.29% [\u22120.40, +0.95]: not proven. Replaces +0.78% (earnings inputs only) and +1.05% (first published)"
     ],
     [
      "The same list by half",
-     "2016-20 +1.49% [+0.27, +2.97]; 2021-25 +0.01% [\u22121.12, +1.04]"
+     "2016-20 +0.68% [\u22120.25, +1.79]; 2021-25 \u22120.13% [\u22121.09, +0.76]"
     ],
     [
      "Risk-adjusted top-10 vs SPY / entry",
-     "+0.74% [-0.09%, +1.80%], 6/10 years"
+     "\u22120.03% [\u22120.82, +0.75], 6/10 years"
     ],
     [
      "Unconstrained top-10 excess / entry",
-     "+3.31% (median -0.38%, lottery profile)"
+     "+1.43% (median \u22120.35%, lottery profile)"
     ],
     [
      "Acceptance window (ra top-10)",
-     "+0.28% excess, +0.86% vs SPY"
+     "+0.56% excess, +0.71% vs SPY"
     ],
     [
      "Against 12-1 momentum, per entry (2016-25)",
-     "\u22120.25 pp [\u22121.77, +1.11]: no proven gain over the simple rule"
+     "\u22120.91 pp [\u22122.28, +0.41]: no proven gain over the simple rule"
     ],
     [
      "Latest 15 months, never trained on (top-10 excess / entry)",
-     "\u22120.27% [\u22121.97, +1.45]; vs 12-1 momentum +1.46 pp [\u22121.59, +4.05]"
+     "+0.56% [\u22120.54, +1.59]; vs 12-1 momentum +2.29 pp [\u22120.32, +4.49]"
     ],
     [
      "Hedged 50-name book, 2016-25, net",
-     "Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257% \u2014 not fit as a book"
+     "Sharpe \u22120.10 [\u22120.65, +0.43], drawdown \u221273% \u2014 not fit as a book"
     ],
     [
-     "Deflated Sharpe over all 193 cells tried",
-     "0.79 per entry, 0.73 as a book (needs 0.95)"
+     "Deflated Sharpe over all 213 trials",
+     "0.54 per entry, 0.41 as a book (needs 0.95)"
     ],
     [
      "Change of random seed",
-     "4.7 of 10 picks change (rank agreement 0.92)"
+     "4.9 of 10 picks change (rank agreement 0.91); the live list averages three seeds"
     ]
    ],
    "standard": [
     {
      "key": "rank_ic",
-     "value": 0.0244,
+     "value": 0.0171,
      "unit": "",
      "ci": [
-      0.0067,
-      0.0435
+      -0.0038,
+      0.0367
      ],
      "vs": "12-1 momentum +0.0071",
      "window": "WF 2016\u201325 \u00b7 US",
-     "source": "docs/DEV_M-022_v2.md \u00a77.1; results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen)",
+     "source": "results/clean_fit_2026q4.json; results/walkforward_m022.json (xgb_A86)",
      "measurable": true,
      "reason": null
     },
     {
      "key": "icir",
-     "value": 0.1783,
+     "value": 0.1102,
      "unit": "",
      "ci": null,
-     "vs": "9 of 10 years positive",
+     "vs": "8 of 10 years positive",
      "window": "WF 2016\u201325 \u00b7 US",
-     "source": "results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen.icir)",
+     "source": "results/clean_fit_2026q4.json; results/walkforward_m022.json (xgb_A86)",
      "measurable": true,
      "reason": null
     },
     {
      "key": "excess_h",
-     "value": 0.78,
+     "value": 0.29,
      "unit": "pp",
      "ci": [
-      -0.06,
-      1.73
+      -0.4,
+      0.95
      ],
      "vs": "liquid US universe",
-     "window": "WF 2016\u201325 \u00b7 US top-10 \u00b7 gross \u00b7 without the five earnings inputs",
-     "source": "results/c6e_cikfix.json (lists.noearn); rule in docs/prereg/C6e_2026-12-16.md",
+     "window": "WF 2016\u201325 \u00b7 US top-10 \u00b7 gross \u00b7 without the inputs that carried the future",
+     "source": "results/clean_fit_2026q4.json; results/walkforward_m022.json (xgb_A86)",
      "measurable": true,
      "reason": null
     },
     {
      "key": "spread_h",
-     "value": 1.0,
+     "value": 0.23,
      "unit": "pp",
      "ci": null,
      "vs": 0,
      "window": "WF 2016\u201325 \u00b7 US",
-     "source": "results/walkforward_m022_v2.json (configs.xgb_A.pooled.screen.deciles_pct, top \u2212 bottom)",
+     "source": "results/clean_fit_2026q4.json; results/walkforward_m022.json (xgb_A86)",
      "measurable": true,
      "reason": null
     },
@@ -346,7 +360,7 @@
      "ci": null,
      "vs": null,
      "window": "WF 2016\u201325 \u00b7 US weekly dates",
-     "source": "docs/DEV_M-022_v2.md \u00a77 (486 formation dates)",
+     "source": "results/clean_fit_2026q4.json; results/walkforward_m022.json (xgb_A86)",
      "measurable": true,
      "reason": null
     }
@@ -354,73 +368,73 @@
    "table": [
     {
      "year": "2016",
-     "ic": 0.059283506082445,
-     "ra_excess_pct": 1.4548035860061646,
-     "ra_vs_spy_pct": 0.9654383063316345,
-     "top10_excess_pct": 4.57813835144043
+     "ic": 0.03726535325879598,
+     "ra_excess_pct": 0.8050652146339417,
+     "ra_vs_spy_pct": 0.32008400559425354,
+     "top10_excess_pct": 2.7523748874664307
     },
     {
      "year": "2017",
-     "ic": 0.023070997365959415,
-     "ra_excess_pct": -0.11124548316001892,
-     "ra_vs_spy_pct": -0.23571963608264923,
-     "top10_excess_pct": 0.8763331770896912
+     "ic": 0.011535054703659736,
+     "ra_excess_pct": 0.7380596399307251,
+     "ra_vs_spy_pct": 0.6135856509208679,
+     "top10_excess_pct": 1.1211516857147217
     },
     {
      "year": "2018",
-     "ic": 0.03388885693879792,
-     "ra_excess_pct": 2.0959792137145996,
-     "ra_vs_spy_pct": 1.664581537246704,
-     "top10_excess_pct": 0.8958613276481628
+     "ic": 0.018942233996504,
+     "ra_excess_pct": 0.7865952253341675,
+     "ra_vs_spy_pct": 0.355197548866272,
+     "top10_excess_pct": 0.3554292619228363
     },
     {
      "year": "2019",
-     "ic": 0.04262589986377579,
-     "ra_excess_pct": 1.7921173572540283,
-     "ra_vs_spy_pct": 1.3742526769638062,
-     "top10_excess_pct": 3.2196476459503174
+     "ic": 0.07611306552359821,
+     "ra_excess_pct": -0.06870228052139282,
+     "ra_vs_spy_pct": -0.4865669310092926,
+     "top10_excess_pct": 2.4160091876983643
     },
     {
      "year": "2020",
-     "ic": 0.0132609582004991,
-     "ra_excess_pct": 4.26043176651001,
-     "ra_vs_spy_pct": 5.273238182067871,
-     "top10_excess_pct": 15.544719696044922
+     "ic": 0.006943856040575835,
+     "ra_excess_pct": 1.1043236255645752,
+     "ra_vs_spy_pct": 2.119025230407715,
+     "top10_excess_pct": 9.036434173583984
     },
     {
      "year": "2021",
-     "ic": 0.00787071149842038,
-     "ra_excess_pct": 0.9687530994415283,
-     "ra_vs_spy_pct": 0.043573860079050064,
-     "top10_excess_pct": 2.086169481277466
+     "ic": -0.003442555989468139,
+     "ra_excess_pct": -0.3928581178188324,
+     "ra_vs_spy_pct": -1.31903874874115,
+     "top10_excess_pct": -2.706115245819092
     },
     {
      "year": "2022",
-     "ic": -0.02959056531364451,
-     "ra_excess_pct": 0.1752288043498993,
-     "ra_vs_spy_pct": 0.22432687878608704,
-     "top10_excess_pct": 1.2996675968170166
+     "ic": -0.05210180902228638,
+     "ra_excess_pct": -1.541227102279663,
+     "ra_vs_spy_pct": -1.4921290874481201,
+     "top10_excess_pct": -1.7843291759490967
     },
     {
      "year": "2023",
-     "ic": 0.024058866417492233,
-     "ra_excess_pct": -0.5721743106842041,
-     "ra_vs_spy_pct": -1.4896399974822998,
-     "top10_excess_pct": -0.2795450985431671
+     "ic": 0.010653028758314058,
+     "ra_excess_pct": -1.0212454795837402,
+     "ra_vs_spy_pct": -1.938711166381836,
+     "top10_excess_pct": -0.3406686782836914
     },
     {
      "year": "2024",
-     "ic": 0.03895691190563187,
-     "ra_excess_pct": 0.1944805532693863,
-     "ra_vs_spy_pct": -0.41460925340652466,
-     "top10_excess_pct": 2.1374757289886475
+     "ic": 0.03528099404798855,
+     "ra_excess_pct": 1.4983268976211548,
+     "ra_vs_spy_pct": 0.8892370462417603,
+     "top10_excess_pct": 2.162935495376587
     },
     {
      "year": "2025",
-     "ic": 0.03439118525387014,
-     "ra_excess_pct": -0.21144698560237885,
-     "ra_vs_spy_pct": -0.3125859797000885,
-     "top10_excess_pct": 2.2110304832458496
+     "ic": 0.036921621545528555,
+     "ra_excess_pct": 1.2060731649398804,
+     "ra_vs_spy_pct": 1.1049344539642334,
+     "top10_excess_pct": 0.9551926255226135
     }
    ],
    "benchmarks_ra_top10": {
@@ -447,26 +461,14 @@
    },
    "gates": {
     "S1_ic": false,
-    "S1_ic_years_pos": 9,
-    "S2_excess": true,
+    "S1_ic_years_pos": 8,
+    "S2_excess": false,
     "S3_book": false,
     "S5_accept_same_sign": true,
     "S4_dsr_book": {
-     "ledger_trials": 17,
-     "primary": {
-      "dsr": 0.7535536904978806,
-      "sr_ann": 0.5689818213634589,
-      "expected_max_sr_ann": 0.35376389497795574,
-      "n_trials": 17,
-      "trial_sr_std_ann": 0.1935151814585396
-     },
-     "with_grid_trials": {
-      "dsr": 0.32023483718126083,
-      "sr_ann": 0.5689818213634589,
-      "expected_max_sr_ann": 0.7155672170811802,
-      "n_trials": 5201,
-      "trial_sr_std_ann": 0.1935151814585396
-     }
+     "dsr": 0.411,
+     "n_trials": 213,
+     "per_entry_dsr": 0.537
     },
     "S4_pass": false
    },
@@ -595,7 +597,7 @@
    }
   },
   "features": {
-   "n": 94,
+   "n": 86,
    "blocks": [
     {
      "name": "A price/volume/regime/structure",
@@ -627,13 +629,6 @@
      "direction": "+",
      "ic": 0.0235,
      "block": "EF"
-    },
-    {
-     "feature": "log_price",
-     "share_pct": null,
-     "direction": "-",
-     "ic": -0.0235,
-     "block": "A"
     },
     {
      "feature": "fund_covered",
@@ -680,17 +675,17 @@
    ]
   },
   "summary": {
-   "verdict": "US ranks stocks with some skill (IC +0.024), but the top-10 gain is not proven without the earnings inputs (+0.78% per entry, about zero since 2021). No book. Non-US lists stay SHADOW: India and Korea only.",
+   "verdict": "US: the top-10 gain is not proven once the inputs that carried the future are out (+0.29% per entry, below zero since 2021). No book. Non-US lists stay SHADOW: India and Korea only.",
    "evidence": [
     {
      "label": "US rank IC, walk-forward 2016\u201325",
-     "value": "+0.0244",
+     "value": "+0.0171 [\u22120.0038, +0.0367]",
      "vs": "12-1 momentum +0.0071 \u00b7 random +0.0002"
     },
     {
-     "label": "US top-10 excess per entry, without the earnings inputs",
-     "value": "+0.78% [\u22120.06, +1.73]",
-     "vs": "12-1 momentum +1.30% \u00b7 ATR rank -0.32%"
+     "label": "US top-10 excess per entry, without the inputs that carried the future",
+     "value": "+0.29% [\u22120.40, +0.95]",
+     "vs": "12-1 momentum +1.19% \u00b7 old fit +1.25%"
     },
     {
      "label": "US v2 challengers passing the swap rule",
@@ -724,7 +719,7 @@
   "validator": "Lane V3 / V3b \u2014 independent validation (did not build the model; IC, selection rules, bootstrap and gate logic re-implemented from the written definitions)",
   "rating": "FIT WITH CONDITIONS (US ranked candidate list; unchanged from v1)",
   "rating_book": "NOT FIT",
-  "reliance": "Limited. Use A (ranked candidate list for discretionary swing selection): reliance permitted as one input among several, alongside a 12-1 momentum ranking, once conditions C1-C5 are cleared. Use B (autopilot 10-name book to beat SPY): no reliance \u2014 the book carries beta 0.94, alpha \u22120.4%/yr with Newey\u2013West t = \u22120.08, and returned +0.28%/yr against SPY's +14.9% over 2021-2026. v2 \u2014 non-US: no reliance beyond a SHADOW relative ranking within a single market. A candidate list may be read for India and Korea only, as one input, never as a book; Japan, Canada, France, Switzerland, Italy and the UK are ranking-only; every other market and the Europe bloc publish no picks. No absolute return, no 'beats the local index' claim and no cross-market comparison is supported, and every non-US per-entry figure is unhaircut for survivorship (F-V3-01).",
+  "reliance": "Limited. Use A (ranked candidate list for discretionary swing selection): reliance permitted as one input among several, alongside a 12-1 momentum ranking, once conditions C1-C5 are cleared. Use B (autopilot 10-name book to beat SPY): no reliance \u2014 without the inputs that carried the future the book has beta 0.93, alpha \u22126.2% a year (t = \u22121.2) and returned \u22121.3% a year against SPY's +14.4% over 2021-2026. v2 \u2014 non-US: no reliance beyond a SHADOW relative ranking within a single market. A candidate list may be read for India and Korea only, as one input, never as a book; Japan, Canada, France, Switzerland, Italy and the UK are ranking-only; every other market and the Europe bloc publish no picks. No absolute return, no 'beats the local index' claim and no cross-market comparison is supported, and every non-US per-entry figure is unhaircut for survivorship (F-V3-01).",
   "conditions": [
    {
     "id": "C1",
@@ -1062,6 +1057,13 @@
     "title": "S5g is coded as 'acceptance excess > 0' while SPEC \u00a74.2 says 'same sign', and S1g's year leg used min(5, n) rather than an absolute 5/7; three markets flip under the literal wording and no status changes. The acceptance window is also scored without the weekly filter, so it is ~11-12 independent tranches, not confirmation.",
     "remediation": "Reword the SPEC or recode the gates to match (done 2026-09-17, SPEC \u00a74.4), and label the acceptance column with its effective sample size.",
     "status": "closed \u2014 gates recoded to the SPEC wording, 18 configurations re-gated, champion unchanged"
+   },
+   {
+    "id": "VAR1-01",
+    "severity": "High",
+    "title": "Eight US inputs carried information from the future: the share-price level was split-adjusted (an old value contains later splits) and seven earnings-date and insider inputs were blank for companies that later died. The non-US fit used the split-adjusted price too.",
+    "remediation": "Refit without them on the same folds, republish every figure from the clean fit, and serve the clean fit.",
+    "status": "open \u2014 US refitted on 86 inputs and served from 2026-12-23 (results/clean_fit_2026q4.json, docs/CHG_M-022_2026-12-23_clean_inputs.md); the non-US refit without the price is running"
    }
   ],
   "counts": {
@@ -1084,7 +1086,7 @@
     "Non-US, Japan / Canada / France / Switzerland / Italy / UK: the within-market ranking only \u2014 no published list."
    ],
    "must_not": [
-    "Be run as an autopilot 10-name book expected to beat SPY: alpha \u22120.4%/yr with t = \u22120.08, +0.28%/yr against SPY's +14.9% over 2021-2026, drawdown 1.23x SPY at 0.64x its Sharpe.",
+    "Be run as an autopilot 10-name book expected to beat SPY: alpha \u22126.2%/yr (t = \u22121.2), \u22121.3%/yr against SPY's +14.4% over 2021-2026, largest fall -59%, Sharpe 0.31.",
     "Be described as a 'validated signal', as having met its pre-registered criteria, or as chosen by a pre-registered champion rule.",
     "Be claimed to add value over 12-1 momentum, or to beat any benchmark on the strength of the full-decade average without the 2016-2020 / 2021-2026 split.",
     "Have its 2016-2025 economics re-quoted after the EDGAR survival-coverage defect is fixed without re-running the walk-forward.",
@@ -1188,7 +1190,7 @@
     "use": "none"
    }
   },
-  "rating_book_note": "Hedged 50-name book, 2016\u20132025, net of 25 bp: Sharpe 0.28 [\u22120.28, +0.83], drawdown \u221257%. NOT FIT as a book, long-only or S&P-hedged. The picks still beat the hedged average stock by 12.3 points a year [+0.4, +24.2].",
+  "rating_book_note": "Hedged 50-name book, 2016\u20132025, net of 25 bp: Sharpe \u22120.10 [\u22120.65, +0.43], drawdown \u221273%. NOT FIT as a book, long-only or S&P-hedged. The picks' gain over the hedged average stock is no longer proven: +2.6 points a year [\u22129.2, +14.3] (the old fit showed +12.3).",
   "next_review": "2027-03-16 \u2014 D-024: decide the US research list again at the quarterly re-check, when the settled live sample has about doubled"
  },
  "artifacts": {
@@ -1215,12 +1217,14 @@
   "retrain_2026q4": "results/retrain_2026q4.json",
   "pbo_dsr_combined": "results/pbo_v2_combined.json",
   "attrition": "results/c6_attrition.json",
-  "condition_status": "validation/condition_status.json"
+  "condition_status": "validation/condition_status.json",
+  "clean_fit_2026q4": "results/clean_fit_2026q4.json",
+  "change_clean_inputs": "docs/CHG_M-022_2026-12-23_clean_inputs.md"
  },
  "panels": {
-  "lift_bands": "results/lift_bands_xgb_A.json",
+  "lift_bands": "results/lift_bands_xgb_A86.json",
   "calibration": "results/calibration_m022.json",
-  "backtest": "results/backtest_m022_xgb_A.json",
+  "backtest": "results/backtest_m022_xgb_A86.json",
   "monitoring_live": "results/monitoring/latest.json",
   "global_coverage": "results/global/champion.json",
   "global_validation_status": "results/global/validation_status.json",
@@ -1231,94 +1235,94 @@
   {
    "name": "oos_ic_by_year",
    "file": "results/walkforward_m022.json",
-   "key": "xgb_A.folds.<year>.screen.ic_mean",
+   "key": "xgb_A86.folds.<year>.screen.ic_mean",
    "points": [
     [
      "2016",
-     0.0593
+     0.0373
     ],
     [
      "2017",
-     0.0231
+     0.0115
     ],
     [
      "2018",
-     0.0339
+     0.0189
     ],
     [
      "2019",
-     0.0426
+     0.0761
     ],
     [
      "2020",
-     0.0133
+     0.0069
     ],
     [
      "2021",
-     0.0079
+     -0.0034
     ],
     [
      "2022",
-     -0.0296
+     -0.0521
     ],
     [
      "2023",
-     0.0241
+     0.0107
     ],
     [
      "2024",
-     0.039
+     0.0353
     ],
     [
      "2025",
-     0.0344
+     0.0369
     ]
    ]
   },
   {
    "name": "oos_ra_top10_excess_pct_by_year",
    "file": "results/walkforward_m022.json",
-   "key": "xgb_A.folds.<year>.sel.top10_ra_sector.excess_mean_pct",
+   "key": "xgb_A86.folds.<year>.sel.top10_ra_sector.excess_mean_pct",
    "points": [
     [
      "2016",
-     1.455
+     0.805
     ],
     [
      "2017",
-     -0.111
+     0.738
     ],
     [
      "2018",
-     2.096
+     0.787
     ],
     [
      "2019",
-     1.792
+     -0.069
     ],
     [
      "2020",
-     4.26
+     1.104
     ],
     [
      "2021",
-     0.969
+     -0.393
     ],
     [
      "2022",
-     0.175
+     -1.541
     ],
     [
      "2023",
-     -0.572
+     -1.021
     ],
     [
      "2024",
-     0.194
+     1.498
     ],
     [
      "2025",
-     -0.211
+     1.206
     ]
    ]
   },
@@ -2287,7 +2291,7 @@
    "n_rows": 20
   },
   "tag": "research list \u2014 do not trade alone",
-  "banner": "Research list \u2014 do not trade it alone (D-024). Once dead-company earnings inputs are fixed its top 10 gained 0.78% per 21-session entry (range \u22120.06 to +1.73; about zero in 2021\u201325), \u22120.27% on the 15 months it never saw (\u22121.97 to +1.45), and it shows no proven gain over the plain 12-1 momentum list beside it; on the lists that have run their 21 sessions the live picks lost 2.9% after costs, 0.4 to 0.9 pt behind SPY (SPY itself fell; no measurable edge either way). Decided again on 16 March 2027.",
+  "banner": "Research list \u2014 do not trade it alone (D-024). Without the inputs that carried the future its top 10 gained 0.29% per 21-session entry in 2016\u201325 (range \u22120.40 to +0.95; \u22120.13% in 2021\u201325), +0.56% on the 15 months it never saw (\u22120.54 to +1.59), and it shows no proven gain over the plain 12-1 momentum list beside it. Live lists up to 22 December 2026 came from the old fit: they lost 2.9% after costs, 0.4 to 0.9 pt behind SPY. Decided again on 16 March 2027.",
   "compare": {
    "file": "results/scores_meta.json",
    "key": "bench_mom121_picks",
@@ -2310,7 +2314,7 @@
   "scope": "global G_pooled boosters (non-US SHADOW lists, 22 markets)",
   "fit": "models/global_G_pooled_s*.ubj (trained through 2026-11-12)",
   "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-12-11)",
-  "note": "US list not explained: the champion xgb_A is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
+  "note": "US list not explained: the champion xgb_A86 is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
   "features": [
    {
     "name": "f_log_price",
@@ -2379,10 +2383,11 @@
   "date": "2026-12-17",
   "by": "owner (chat, 2026-12-17)",
   "outcome": "kept in research, shown beside a plain 12-1 momentum list, labelled do not trade alone",
-  "evidence": "Top-10 gain 0.78% per 21-session entry once the earnings inputs that were blank for every company that later died are fixed (range -0.06 to +1.73; about zero in 2021-25); -0.27% on the 15 unseen months (-1.97 to +1.45); no proven gain over plain 12-month momentum; live picks -2.9% after costs on lists that ran 21 sessions (0.4 to 0.9 pt behind SPY).",
+  "evidence": "Corrected 2026-12-23: top-10 gain 0.29% per 21-session entry (range \u22120.40 to +0.95; \u22120.13% in 2021-25) once the inputs that carried the future are out; +0.56% on the 15 unseen months (\u22120.54 to +1.59); no proven gain over plain 12-month momentum. The decision was taken on 0.78%.",
   "beside": "results/scores_meta.json bench_mom121_picks (written by code/score_m022.py on the same night)",
   "next_review": "2027-03-16",
   "why_then": "the quarterly re-check (cadence.next_retrain) roughly doubles the settled live sample",
-  "not_changed": "the champion, the selection rule, the nightly scorer and its logs, the monitor (including vs_mom121_rolling) and the non-US SHADOW lists"
+  "not_changed": "the champion, the selection rule, the nightly scorer and its logs, the monitor (including vs_mom121_rolling) and the non-US SHADOW lists",
+  "evidence_at_decision": "Top-10 gain 0.78% per 21-session entry once the earnings inputs that were blank for every company that later died are fixed (range -0.06 to +1.73; about zero in 2021-25); -0.27% on the 15 unseen months (-1.97 to +1.45); no proven gain over plain 12-month momentum; live picks -2.9% after costs on lists that ran 21 sessions (0.4 to 0.9 pt behind SPY)."
  }
 }

@@ -15,6 +15,7 @@ QUICK = bool(os.environ.get("QUICK")); OOS_YEARS = [2024, 2025] if QUICK else li
 COST = 0.0025; SEED = 7; H = 21; BIG7 = ["China", "Japan", "India", "Hong Kong", "Taiwan", "Korea", "Canada"]; NJOBS = int(os.environ.get("NJOBS", 6))
 def log(m): print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 META = json.load(open(os.path.join(ROOT, "results", "global", "dataset_global_meta.json"))); FEATS = META["features"]
+LOOKAHEAD = ["f_log_price"]   # 2026-12-23: the split-adjusted price level carries every later split; it stays in the dataset and never reaches a served fit (docs/CHG_M-022_2026-12-23_nonus_price.md)
 _D = {}
 def load(since=None):
     """Every row by default (walk-forward, refits). since=<date>: only rows with fdate >= since (the daily scorer needs just the latest sessions)."""
@@ -122,7 +123,8 @@ def run_config(name, cfg):
 def configs():
     C = {"G_bench_random": dict(kind="random"), "G_bench_atr": dict(kind="bench", feature="atr_pct14", sign=1.0), "G_bench_rev1m": dict(kind="bench", feature="f_r_21d", sign=-1.0), "G_bench_mom121": dict(kind="bench", feature="r_12_1", sign=1.0), "G_bench_resid": dict(kind="bench", feature="resid_mom_6_1", sign=1.0),
          "G_ridge_pooled": dict(kind="ridge"), "G_transfer_US": dict(kind="xgb_reg", train_markets=["US"]), "G_pooled": dict(kind="xgb_reg"), "G_pooled_exUS": dict(kind="xgb_reg", train_markets=[m for m in META["market_codes"] if m != "US"]),
-         "G_pooled_hl4": dict(kind="xgb_reg", half_life=4.0), "G_pooled_mkcat": dict(kind="xgb_reg", feats=FEATS + ["f_mkt_code"])}
+         "G_pooled_hl4": dict(kind="xgb_reg", half_life=4.0), "G_pooled_mkcat": dict(kind="xgb_reg", feats=FEATS + ["f_mkt_code"]),
+         "G_pooled_noP": dict(kind="xgb_reg", feats=[f for f in FEATS if f not in LOOKAHEAD])}
     for m in BIG7: C[f"G_pm_{m.replace(' ', '_')}"] = dict(kind="xgb_reg", train_markets=[m], test_markets=[m])
     return C
 def main():
