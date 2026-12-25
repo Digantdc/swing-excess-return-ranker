@@ -2,31 +2,35 @@
 
 Ranks liquid stocks by their predicted 21-session return in excess of their own market's equal-weight universe, to shortlist a
 10-name swing list held about a month. The US list is rated FIT WITH CONDITIONS as one input beside a 12-1 momentum ranking (never as
-an autopilot book); India and Korea publish SHADOW lists; every other market is ranking-only, signal-only or not measurable.
+an autopilot book). Outside the US the model only orders stocks inside each market; no list has been issued there since 2026-12-25.
 
 ## What is on the site
 
 - Model Hub entry **M-022**: <https://markets.digantdc.com/#mrm/M-022> — the card (`MODEL_CARD.json`), the validation rating and
   conditions, lift bands, calibration, the book backtest, the live US list and the per-market status of the non-US blocs.
 - The page is compiled by the model-risk-platform engine (`pipeline/engine_models.py`) from `MODEL_CARD.json` and the files named in
-  its `panels`; both daily jobs re-run that engine when they finish. Nothing here trades; every row carries a SHADOW label.
+  its `panels`; both daily jobs re-run that engine when they finish. Nothing here trades.
 
 ## What was measured (walk-forward, out of sample)
 
-**US (v1, weekly cohorts, annual refits, OOS 2016–2025, 30 configurations).**
-- Champion `xgb_A` (XGBoost regressor on 94 within-date ranks of price/volume/regime features): per-date rank IC
-  **+0.024 [+0.007, +0.044]**, positive in 9 of 10 years. The events (8-K) and XBRL blocks were tested and did not improve the selection.
-- Production selection (top-10 by score/ATR, one per sector): +1.05pp per entry [+0.32, +1.94] over the universe.
-- As a book: **no 10-name long-only book beats SPY with a CI above zero (0 of 25)**; champion-class books +11.7–14.6%/yr, Sharpe
-  0.5–0.6, against SPY +15.9%/yr, Sharpe 0.89. The champion does not beat 12-1 momentum (−0.25pp per entry, CI [−1.77, +1.11]).
-- v2 US challengers (5 retrains, 4 selection rules; SPEC §4.1): no swap.
+All figures below are from the clean refits of December 2026. The figures published before (+1.05 points per entry in the US, +1.10 in
+India, +1.05 in Korea) were too high: the share price was split-adjusted, so old rows held later splits, and seven US inputs were blank
+only for companies that later died.
 
-**Global (v2, OOS 2019–2025, 18 configurations, 21 non-US markets, survivor-only universes).**
-- Champion `G_pooled` (one booster on 86 ranks, 22 markets pooled): pooled non-US IC **+0.047**, unhaircut for survivorship.
-- Lists: **India and Korea only, in SHADOW**. Japan, Canada, France, Switzerland, Italy, UK: ranking only. Hong Kong, Germany (a free
-  12-1 momentum ranking beats the model there), China, Taiwan, Australia, Netherlands, Spain, Sweden, Singapore: NOT FIT. The Europe
-  bloc is signal-only (scores, no picks). Denmark, Finland, Norway and Poland are NOT MEASURABLE (no market-date with > 30 names
-  above the liquidity floor).
+**US (weekly cohorts, annual refits, out of sample 2016 to August 2025).**
+- Serving fit `xgb_A86` (XGBoost regressor on 86 within-date ranks of price, volume and regime features): rank correlation
+  **+0.017 [−0.004, +0.037]**, positive in 8 of 10 years.
+- Production selection (top 10 by score/ATR, one per sector): **+0.29 points per entry [−0.40, +0.95]** over the average stock: not proven.
+- As a book: 7.8% a year, Sharpe 0.31, 7.2 points a year behind SPY. Against a plain 12-1 momentum list −0.91 points per entry
+  [−2.28, +0.41]. The registered tests S1 to S4 are not met.
+
+**21 other markets (out of sample 2019 to August 2025, survivor-only universes).**
+- Serving fit `G_pooled_noP` (one booster on 85 ranks, 22 markets pooled): rank correlation **+0.041 [+0.023, +0.058]**, unhaircut for survivorship.
+- Lists: **none**. India (+0.66 points per entry) and Korea (+0.68) fall below the registered +0.80 on the clean run, with each of three seeds.
+- Order only: Canada, France, India, Italy, Korea, Switzerland. Not fit: Germany, Hong Kong, Japan, UK, Singapore, Netherlands, Spain,
+  Sweden; China, Taiwan and Australia carry a signal but no approved use. Denmark, Finland, Norway and Poland are not measurable.
+
+Change memos: `docs/CHG_M-022_2026-12-23_clean_inputs.md` (US) and `docs/CHG_M-022_2026-12-23_nonus_price.md` (other markets).
 
 Independent validation: `docs/VAL_M-022_v1.md` (US, 2026-09-09) and `docs/VAL_M-022_v2.md` (v2 + global, 2026-09-17). Development:
 `docs/DEV_M-022_v1.md`, `docs/DEV_M-022_v2.md`; change memo `docs/CHG_M-022_2026-09-17.md`; the rule an outside vendor would have to
@@ -48,7 +52,7 @@ meet, `docs/BENCHMARK_PROTOCOL.md`; the global report `results/global/GLOBAL_REP
 
 Rule challenger **R-raw** (top-10 by raw score, one per sector) and **R-raw-u** (unconstrained) against the production rule R-ra
 (score/ATR, one per sector). Evidence: the identical walk-forward folds (`sel.top10` in `results/walkforward_global.json`) and the
-settled shadow outcomes of both lists published side by side since 2026-09-17 (`challenger_picks` in
+settled outcomes of the rules logged side by side since 2026-09-17 (`challenger_picks`, and `u26` since 2026-12-25, in
 `results/global/picks_log.jsonl`) over at least two quarters. Swap only if the paired per-date excess has a CI above zero and turnover
 is not worse by more than 10 points, per market, decided at the next validation cycle.
 
@@ -113,11 +117,11 @@ redistributed (TradingView terms, and several GB); only derived results, scores 
 
 | ID | card | validation (2026-09-17) |
 |---|---|---|
-| M-022 | `MODEL_CARD.json` | US ranked list FIT WITH CONDITIONS; US book NOT FIT; non-US NOT FIT as a bloc system — India and Korea SHADOW lists |
+| M-022 | `MODEL_CARD.json` | US ranked list FIT WITH CONDITIONS; US book NOT FIT; non-US NOT FIT as a bloc system: an order inside each market, no list |
 
 ## Status and known gaps
 
-- SHADOW only: the lists are research inputs; conditions C1–C5 in the card are open.
+- Research only: the US list is an input beside a momentum list, never a book; the open conditions are in the card.
 - Non-US universes are today's listings (no delistings): absolute returns are biased up; only relative ranking is claimed.
 - Global monitor freshness is counted in panel sessions since 2026-09-24 (the old calendar-day rule false-alarmed on Japan's
   holidays); the same note records sessions missing from the cockpit panel in September 2026 —
