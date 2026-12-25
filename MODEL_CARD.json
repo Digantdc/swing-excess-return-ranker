@@ -6,17 +6,15 @@
  "asset_class": "US equities + 21 non-US equity markets (SHADOW)",
  "summary": {
   "region": [
-   "US",
-   "India",
-   "Korea"
+   "US"
   ],
   "scope": "multi-country",
-  "problem": "Which liquid US names will beat the universe over the next 21 sessions \u2014 ranked weekly for a 10-name swing book held about a month? India and Korea are ranked the same way, in SHADOW.",
-  "method": "xgb_reg on within-date ranks (US: 86 price/volume/regime features, weekly cohorts 2003\u2192, walk-forward 2016\u20132025); non-US: G_pooled, 86 ranks, 22 markets pooled, OOS 2019\u20132025",
-  "inputs": "86 rank-normalised price/volume/regime/structure features (the share-price level, five earnings-date inputs and two insider inputs were removed on 2026-12-23: they carried information from the future); non-US: 86 of the same ranks, no events and no fundamentals",
-  "output": "Weekly ranked list; production pick = top-10 by score/ATR, one per sector; lift bands by rank bin (rank-valid only). Non-US output is a SHADOW list for India and Korea only \u2014 relative ranking within one market, unhaircut for survivorship, never a book.",
+  "problem": "Which liquid US names will beat the universe over the next 21 sessions \u2014 ranked weekly for a 10-name swing book held about a month? Stocks in 21 other markets are ranked the same way, without a list.",
+  "method": "xgb_reg on within-date ranks (US: 86 price/volume/regime features, weekly cohorts 2003\u2192, walk-forward 2016\u20132025); non-US: G_pooled_noP, 85 ranks, 22 markets pooled, OOS 2019\u20132025",
+  "inputs": "86 rank-normalised price/volume/regime/structure features (the share-price level, five earnings-date inputs and two insider inputs were removed on 2026-12-23: they carried information from the future); non-US: 85 of the same ranks, also without the share-price level, no events and no fundamentals",
+  "output": "Weekly ranked list; production pick = top-10 by score/ATR, one per sector; lift bands by rank bin (rank-valid only). Outside the US: the order within each market only, no list since 2026-12-25, unhaircut for survivorship.",
   "method_name": "XGBoost regressor",
-  "inputs_short": "86 price/volume ranks (86 non-US)",
+  "inputs_short": "86 price/volume ranks (85 non-US)",
   "features": [
    "Distance from all-time high",
    "Overnight return drift (21\u201363d)",
@@ -24,7 +22,7 @@
    "Short-term reversal (2\u20135d)",
    "Idiosyncratic volatility (63d)"
   ],
-  "output_short": "Weekly top-10: US + SHADOW India/Korea",
+  "output_short": "Weekly top-10, US only",
   "horizon": "21 sessions (weekly entries, overlapping tranches)",
   "universe": "US listings \u2265$10M/day, \u2265$5, \u22656m listed (~2,300), trained \u2265$2M/day incl. recovered delistings 2016\u2192; 21 non-US markets \u2265USD 5M/day, \u2265USD 1, survivor-only 2016\u2192",
   "used_for": [
@@ -42,11 +40,11 @@
    ],
    [
     "Non-US pooled rank IC (OOS 2019\u201325)",
-    "+0.0472 [+0.0303, +0.0628], unhaircut"
+    "+0.0410 [+0.0233, +0.0583], unhaircut; the fit with the split-adjusted price read +0.0472"
    ],
    [
     "Non-US blocs cleared to publish a list",
-    "2 of 21 (India, Korea), both SHADOW"
+    "0 of 21 (none)"
    ]
   ],
   "surface": {
@@ -56,9 +54,9 @@
  },
  "perf_class": "ranker",
  "horizon_sessions": 21,
- "benchmark": "SPY (India/Korea shadow: local index)",
+ "benchmark": "SPY (non-US ranks: local index)",
  "target_return": null,
- "status": "research (US list, owner decision D-024) \u2014 do not trade alone: no proven gain over a plain 12-1 momentum list or over the average stock, shown beside it; decide again 2027-03-16. FIT WITH CONDITIONS; registered tests S1 to S4 not met; non-US blocs in SHADOW",
+ "status": "research (US list, owner decision D-024) \u2014 do not trade alone: no proven gain over a plain 12-1 momentum list or over the average stock, shown beside it; decide again 2027-03-16. FIT WITH CONDITIONS; registered tests S1 to S4 not met; non-US: ranks only, no list",
  "owner": "Digant",
  "created": "2026-09-09",
  "version": "v2.1",
@@ -93,7 +91,7 @@
   {
    "v": "v2.1",
    "date": "2026-12-23",
-   "summary": "Clean US refit: eight inputs that carried the future removed (94 \u2192 86); US figures restated; ratings unchanged. The non-US fit still reads the split-adjusted price; its refit is running. Change memo docs/CHG_M-022_2026-12-23_clean_inputs.md.",
+   "summary": "Clean refit: eight US inputs that carried the future removed (94 \u2192 86) and the split-adjusted price removed from the non-US fit (86 \u2192 85); figures restated; ratings unchanged. Change memos docs/CHG_M-022_2026-12-23_clean_inputs.md and docs/CHG_M-022_2026-12-23_nonus_price.md.",
    "metrics": {
     "us_ic": 0.0171,
     "us_ra_excess_pct": 0.285,
@@ -152,6 +150,7 @@
   "evidence": [
    "SPEC.md",
    "docs/CHG_M-022_2026-12-23_clean_inputs.md",
+   "docs/CHG_M-022_2026-12-23_nonus_price.md",
    "docs/CHG_M-022_2026-09-17.md",
    "results/US_V2_REPORT.md",
    "results/global/GLOBAL_REPORT.md",
@@ -199,7 +198,7 @@
  ],
  "development": {
   "purpose": "Rank liquid US names each week by expected 21-session excess return so the owner's 10-name swing book is drawn from the top of a measured ranking rather than from a discretionary read. v2 extends the same estimand to 21 non-US markets from the dashboard's survivor-only panel; non-US output is SHADOW and sizes nothing.",
-  "use": "Weekly list; production selection = top-10 by score/ATR one per sector; hold 21 sessions; disaster stop 3\u00d7ATR; sizing is the owner's. Non-US: a per-market SHADOW candidate list, published only where the independent validation rating says `list` (today India and Korea); every other market is scored with its status attached and no picks.",
+  "use": "Weekly list; production selection = top-10 by score/ATR one per sector; hold 21 sessions; disaster stop 3\u00d7ATR; sizing is the owner's. Non-US: a per-market SHADOW candidate list, published only where the registered gates pass and the independent validation rating says `list` (none since 2026-12-25: India and Korea fell below the +0.8 gate on the clean run); every other market is scored with its status attached and no picks.",
   "business_need": "M-021 showed the owner's fixed-target/ATR-stop plan is structurally unprofitable and that price features carry ~0.01 IC of direction at 10 sessions; the successor lengthens the horizon, targets the excess return and adds events/fundamentals.",
   "data_inputs": "2,546,895 name-weeks, 3,268 names, 1,397 cohorts 2003\u21922026 (weekly; daily from 2025-09); 138 features; label = 21-session return from the next open, within-date demeaned. v2 global dataset: 6,889,428 rows, 22 markets, 86 features, built 2026-09-17 05:24 (results/global/dataset_global_meta.json); non-US cohorts from 2016-07 (every 5th session; every session from 2025-09-01), survivor-only, USD floors via a PIT FX series carried back before 2020-02-25.",
   "methodology": "Since 2026-12-23 the US fit (xgb_A86) leaves out eight inputs that carried the future; figures are the mean of three seeds on the same folds. xgb_reg on within-date rank inputs; expanding walk-forward with annual refits 2016\u20132025, 90-day purge/embargo, acceptance window 2025-09\u21922026-07 scored once; benchmark ladder of 10 single-feature/rule scores on identical folds; 30 configurations logged. v2 global: G_pooled \u2014 one XGBoost regressor (hyper-parameters frozen from v1) on 86 features ranked within (market, date), trained on all 22 markets including the US rows from 2003, expanding annual refits, OOS 2019\u20132025 with a 90-day purge/embargo, acceptance 2025-09\u2192 scored once, month-block bootstrap CIs; gates S1g/S2g/S5g per market plus a 60-names-a-day floor.",
@@ -221,8 +220,8 @@
    "XBRL fundamentals exist only from 2009; several ratios have < 50% coverage; missingness is informative and kept native.",
    "Non-US survivorship is NOT MEASURABLE (validation F-V3-01, High): both pre-registered estimators are structurally underpowered, the panel's own dying-name cohort implies a haircut of order 1\u20132.6pp per entry, and the \u2248 0 estimate must not be published. Every non-US per-entry figure on this card is an UNHAIRCUT upper bound on relative ranking quality; no absolute-return claim is made.",
    "Denmark, Finland, Norway and Poland are NOT MEASURABLE \u2014 no (market, date) cell has more than 30 floored names, so a per-date rank IC is undefined at every date; they are reported, not omitted, and excluded from the Europe pool (F-V3-02).",
-   "The pre-registered production rule (top-10 by score/ATR, one per sector) costs most of the measurable edge in every market: top-10 by raw score beats it in 18 of 18 markets, median +0.47pp and up to +1.37pp (Korea) / +1.27pp (US) per entry, and 8 markets would pass S2g instead of 3 (F-V3-15, High). Not swapped on this run \u2014 the replacement is pre-registered in SPEC \u00a74.4 and a shadow challenger list is published beside every production list.",
-   "The global gates never require the model to beat a free benchmark (F-V3-12, High): 12-1 momentum beats it on both IC and list in Hong Kong (+0.036 / +1.27% vs +0.031 / +0.82%) and Germany, and 1-month reversal alone reaches +0.082 in China. The paired test is condition U2-3.",
+   "The pre-registered production rule (top-10 by score/ATR, one per sector) costs most of the measurable edge in every market: top-10 by raw score beats it in 18 of 18 markets, median +0.47pp and up to +1.37pp (Korea) / +1.27pp (US) per entry, and 8 markets would pass S2g instead of 3 (F-V3-15, High). Not swapped on this run \u2014 the replacement is pre-registered in SPEC \u00a74.4 and a shadow challenger list is published beside every production list. [clean fit, 2026-12-23: raw score is ahead in 18 of 18 markets, median +0.40pp]",
+   "The global gates never require the model to beat a free benchmark (F-V3-12, High): 12-1 momentum beats it on both IC and list in Hong Kong (+0.036 / +1.27% vs +0.031 / +0.82%) and Germany, and 1-month reversal alone reaches +0.082 in China. The paired test is condition U2-3. [clean fit, 2026-12-23: Hong Kong +0.021 / +1.10% against momentum +0.036 / +1.27%]",
    "Index conventions are mixed: XETR:DAX is a total-return index while the panel's returns are price-only, so Germany's vs-index column is not like-for-like (\u22480.2\u20130.25pp per tranche); every other index is a price index (F-V3-03). The acceptance window is ~11\u201312 independent tranches, not confirmation (F-V3-16), and PBO / deflated Sharpe are stale for the v2 ledger (F-V3-05).",
    "China's IC is an avoidance signal, not candidate-list quality: top-side capture 0.23 (77% of the decile spread is the bottom decile) and a pure low-volatility sort reproduces 86% of the IC (F-V3-17)."
   ],
@@ -473,15 +472,15 @@
     "S4_pass": false
    },
    "global": {
-    "champion": "G_pooled",
+    "champion": "G_pooled_noP",
     "population": "21 non-US markets + the US rows of the global panel, floored pond (USD 5M/day, close \u2265 USD 1; US $10M/$5)",
     "split": "expanding walk-forward, annual refits, OOS 2019\u20132025 (cutoff 1 Jan \u2212 90 days); acceptance 2025-09\u2192 scored once",
-    "nonus_pooled_ic": 0.0472,
+    "nonus_pooled_ic": 0.041,
     "nonus_pooled_ic_ci": [
-     0.0303,
-     0.0628
+     0.0233,
+     0.0583
     ],
-    "nonus_lists_mean_excess_pct": 0.35,
+    "nonus_lists_mean_excess_pct": 0.24,
     "benchmarks_pooled_nonus_ic": {
      "random": 0.0013,
      "atr": -0.0213,
@@ -492,55 +491,75 @@
     "alternatives_pooled_nonus_ic": {
      "G_ridge_pooled": 0.0229,
      "G_transfer_US": 0.0239,
+     "G_pooled": 0.0472,
      "G_pooled_exUS": 0.0395,
      "G_pooled_hl4": 0.0451,
      "G_pooled_mkcat": 0.0471
     },
     "per_market_ic": {
-     "Australia": 0.0245,
-     "Canada": 0.051,
-     "China": 0.0941,
-     "France": 0.0769,
-     "Germany": 0.0417,
-     "Hong Kong": 0.0315,
-     "India": 0.0374,
-     "Italy": 0.0599,
-     "Japan": 0.0431,
-     "Korea": 0.0675,
-     "Netherlands": 0.0355,
-     "Singapore": 0.0061,
-     "Spain": 0.0133,
-     "Sweden": 0.0208,
-     "Switzerland": 0.0643,
-     "Taiwan": 0.0281,
-     "UK": 0.0354,
-     "US": 0.0295
+     "Australia": 0.0365,
+     "Canada": 0.0503,
+     "China": 0.093,
+     "France": 0.0621,
+     "Germany": 0.029,
+     "Hong Kong": 0.0215,
+     "India": 0.0357,
+     "Italy": 0.0477,
+     "Japan": 0.0246,
+     "Korea": 0.0702,
+     "Netherlands": 0.0186,
+     "Singapore": -0.0035,
+     "Spain": 0.0137,
+     "Sweden": 0.0134,
+     "Switzerland": 0.0483,
+     "Taiwan": 0.0356,
+     "UK": 0.0297,
+     "US": 0.0325
     },
     "per_market_status": {
      "Australia": "SIGNAL-ONLY",
      "Canada": "SIGNAL-ONLY",
      "China": "SIGNAL-ONLY",
      "France": "SIGNAL-ONLY",
-     "Germany": "SIGNAL-ONLY",
-     "Hong Kong": "COVERED",
-     "India": "COVERED",
+     "Germany": "NOT FIT",
+     "Hong Kong": "NOT FIT",
+     "India": "SIGNAL-ONLY",
      "Italy": "SIGNAL-ONLY",
-     "Japan": "SIGNAL-ONLY",
-     "Korea": "COVERED",
+     "Japan": "NOT FIT",
+     "Korea": "SIGNAL-ONLY",
      "Netherlands": "NOT FIT",
      "Singapore": "NOT FIT",
      "Spain": "NOT FIT",
      "Sweden": "NOT FIT",
      "Switzerland": "SIGNAL-ONLY",
      "Taiwan": "SIGNAL-ONLY",
-     "UK": "SIGNAL-ONLY",
+     "UK": "NOT FIT",
      "US": "SIGNAL-ONLY",
      "Denmark": "NOT MEASURABLE",
      "Finland": "NOT MEASURABLE",
      "Norway": "NOT MEASURABLE",
      "Poland": "NOT MEASURABLE"
     },
-    "note": "Every per-entry figure is UNHAIRCUT for survivorship (F-V3-01). ICs are within-market and not comparable across markets. Source results/walkforward_global.json and results/global/GLOBAL_REPORT.md."
+    "note": "Every per-entry figure is UNHAIRCUT for survivorship (F-V3-01). ICs are within-market and not comparable across markets. Since 2026-12-23 the fit leaves out the split-adjusted share price; the alternatives listed all read it and can no longer be champion. Source results/walkforward_global.json.",
+    "price_input_effect": {
+     "what": "clean minus old fit, same rows, 2019\u201325, 90% interval from whole months",
+     "list_pts_per_entry": {
+      "diff": -0.0825,
+      "ci90": [
+       -0.149,
+       -0.0178
+      ],
+      "n": 7006
+     },
+     "rank_ic": {
+      "diff": -0.007,
+      "ci90": [
+       -0.0114,
+       -0.003
+      ],
+      "n": 4950
+     }
+    }
    },
    "us_v2_challengers": {
     "decision": "NO SWAP on either leg; gate S3h FAIL \u2014 the v1 champion, production rule and rating stand",
@@ -675,7 +694,7 @@
    ]
   },
   "summary": {
-   "verdict": "US: the top-10 gain is not proven once the inputs that carried the future are out (+0.29% per entry, below zero since 2021). No book. Non-US lists stay SHADOW: India and Korea only.",
+   "verdict": "US: the top-10 gain is not proven once the inputs that carried the future are out (+0.29% per entry, below zero since 2021). No book. No list outside the US: India and Korea lost theirs on the clean run.",
    "evidence": [
     {
      "label": "US rank IC, walk-forward 2016\u201325",
@@ -694,13 +713,13 @@
     },
     {
      "label": "Non-US pooled rank IC, OOS 2019\u201325",
-     "value": "+0.0472 [+0.0303, +0.0628]",
-     "vs": "12-1 momentum +0.0251 (CI spans 0) \u00b7 US-only transfer +0.0239"
+     "value": "+0.0410 [+0.0233, +0.0583]",
+     "vs": "12-1 momentum +0.0251 \u00b7 the fit that read the split-adjusted price +0.0472"
     },
     {
      "label": "Non-US blocs cleared to publish a list",
-     "value": "2 of 21 (India, Korea)",
-     "vs": "6 ranking-only \u00b7 9 NOT FIT \u00b7 4 not measurable \u00b7 Europe bloc NOT FIT"
+     "value": "0 of 21 (none)",
+     "vs": "6 ranking-only \u00b7 the other markets not fit or not measurable \u00b7 Europe bloc NOT FIT"
     },
     {
      "label": "CSCV PBO (v1 ledger; stale for v2)",
@@ -719,7 +738,7 @@
   "validator": "Lane V3 / V3b \u2014 independent validation (did not build the model; IC, selection rules, bootstrap and gate logic re-implemented from the written definitions)",
   "rating": "FIT WITH CONDITIONS (US ranked candidate list; unchanged from v1)",
   "rating_book": "NOT FIT",
-  "reliance": "Limited. Use A (ranked candidate list for discretionary swing selection): reliance permitted as one input among several, alongside a 12-1 momentum ranking, once conditions C1-C5 are cleared. Use B (autopilot 10-name book to beat SPY): no reliance \u2014 without the inputs that carried the future the book has beta 0.93, alpha \u22126.2% a year (t = \u22121.2) and returned \u22121.3% a year against SPY's +14.4% over 2021-2026. v2 \u2014 non-US: no reliance beyond a SHADOW relative ranking within a single market. A candidate list may be read for India and Korea only, as one input, never as a book; Japan, Canada, France, Switzerland, Italy and the UK are ranking-only; every other market and the Europe bloc publish no picks. No absolute return, no 'beats the local index' claim and no cross-market comparison is supported, and every non-US per-entry figure is unhaircut for survivorship (F-V3-01).",
+  "reliance": "Limited. Use A (ranked candidate list for discretionary swing selection): reliance permitted as one input among several, alongside a 12-1 momentum ranking, once conditions C1-C5 are cleared. Use B (autopilot 10-name book to beat SPY): no reliance \u2014 without the inputs that carried the future the book has beta 0.93, alpha \u22126.2% a year (t = \u22121.2) and returned \u22121.3% a year against SPY's +14.4% over 2021-2026. v2 \u2014 non-US: no reliance beyond a SHADOW relative ranking within a single market. No candidate list is issued outside the US since 2026-12-25 (India and Korea fell below the +0.8 gate on the clean run); Japan, Canada, France, Switzerland, Italy and the UK are ranking-only; every other market and the Europe bloc publish no picks. No absolute return, no 'beats the local index' claim and no cross-market comparison is supported, and every non-US per-entry figure is unhaircut for survivorship (F-V3-01).",
   "conditions": [
    {
     "id": "C1",
@@ -819,7 +838,7 @@
     "text": "Korea's acceptance excess turns positive over the next two quarters of settled outcomes, or Korea reverts to ranking-only.",
     "owner": "Digant",
     "due": "2026-12-31",
-    "status": "open"
+    "status": "closed 2026-12-25 \u2014 the second branch applies: Korea is ranking-only (excess since September 2025 \u22121.33 per entry on the clean fit, and the 2019\u201325 gate fails)"
    },
    {
     "id": "U2-5",
@@ -1063,7 +1082,7 @@
     "severity": "High",
     "title": "Eight US inputs carried information from the future: the share-price level was split-adjusted (an old value contains later splits) and seven earnings-date and insider inputs were blank for companies that later died. The non-US fit used the split-adjusted price too.",
     "remediation": "Refit without them on the same folds, republish every figure from the clean fit, and serve the clean fit.",
-    "status": "open \u2014 US refitted on 86 inputs and served from 2026-12-23 (results/clean_fit_2026q4.json, docs/CHG_M-022_2026-12-23_clean_inputs.md); the non-US refit without the price is running"
+    "status": "closed 2026-12-23 \u2014 US refitted on 86 inputs (results/clean_fit_2026q4.json) and the non-US fit on 85 (results/walkforward_global.json, G_pooled_noP); both are served. Memos docs/CHG_M-022_2026-12-23_clean_inputs.md and docs/CHG_M-022_2026-12-23_nonus_price.md"
    }
   ],
   "counts": {
@@ -1072,7 +1091,7 @@
    "Low": 5
   },
   "summary": {
-   "verdict": "US rating unchanged \u2014 v2 raised nothing and lowered nothing (0/7 challengers, 0/4 rules, S3h FAIL). Non-US: NOT FIT as a bloc-publishing system; only India and Korea carry enough verified evidence to publish a SHADOW list.",
+   "verdict": "US rating unchanged \u2014 v2 raised nothing and lowered nothing (0/7 challengers, 0/4 rules, S3h FAIL). Non-US: NOT FIT as a bloc-publishing system; India and Korea lost their SHADOW list on the clean run of 2026-12-25.",
    "top_findings": [
     "Survivorship is NOT MEASURABLE from the pre-registered tests (F-V3-01, High): every non-US per-entry figure is an unhaircut upper bound, and the panel's own dying-name cohort implies a haircut larger than the whole S2g bar.",
     "The pre-registered production rule (score/ATR, one per sector) loses to top-10 by raw score in 18 of 18 markets, median +0.47pp per entry \u2014 8 markets would pass S2g instead of 3 (F-V3-15, High). Disclosed, not swapped.",
@@ -1082,7 +1101,7 @@
     "As one input among several into the owner's discretionary swing shortlist, in the 25% momentum sleeve, provided a 12-1 momentum ranking is run beside it and the two lists are compared before selection.",
     "As a research artefact and as the incumbent in the vendor benchmark, provided the champion's own failure of BENCHMARK_PROTOCOL section 4 is disclosed to every entrant.",
     "As the source of a settled-vintage outcome log (picks_log.json) \u2014 the forward record is the most useful evidence this model can now produce.",
-    "Non-US, India and Korea only: a top-10 SHADOW candidate list within that single market, read as one input, never as a book and never compared across markets.",
+    "Non-US, India and Korea: the within-market ranking only since 2026-12-25. The clean run fell below the +0.8 gate, so no list is issued.",
     "Non-US, Japan / Canada / France / Switzerland / Italy / UK: the within-market ranking only \u2014 no published list."
    ],
    "must_not": [
@@ -1099,7 +1118,7 @@
   "open_medium": 12,
   "open_low": 5,
   "oldest_open_days": 0,
-  "rating_global": "NOT FIT as a bloc-publishing system. India and Korea: FIT WITH CONDITIONS \u2014 SHADOW list. Japan, Canada, France, Switzerland, Italy, UK: FIT WITH CONDITIONS \u2014 ranking only, no list. Hong Kong, Germany, China, Taiwan, Australia, Netherlands, Spain, Sweden, Singapore: NOT FIT. Denmark, Finland, Norway, Poland: NOT MEASURABLE. Europe bloc: NOT FIT (SIGNAL-ONLY, no picks). No non-US bloc is validated.",
+  "rating_global": "NOT FIT as a bloc-publishing system. India and Korea: FIT WITH CONDITIONS \u2014 SHADOW list (none issued since 2026-12-25: the clean run is below the +0.8 gate). Japan, Canada, France, Switzerland, Italy, UK: FIT WITH CONDITIONS \u2014 ranking only, no list. Hong Kong, Germany, China, Taiwan, Australia, Netherlands, Spain, Sweden, Singapore: NOT FIT. Denmark, Finland, Norway, Poland: NOT MEASURABLE. Europe bloc: NOT FIT (SIGNAL-ONLY, no picks). No non-US bloc is validated.",
   "ratings_by_market": {
    "India": {
     "rating": "FIT WITH CONDITIONS",
@@ -1329,149 +1348,149 @@
   {
    "name": "global_ic_by_market_oos_2019_2025",
    "file": "results/walkforward_global.json",
-   "key": "G_pooled.pooled.pooled.ic_by_market",
+   "key": "G_pooled_noP.pooled.pooled.ic_by_market",
    "points": [
     [
      "Australia",
-     0.0245
+     0.0365
     ],
     [
      "Canada",
-     0.051
+     0.0503
     ],
     [
      "China",
-     0.0941
+     0.093
     ],
     [
      "France",
-     0.0769
+     0.0621
     ],
     [
      "Germany",
-     0.0417
+     0.029
     ],
     [
      "Hong Kong",
-     0.0315
+     0.0215
     ],
     [
      "India",
-     0.0374
+     0.0357
     ],
     [
      "Italy",
-     0.0599
+     0.0477
     ],
     [
      "Japan",
-     0.0431
+     0.0246
     ],
     [
      "Korea",
-     0.0675
+     0.0702
     ],
     [
      "Netherlands",
-     0.0355
+     0.0186
     ],
     [
      "Singapore",
-     0.0061
+     -0.0035
     ],
     [
      "Spain",
-     0.0133
+     0.0137
     ],
     [
      "Sweden",
-     0.0208
+     0.0134
     ],
     [
      "Switzerland",
-     0.0643
+     0.0483
     ],
     [
      "Taiwan",
-     0.0281
+     0.0356
     ],
     [
      "UK",
-     0.0354
+     0.0297
     ],
     [
      "US",
-     0.0295
+     0.0325
     ]
    ]
   },
   {
    "name": "global_india_ic_by_year_oos",
    "file": "results/walkforward_global.json",
-   "key": "G_pooled.pooled.per_market.India.screen.ic_by_year",
+   "key": "G_pooled_noP.pooled.per_market.India.screen.ic_by_year",
    "points": [
     [
      "2019",
-     0.0503
+     0.0425
     ],
     [
      "2020",
-     0.048
+     0.0444
     ],
     [
      "2021",
-     0.0684
+     0.0687
     ],
     [
      "2022",
-     0.0049
+     -0.007
     ],
     [
      "2023",
-     0.0497
+     0.0386
     ],
     [
      "2024",
-     0.0066
+     0.0225
     ],
     [
      "2025",
-     0.0318
+     0.0416
     ]
    ]
   },
   {
    "name": "global_korea_ic_by_year_oos",
    "file": "results/walkforward_global.json",
-   "key": "G_pooled.pooled.per_market.Korea.screen.ic_by_year",
+   "key": "G_pooled_noP.pooled.per_market.Korea.screen.ic_by_year",
    "points": [
     [
      "2019",
-     0.0507
+     0.0562
     ],
     [
      "2020",
-     0.0397
+     0.0412
     ],
     [
      "2021",
-     0.0273
+     0.0414
     ],
     [
      "2022",
-     0.0868
+     0.0903
     ],
     [
      "2023",
-     0.0959
+     0.092
     ],
     [
      "2024",
-     0.0822
+     0.0825
     ],
     [
      "2025",
-     0.1031
+     0.098
     ]
    ]
   }
@@ -1657,155 +1676,133 @@
     "status",
     "validation"
    ],
-   "as_of": "2026-09-17 10:01",
-   "scored": 7805,
-   "champion": "G_pooled",
+   "as_of": "2026-12-25 14:38",
+   "scored": 7431,
+   "champion": "G_pooled_noP",
    "blocs": {
     "Australia": {
-     "as_of": "2026-09-14",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "SIGNAL-ONLY",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 139,
+     "n_eligible": 122,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "Canada": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "SIGNAL-ONLY",
      "validation": "FIT WITH CONDITIONS \u2014 ranking only",
      "use": "ranking-only",
-     "n_eligible": 196,
+     "n_eligible": 184,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "China": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "SIGNAL-ONLY",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 3443,
+     "n_eligible": 3121,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "Hong Kong": {
-     "as_of": "2026-09-15",
-     "status": "SIGNAL-ONLY",
-     "gate_status": "COVERED",
+     "as_of": "2026-12-24",
+     "status": "NOT FIT",
+     "gate_status": "NOT FIT",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 258,
+     "n_eligible": 245,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "India": {
-     "as_of": "2026-09-15",
-     "status": "LIST",
-     "gate_status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "use": "list",
-     "n_eligible": 298,
-     "n_picks": 10,
-     "picks": [
-      "ABCAPITAL.NS",
-      "HFCL.NS",
-      "SHREEJISPG.NS",
-      "SKYGOLD.NS",
-      "VIYASH.NS",
-      "RAIN.NS",
-      "CUPID.NS",
-      "AEGISLOG.NS",
-      "ADANIGREEN.NS",
-      "PRESTIGE.NS"
-     ],
-     "n_challenger_picks": 10
-    },
-    "Japan": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "SIGNAL-ONLY",
+     "validation": "FIT WITH CONDITIONS",
+     "use": "list",
+     "n_eligible": 296,
+     "n_picks": 0,
+     "picks": [],
+     "n_challenger_picks": 0
+    },
+    "Japan": {
+     "as_of": "2026-12-24",
+     "status": "NOT FIT",
+     "gate_status": "NOT FIT",
      "validation": "FIT WITH CONDITIONS \u2014 ranking only",
      "use": "ranking-only",
-     "n_eligible": 652,
+     "n_eligible": 613,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "Korea": {
-     "as_of": "2026-09-15",
-     "status": "LIST",
-     "gate_status": "COVERED",
+     "as_of": "2026-12-24",
+     "status": "SIGNAL-ONLY",
+     "gate_status": "SIGNAL-ONLY",
      "validation": "FIT WITH CONDITIONS",
      "use": "list",
-     "n_eligible": 247,
-     "n_picks": 10,
-     "picks": [
-      "043260.KS",
-      "001440.KS",
-      "018880.KS",
-      "006800.KS",
-      "476830.KS",
-      "100090.KS",
-      "035900.KS",
-      "122640.KS",
-      "475150.KS",
-      "267250.KS"
-     ],
-     "n_challenger_picks": 10
+     "n_eligible": 270,
+     "n_picks": 0,
+     "picks": [],
+     "n_challenger_picks": 0
     },
     "Singapore": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "NOT FIT",
      "gate_status": "NOT FIT",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 29,
+     "n_eligible": 26,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "Taiwan": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "SIGNAL-ONLY",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 313,
+     "n_eligible": 265,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "UK": {
-     "as_of": "2026-09-15",
-     "status": "SIGNAL-ONLY",
-     "gate_status": "SIGNAL-ONLY",
+     "as_of": "2026-12-24",
+     "status": "NOT FIT",
+     "gate_status": "NOT FIT",
      "validation": "FIT WITH CONDITIONS \u2014 ranking only",
      "use": "ranking-only",
-     "n_eligible": 148,
+     "n_eligible": 137,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     },
     "Europe": {
-     "as_of": "2026-09-15",
+     "as_of": "2026-12-24",
      "status": "SIGNAL-ONLY",
      "gate_status": "n/a (gates are per market)",
      "validation": "NOT FIT",
      "use": "none",
-     "n_eligible": 364,
+     "n_eligible": 381,
      "n_picks": 0,
      "picks": [],
      "n_challenger_picks": 0
     }
    },
-   "note": "SHADOW only \u2014 never traded, never sized; challenger picks follow the SPEC \u00a74.4 pre-registered raw-score rule.",
+   "note": "No list is issued outside the US since 2026-12-25: India and Korea fell below the registered +0.8 gate on the clean run. Scores and their order within a market stay in the source file.",
    "columns": [
     {
      "key": "symbol",
@@ -1866,429 +1863,8 @@
      "label": "Why"
     }
    ],
-   "rows": [
-    {
-     "symbol": "ABCAPITAL.NS",
-     "name": "Aditya Birla Capital",
-     "sector": "Financials",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 1.0,
-     "rank_raw": 20,
-     "rank_pct": 0.0392,
-     "score": 0.0097,
-     "score_ra": 0.3747,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 3.952,
-     "stop_pct": 7.7379,
-     "atr_pct14": 0.0258,
-     "dvol_m": 10.1568,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 3.9th pct, risk-adjusted #1; ATR 2.6%/day \u2192 stop 8%; USD 10M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "HFCL.NS",
-     "name": "HFCL",
-     "sector": "Information Technology",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 2.0,
-     "rank_raw": 1,
-     "rank_pct": 0.002,
-     "score": 0.0158,
-     "score_ra": 0.2936,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 2.3162,
-     "stop_pct": 16.0973,
-     "atr_pct14": 0.0537,
-     "dvol_m": 30.7514,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 0.2th pct, risk-adjusted #2; ATR 5.4%/day \u2192 stop 16%; USD 31M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "SHREEJISPG.NS",
-     "name": "Shreeji Shipping Global Limited",
-     "sector": "Industrials",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 4.0,
-     "rank_raw": 16,
-     "rank_pct": 0.0314,
-     "score": 0.0101,
-     "score_ra": 0.2591,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 7.1362,
-     "stop_pct": 11.6941,
-     "atr_pct14": 0.039,
-     "dvol_m": 6.2559,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 3.1th pct, risk-adjusted #4; ATR 3.9%/day \u2192 stop 12%; USD 6M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "SKYGOLD.NS",
-     "name": "Sky Gold and Diamonds Limited",
-     "sector": "Consumer Discretionary",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 8.0,
-     "rank_raw": 14,
-     "rank_pct": 0.0275,
-     "score": 0.0103,
-     "score_ra": 0.2177,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 8.2359,
-     "stop_pct": 14.2049,
-     "atr_pct14": 0.0473,
-     "dvol_m": 6.8281,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 2.7th pct, risk-adjusted #8; ATR 4.7%/day \u2192 stop 14%; USD 7M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "VIYASH.NS",
-     "name": "Viyash Scientific Limited",
-     "sector": "Health Care",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 9.0,
-     "rank_raw": 28,
-     "rank_pct": 0.0549,
-     "score": 0.0082,
-     "score_ra": 0.2174,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 2.5759,
-     "stop_pct": 11.2637,
-     "atr_pct14": 0.0375,
-     "dvol_m": 9.0564,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 5.5th pct, risk-adjusted #9; ATR 3.8%/day \u2192 stop 11%; USD 9M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "RAIN.NS",
-     "name": "Rain Industries Limited",
-     "sector": "Materials",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 13.0,
-     "rank_raw": 13,
-     "rank_pct": 0.0255,
-     "score": 0.0111,
-     "score_ra": 0.2078,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 2.0526,
-     "stop_pct": 15.9715,
-     "atr_pct14": 0.0532,
-     "dvol_m": 8.2074,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 2.5th pct, risk-adjusted #13; ATR 5.3%/day \u2192 stop 16%; USD 8M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "CUPID.NS",
-     "name": "Cupid Limited",
-     "sector": "Consumer Staples",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 22.0,
-     "rank_raw": 44,
-     "rank_pct": 0.0863,
-     "score": 0.0067,
-     "score_ra": 0.1708,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 2.9672,
-     "stop_pct": 11.7022,
-     "atr_pct14": 0.039,
-     "dvol_m": 39.3739,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 8.6th pct, risk-adjusted #22; ATR 3.9%/day \u2192 stop 12%; USD 39M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "AEGISLOG.NS",
-     "name": "Aegis Logistics",
-     "sector": "Energy",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 24.0,
-     "rank_raw": 33,
-     "rank_pct": 0.0647,
-     "score": 0.0078,
-     "score_ra": 0.1609,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 13.8082,
-     "stop_pct": 14.5013,
-     "atr_pct14": 0.0483,
-     "dvol_m": 9.0957,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 6.5th pct, risk-adjusted #24; ATR 4.8%/day \u2192 stop 15%; USD 9M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "ADANIGREEN.NS",
-     "name": "Adani Green Energy",
-     "sector": "Utilities",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 72.0,
-     "rank_raw": 148,
-     "rank_pct": 0.2902,
-     "score": 0.0017,
-     "score_ra": 0.0542,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 13.0935,
-     "stop_pct": 9.5729,
-     "atr_pct14": 0.0319,
-     "dvol_m": 13.9572,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 29.0th pct, risk-adjusted #72; ATR 3.2%/day \u2192 stop 10%; USD 14M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "PRESTIGE.NS",
-     "name": "Prestige Estates Projects",
-     "sector": "Real Estate",
-     "bloc": "India",
-     "market": "India",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 145.0,
-     "rank_raw": 310,
-     "rank_pct": 0.6078,
-     "score": -0.0027,
-     "score_ra": -0.0701,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 14.7837,
-     "stop_pct": 11.5554,
-     "atr_pct14": 0.0385,
-     "dvol_m": 8.1311,
-     "thesis": "SHADOW \u2014 relative ranking within one market (India); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 60.8th pct, risk-adjusted #145; ATR 3.9%/day \u2192 stop 12%; USD 8M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "043260.KS",
-     "name": "Sungho Electronics Corp.",
-     "sector": "Information Technology",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 1.0,
-     "rank_raw": 3,
-     "rank_pct": 0.0083,
-     "score": 0.0189,
-     "score_ra": 0.1729,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 12.3339,
-     "stop_pct": 32.8789,
-     "atr_pct14": 0.1096,
-     "dvol_m": 11.8993,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 0.8th pct, risk-adjusted #1; ATR 11.0%/day \u2192 stop 33%; USD 12M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "001440.KS",
-     "name": "Taihan Cable & Solution",
-     "sector": "Industrials",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 3.0,
-     "rank_raw": 15,
-     "rank_pct": 0.0413,
-     "score": 0.0107,
-     "score_ra": 0.1672,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 20.4709,
-     "stop_pct": 19.2458,
-     "atr_pct14": 0.0642,
-     "dvol_m": 23.439,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 4.1th pct, risk-adjusted #3; ATR 6.4%/day \u2192 stop 19%; USD 23M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "018880.KS",
-     "name": "Hanon Systems",
-     "sector": "Consumer Discretionary",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 5.0,
-     "rank_raw": 49,
-     "rank_pct": 0.135,
-     "score": 0.0068,
-     "score_ra": 0.1548,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 2.4727,
-     "stop_pct": 13.1835,
-     "atr_pct14": 0.0439,
-     "dvol_m": 6.1512,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 13.5th pct, risk-adjusted #5; ATR 4.4%/day \u2192 stop 13%; USD 6M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "006800.KS",
-     "name": "MIRAE ASSET SEC",
-     "sector": "Financials",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 6.0,
-     "rank_raw": 36,
-     "rank_pct": 0.0992,
-     "score": 0.0078,
-     "score_ra": 0.1447,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 23.5159,
-     "stop_pct": 16.2474,
-     "atr_pct14": 0.0542,
-     "dvol_m": 24.9309,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 9.9th pct, risk-adjusted #6; ATR 5.4%/day \u2192 stop 16%; USD 25M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "476830.KS",
-     "name": "Rznomics Inc.",
-     "sector": "Health Care",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 8.0,
-     "rank_raw": 10,
-     "rank_pct": 0.0275,
-     "score": 0.0127,
-     "score_ra": 0.1203,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 19.5904,
-     "stop_pct": 31.6538,
-     "atr_pct14": 0.1055,
-     "dvol_m": 5.6798,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 2.8th pct, risk-adjusted #8; ATR 10.6%/day \u2192 stop 32%; USD 6M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "100090.KS",
-     "name": "SK oceanplant Co.,Ltd",
-     "sector": "Materials",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 40.0,
-     "rank_raw": 83,
-     "rank_pct": 0.2287,
-     "score": 0.0039,
-     "score_ra": 0.0524,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 8.9147,
-     "stop_pct": 22.5733,
-     "atr_pct14": 0.0752,
-     "dvol_m": 5.5976,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 22.9th pct, risk-adjusted #40; ATR 7.5%/day \u2192 stop 23%; USD 6M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "035900.KS",
-     "name": "JYP Entertainment Corp",
-     "sector": "Communication Services",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 66.0,
-     "rank_raw": 134,
-     "rank_pct": 0.3691,
-     "score": 0.0007,
-     "score_ra": 0.0195,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 28.7253,
-     "stop_pct": 10.8622,
-     "atr_pct14": 0.0362,
-     "dvol_m": 5.3329,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 36.9th pct, risk-adjusted #66; ATR 3.6%/day \u2192 stop 11%; USD 5M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "122640.KS",
-     "name": "YEST Co.,Ltd.",
-     "sector": "Consumer Staples",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 92.0,
-     "rank_raw": 160,
-     "rank_pct": 0.4408,
-     "score": -0.0006,
-     "score_ra": -0.0072,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 20.8011,
-     "stop_pct": 25.646,
-     "atr_pct14": 0.0855,
-     "dvol_m": 7.4193,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 44.1th pct, risk-adjusted #92; ATR 8.5%/day \u2192 stop 26%; USD 7M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "475150.KS",
-     "name": "SK Eternix Co., Ltd.",
-     "sector": "Utilities",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 160.0,
-     "rank_raw": 290,
-     "rank_pct": 0.7989,
-     "score": -0.007,
-     "score_ra": -0.0868,
-     "pick": true,
-     "challenger_pick": false,
-     "close_usd": 36.6128,
-     "stop_pct": 24.1628,
-     "atr_pct14": 0.0805,
-     "dvol_m": 56.0763,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 79.9th pct, risk-adjusted #160; ATR 8.1%/day \u2192 stop 24%; USD 56M/day. Hold 21 sessions; enter near the close."
-    },
-    {
-     "symbol": "267250.KS",
-     "name": "HD HYUNDAI",
-     "sector": "Energy",
-     "bloc": "Korea",
-     "market": "Korea",
-     "status": "COVERED",
-     "validation": "FIT WITH CONDITIONS",
-     "rank_ra": 215.0,
-     "rank_raw": 346,
-     "rank_pct": 0.9532,
-     "score": -0.0115,
-     "score_ra": -0.1834,
-     "pick": true,
-     "challenger_pick": true,
-     "close_usd": 165.0879,
-     "stop_pct": 18.7884,
-     "atr_pct14": 0.0626,
-     "dvol_m": 21.176,
-     "thesis": "SHADOW \u2014 relative ranking within one market (Korea); validation: FIT WITH CONDITIONS; gate: COVERED; unhaircut for survivorship. Predicted 21-session excess rank 95.3th pct, risk-adjusted #215; ATR 6.3%/day \u2192 stop 19%; USD 21M/day. Hold 21 sessions; enter near the close."
-    }
-   ],
-   "n_rows": 20
+   "rows": [],
+   "n_rows": 0
   },
   "tag": "research list \u2014 do not trade alone",
   "banner": "Research list \u2014 do not trade it alone (D-024). Without the inputs that carried the future its top 10 gained 0.29% per 21-session entry in 2016\u201325 (range \u22120.40 to +0.95; \u22120.13% in 2021\u201325), +0.56% on the 15 months it never saw (\u22120.54 to +1.59), and it shows no proven gain over the plain 12-1 momentum list beside it. Live lists up to 22 December 2026 came from the old fit: they lost 2.9% after costs, 0.4 to 0.9 pt behind SPY. Decided again on 16 March 2027.",
@@ -2301,80 +1877,80 @@
    "note": "The same pre-registered selection applied to the 12-month return skipping the last month, over ATR: at least $10M a day, close at least $5, one name per sector, top 10, written by the scorer on the same night. The research list has not beaten this plain list (D-024); the monitor's rolling paired comparison (vs_mom121_rolling) scores both forward."
   }
  },
- "outputs_note": "The table above is the US research list (results/scores_today.csv): do not trade it alone (owner decision D-024, 2026-12-17); the plain 12-1 momentum list for the same night (results/scores_meta.json bench_mom121_picks) is shown beside it. The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). On 2026-09-17 only India and Korea published a list; both are SHADOW, unhaircut for survivorship, and never a book.",
+ "outputs_note": "The table above is the US research list (results/scores_today.csv): do not trade it alone (owner decision D-024, 2026-12-17); the plain 12-1 momentum list for the same night (results/scores_meta.json bench_mom121_picks) is shown beside it. The non-US SHADOW lists are a second scored population and the card schema carries one outputs source per model: they live in results/global/scores_latest.csv and are surfaced by the panels global_lists (per-bloc status and picks), global_coverage (per-market gate status) and global_validation_status (rating and permitted use per market). India and Korea published a SHADOW list from 2026-09-17 to 2026-12-25; since then no market outside the US does, because the clean run fell below the +0.8 gate.",
  "monitoring": {
-  "psi_max": 0.0005,
+  "psi_max": 0.0088,
   "status": "ok",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-24",
   "source": "web/data/model_monitor.json"
  },
  "explain": {
   "method": "mean |TreeSHAP| (xgboost pred_contribs) of the 3-seed mean of the saved boosters; direction = sign of the Spearman correlation between the input rank and its SHAP value",
-  "as_of": "2026-12-13",
-  "scope": "global G_pooled boosters (non-US SHADOW lists, 22 markets)",
-  "fit": "models/global_G_pooled_s*.ubj (trained through 2026-11-12)",
-  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-12-11)",
+  "as_of": "2026-12-25",
+  "scope": "global G_pooled_noP boosters (non-US rankings, 22 markets)",
+  "fit": "models/global_G_pooled_noP_s*.ubj (trained through 2026-11-19)",
+  "sample": "6,000 rows from the last 10 days of data/dataset_global.parquet (to 2026-12-18)",
   "note": "US list not explained: the champion xgb_A86 is refit every run by code/score_m022.py and its booster is never saved (models/final_m022_meta.joblib is metadata only); persisting it would let this block cover the US list",
   "features": [
    {
-    "name": "f_log_price",
-    "importance": 0.002221,
-    "share_pct": 9.0,
+    "name": "f_idio_vol_63",
+    "importance": 0.001492,
+    "share_pct": 6.8,
     "direction": "\u2212"
    },
    {
-    "name": "f_idio_vol_63",
-    "importance": 0.00161,
-    "share_pct": 6.5,
+    "name": "f_n_names",
+    "importance": 0.001252,
+    "share_pct": 5.7,
     "direction": "\u2212"
    },
    {
     "name": "f_beta_63",
-    "importance": 0.001278,
-    "share_pct": 5.2,
+    "importance": 0.001228,
+    "share_pct": 5.6,
     "direction": "+"
    },
    {
-    "name": "f_n_names",
-    "importance": 0.00123,
-    "share_pct": 5.0,
-    "direction": "\u2212"
-   },
-   {
-    "name": "f_px_sma50",
-    "importance": 0.001012,
-    "share_pct": 4.1,
-    "direction": "\u2212"
-   },
-   {
-    "name": "f_ew_r_63d",
-    "importance": 0.00096,
+    "name": "f_breadth_200",
+    "importance": 0.000848,
     "share_pct": 3.9,
     "direction": "~"
    },
    {
-    "name": "f_ew_vol_21",
-    "importance": 0.000812,
-    "share_pct": 3.3,
+    "name": "f_sec_breadth_50",
+    "importance": 0.000825,
+    "share_pct": 3.8,
+    "direction": "\u2212"
+   },
+   {
+    "name": "f_px_sma50",
+    "importance": 0.000809,
+    "share_pct": 3.7,
     "direction": "\u2212"
    },
    {
     "name": "f_amihud_21",
-    "importance": 0.00076,
-    "share_pct": 3.1,
+    "importance": 0.000772,
+    "share_pct": 3.5,
     "direction": "+"
    },
    {
-    "name": "f_hist_days",
-    "importance": 0.000745,
-    "share_pct": 3.0,
+    "name": "f_ew_r_63d",
+    "importance": 0.000771,
+    "share_pct": 3.5,
+    "direction": "~"
+   },
+   {
+    "name": "f_px_ath",
+    "importance": 0.000724,
+    "share_pct": 3.3,
     "direction": "\u2212"
    },
    {
-    "name": "f_sec_breadth_50",
-    "importance": 0.000742,
-    "share_pct": 3.0,
-    "direction": "\u2212"
+    "name": "f_ew_dd_252",
+    "importance": 0.000692,
+    "share_pct": 3.1,
+    "direction": "~"
    }
   ]
  },

@@ -1,5 +1,8 @@
 # M-022 v2 — global coverage report (full walk-forward)
 
+> **Superseded in part on 2026-12-25.** The champion below, `G_pooled`, read the split-adjusted share price, which carries later splits into old rows. `G_pooled_noP` (85 inputs) serves instead: rank correlation +0.041 [+0.023, +0.058]
+> across the 21 markets, and no market passes the gates for a list (India +0.66 and Korea +0.68 per entry against +0.80). Figures by market: `docs/CHG_M-022_2026-12-23_nonus_price.md`. The tables below stay as the record of the September run.
+
 Source `results/walkforward_global.json`; dataset `data/dataset_global.parquet` built 2026-09-17 05:24 (6,889,428 rows, 22 markets, 86 features pre-ranked within (market, date)). Protocol SPEC §4.2: expanding annual refits, OOS 2019–2025 (cutoff 1 Jan − 90 days), acceptance 2025-09→ fitted through 2025-06; floors USD 5M/day and USD 1 (US $10M/$5); production selection = top-10 by score/ATR14, one per sector, per market; month-block bootstrap CIs.
 
 **Survivorship.** Every non-US universe is today's listing (TradingView dashboard panel, no delistings) — an upward bias on absolute returns and on any 'avoid distress' signal; the claims below are about *relative* ranking quality only, and V-S1 (SPEC §4.2) quantifies the inflation on the US rows.

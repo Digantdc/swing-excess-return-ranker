@@ -1,94 +1,94 @@
 {
- "champion": "G_pooled",
+ "champion": "G_pooled_noP",
  "per_market_override": {},
  "status": {
   "Australia": {
    "S1g": true,
    "S2g": false,
    "S5g": false,
-   "names_per_date_median": 101.0,
+   "names_per_date_median": 103.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Canada": {
    "S1g": true,
    "S2g": false,
    "S5g": false,
-   "names_per_date_median": 132.0,
+   "names_per_date_median": 133.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "China": {
    "S1g": true,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 2236.0,
+   "names_per_date_median": 2243.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "France": {
    "S1g": true,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 77.0,
+   "names_per_date_median": 79.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Germany": {
-   "S1g": true,
+   "S1g": false,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 78.0,
-   "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "names_per_date_median": 79.0,
+   "status": "NOT FIT",
+   "source": "G_pooled_noP"
   },
   "Hong Kong": {
-   "S1g": true,
+   "S1g": false,
    "S2g": true,
    "S5g": true,
    "names_per_date_median": 156.0,
-   "status": "COVERED",
-   "source": "G_pooled"
+   "status": "NOT FIT",
+   "source": "G_pooled_noP"
   },
   "India": {
    "S1g": true,
-   "S2g": true,
+   "S2g": false,
    "S5g": true,
    "names_per_date_median": 185.0,
-   "status": "COVERED",
-   "source": "G_pooled"
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled_noP"
   },
   "Italy": {
    "S1g": true,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 40.0,
+   "names_per_date_median": 41.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Japan": {
-   "S1g": true,
+   "S1g": false,
    "S2g": false,
-   "S5g": true,
-   "names_per_date_median": 503.0,
-   "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "S5g": false,
+   "names_per_date_median": 506.0,
+   "status": "NOT FIT",
+   "source": "G_pooled_noP"
   },
   "Korea": {
    "S1g": true,
-   "S2g": true,
+   "S2g": false,
    "S5g": false,
-   "names_per_date_median": 193.0,
-   "status": "COVERED",
-   "source": "G_pooled"
+   "names_per_date_median": 196.0,
+   "status": "SIGNAL-ONLY",
+   "source": "G_pooled_noP"
   },
   "Netherlands": {
    "S1g": false,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 30.0,
+   "names_per_date_median": 31.0,
    "status": "NOT FIT",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Singapore": {
    "S1g": false,
@@ -96,7 +96,7 @@
    "S5g": false,
    "names_per_date_median": 25.0,
    "status": "NOT FIT",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Spain": {
    "S1g": false,
@@ -104,7 +104,7 @@
    "S5g": false,
    "names_per_date_median": 29.0,
    "status": "NOT FIT",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Sweden": {
    "S1g": false,
@@ -112,39 +112,39 @@
    "S5g": true,
    "names_per_date_median": 42.0,
    "status": "NOT FIT",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Switzerland": {
    "S1g": true,
    "S2g": false,
    "S5g": true,
-   "names_per_date_median": 52.0,
+   "names_per_date_median": 55.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Taiwan": {
    "S1g": true,
    "S2g": false,
    "S5g": false,
-   "names_per_date_median": 203.0,
+   "names_per_date_median": 204.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "UK": {
-   "S1g": true,
+   "S1g": false,
    "S2g": false,
-   "S5g": true,
-   "names_per_date_median": 118.0,
-   "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "S5g": false,
+   "names_per_date_median": 117.5,
+   "status": "NOT FIT",
+   "source": "G_pooled_noP"
   },
   "US": {
    "S1g": true,
    "S2g": false,
    "S5g": false,
-   "names_per_date_median": 1658.0,
+   "names_per_date_median": 1657.0,
    "status": "SIGNAL-ONLY",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Denmark": {
    "S1g": false,
@@ -153,7 +153,7 @@
    "names_per_date_median": null,
    "status": "NOT MEASURABLE",
    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Finland": {
    "S1g": false,
@@ -162,7 +162,7 @@
    "names_per_date_median": null,
    "status": "NOT MEASURABLE",
    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Norway": {
    "S1g": false,
@@ -171,7 +171,7 @@
    "names_per_date_median": null,
    "status": "NOT MEASURABLE",
    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   },
   "Poland": {
    "S1g": false,
@@ -180,7 +180,7 @@
    "names_per_date_median": null,
    "status": "NOT MEASURABLE",
    "reason": "no (market, date) cell with more than 30 floored names \u2014 IC undefined",
-   "source": "G_pooled"
+   "source": "G_pooled_noP"
   }
  }
 }
