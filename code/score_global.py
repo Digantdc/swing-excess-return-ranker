@@ -56,7 +56,7 @@ models = {n: fit_or_load(n) for n in needed}
 if FIT_ONLY: log("fit-only: models saved; the next daily run scores with them"); raise SystemExit(0)
 uni =pd.read_csv(os.path.join(os.environ.get("COCKPIT_DIR", os.path.join(TV, "sp500-dashboard")), "data", "universe.csv")); names = dict(zip(uni.symbol, uni.name))
 from scipy.stats import spearmanr
-rows = []; blocs = {}; asof = {}
+rows = []; blocs = {}; asof = {}; u26 = {}
 for mk in [m for m in d.market.unique() if m != "US"]:
     dm = d[d.market == mk]; f = last_complete(mk, pd.DatetimeIndex(dm.fdate.unique())); src = override.get(mk, champ); boosters, feats, meta = models[src]
     if f is None: continue
@@ -73,6 +73,10 @@ for mk in [m for m in d.market.unique() if m != "US"]:
         # shadow CHALLENGER list (U2-6 / F-V3-15): top-10 by RAW score, one per sector — pre-registered in SPEC §4.4 for the next increment; never a swap
         elr = o[o.eligible].sort_values("score", ascending=False); chal = elr.drop_duplicates("sector").head(10).symbol.tolist() if list_ok else []
         o["pick"] = o.symbol.isin(picks); o["challenger_pick"] = o.symbol.isin(chal)
+        # U2-6 evidence (SPEC §4.4): both picking rules go into the log for every market whose ranking passes S1g, also while no list is shown. Read only by the
+        # registered test of the two rules; not a list to follow, so they stay out of `blocs`, picks_latest.json and the site.
+        if status.get(mk, {}).get("S1g") and o.eligible.sum() >= 60:
+            u26[mk] = {"as_of": asof[mk], "ra": el.drop_duplicates("sector").head(10).symbol.tolist(), "raw": elr.drop_duplicates("sector").head(10).symbol.tolist()}
         blocs[mk] = {"as_of": asof[mk], "status": ("LIST" if list_ok else ("SIGNAL-ONLY" if st in ("COVERED", "SIGNAL-ONLY") else st)), "gate_status": st, "validation": v["rating"], "use": v["use"], "n_eligible": int(o.eligible.sum()), "picks": picks, "challenger_picks": chal, "source_cfg": src, "seed_rho": rho}
     rows.append(o)
 S = pd.concat(rows, ignore_index=True)
@@ -90,5 +94,5 @@ S = S.sort_values(["bloc", "pick", "rank_ra"], ascending=[True, False, True])
 S.to_csv(os.path.join(OUTD, "scores_latest.csv"), index=False)
 meta = {"champion": champ, "overrides": override, "as_of": asof, "blocs": blocs, "scored": int(len(S)), "models": {n: models[n][2] for n in needed}, "ts": time.strftime("%Y-%m-%d %H:%M"), "quick": QUICK}
 json.dump(meta, open(os.path.join(OUTD, "scores_meta.json"), "w"), indent=1); json.dump(blocs, open(os.path.join(OUTD, "picks_latest.json"), "w"), indent=1)
-with open(os.path.join(OUTD, "picks_log.jsonl"), "a") as fh: fh.write(json.dumps({"ts": meta["ts"], "blocs": {k: {"as_of": v["as_of"], "status": v["status"], "picks": v["picks"], "challenger_picks": v.get("challenger_picks", [])} for k, v in blocs.items()}}) + "\n")
+with open(os.path.join(OUTD, "picks_log.jsonl"), "a") as fh: fh.write(json.dumps({"ts": meta["ts"], "blocs": {k: {"as_of": v["as_of"], "status": v["status"], "picks": v["picks"], "challenger_picks": v.get("challenger_picks", [])} for k, v in blocs.items()}, "u26": u26}) + "\n")
 log("blocs: " + "; ".join(f"{k} {v['status']} {v['as_of']} {v['picks'][:10]}" for k, v in blocs.items()))
