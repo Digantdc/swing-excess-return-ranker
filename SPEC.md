@@ -168,5 +168,5 @@ inflation estimate. Both variants are pre-registered; (b) is the primary. Anythi
   (already stored under `sel.top10` in results/walkforward_global.json — NOT used for a v2 decision) and (ii) settled shadow outcomes of both
   lists published side by side from 2026-09-17 (`challenger_picks` in results/global/picks_log.jsonl) over ≥ 2 quarters. Swap rule = §4.1's:
   paired per-date excess CI > 0 AND turnover not worse by > 10 points, per market; decided at the next validation cycle, never in between.
-  Note 2026-12-25: no market shows a list since the clean refit, so `challenger_picks` is empty. Both rules stay in the log under `u26` for every market whose ranking passes S1g
-  (`ra` = score/ATR one per sector, `raw` = raw score one per sector). Entries before that date came from `G_pooled`, which read the split-adjusted price: report the two stretches separately.
+  Note 2026-12-25: no market shows a list since the clean refit, so `challenger_picks` is empty. The rules stay in the log under `u26` for every market whose ranking passes S1g
+  (`ra` = score/ATR one per sector, `raw` = R-raw, `raw_u` = R-raw-u, which had no live log before). Entries before that date came from `G_pooled`, which read the split-adjusted price: report the two stretches separately.

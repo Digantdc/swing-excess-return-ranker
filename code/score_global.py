@@ -73,10 +73,10 @@ for mk in [m for m in d.market.unique() if m != "US"]:
         # shadow CHALLENGER list (U2-6 / F-V3-15): top-10 by RAW score, one per sector — pre-registered in SPEC §4.4 for the next increment; never a swap
         elr = o[o.eligible].sort_values("score", ascending=False); chal = elr.drop_duplicates("sector").head(10).symbol.tolist() if list_ok else []
         o["pick"] = o.symbol.isin(picks); o["challenger_pick"] = o.symbol.isin(chal)
-        # U2-6 evidence (SPEC §4.4): both picking rules go into the log for every market whose ranking passes S1g, also while no list is shown. Read only by the
-        # registered test of the two rules; not a list to follow, so they stay out of `blocs`, picks_latest.json and the site.
+        # U2-6 evidence (SPEC §4.4): the production rule and both registered challengers go into the log for every market whose ranking passes S1g, also while no list is shown. Read only by the
+        # registered test of the rules; not a list to follow, so they stay out of `blocs`, picks_latest.json and the site.
         if status.get(mk, {}).get("S1g") and o.eligible.sum() >= 60:
-            u26[mk] = {"as_of": asof[mk], "ra": el.drop_duplicates("sector").head(10).symbol.tolist(), "raw": elr.drop_duplicates("sector").head(10).symbol.tolist()}
+            u26[mk] = {"as_of": asof[mk], "ra": el.drop_duplicates("sector").head(10).symbol.tolist(), "raw": elr.drop_duplicates("sector").head(10).symbol.tolist(), "raw_u": elr.head(10).symbol.tolist()}
         blocs[mk] = {"as_of": asof[mk], "status": ("LIST" if list_ok else ("SIGNAL-ONLY" if st in ("COVERED", "SIGNAL-ONLY") else st)), "gate_status": st, "validation": v["rating"], "use": v["use"], "n_eligible": int(o.eligible.sum()), "picks": picks, "challenger_picks": chal, "source_cfg": src, "seed_rho": rho}
     rows.append(o)
 S = pd.concat(rows, ignore_index=True)
